@@ -1,0 +1,1 @@
+{"clientId": "7c512e63-2516-4fa1-851c-903f31270c19", "type": "entrega", "payload": {"dni": "70839380", "nombre": "LEON ANTUNEZ PAOLO CRISTOPHER", "area": "Cosecha", "fundo": "Licapa II", "canasta": true, "juguetes": true, "regalos": true, "hijos": [{"nombre": "Luciana", "edad": 8, "rango": "6-10"}], "fecha_local": "2026-12-17", "hora_escaneada": "08:12", "hora_local": "08:12"}}

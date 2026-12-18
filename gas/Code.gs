@@ -1,0 +1,646 @@
+/**
+ * QBerries · Entrega Canastas y Juguetes — Google Apps Script
+ * Pegar en Extensiones → Apps Script. Implementar como Web App:
+ *   Ejecutar como: yo   ·   Quién tiene acceso: Cualquiera
+ *
+ * Hojas: Entregas, Hijos
+ * Un trabajador (DNI) solo puede registrarse UNA vez (toda la campaña).
+ *
+ * POST { clientId, type: "entrega", payload: {...} }
+ * GET  /exec                         → ping
+ * GET  /exec?fecha=YYYY-MM-DD        → entregas de esa fecha
+ * GET  /exec?desde=&hasta=           → rango
+ * GET  /exec?dni=70839380            → ¿ya entregó?
+ * GET  /exec?path=check&dni=...      → { ok, ya_entregado }
+ *
+ * Tras pegar: guardar → setupSheets() una vez → Implementar.
+ */
+
+var CACHE_TTL_SEC = 21600;
+var APP_VERSION = "1.1.0";
+var TZ = "America/Lima";
+
+/** Solo estas 3 personas pueden iniciar sesión en la app */
+var OPERATORS = [
+  {
+    dni: "70840494",
+    nombre: "MARIALENA MEDALITH CHÁVEZ ARGOMEDO",
+    pass: "708404940"
+  },
+  {
+    dni: "46762564",
+    nombre: "ELIANA BEATRIZ MUÑOZ TORRES",
+    pass: "467625641"
+  },
+  {
+    dni: "70839380",
+    nombre: "PAOLO LEON ANTUNEZ",
+    pass: "708393802"
+  }
+];
+
+var COLS_ENTREGAS = [
+  "fecha_local",
+  "hora_escaneada",
+  "trabajador_dni",
+  "trabajador_nombre",
+  "area",
+  "fundo",
+  "canasta",
+  "juguetes",
+  "hijos_count",
+  "status",
+  "client_id"
+];
+
+var COLS_HIJOS = [
+  "fecha_local",
+  "hora_escaneada",
+  "trabajador_dni",
+  "hijo_nombre",
+  "hijo_edad",
+  "hijo_rango"
+];
+
+var PACK_MEMO = {};
+
+function doGet(e) {
+  var q = (e && e.parameter) ? e.parameter : {};
+  var path = String(q.path || q.ruta || "").toLowerCase();
+  var dni = onlyDni(q.dni || q.documento || "");
+
+  if (path === "login" || q.login === "1") {
+    return jsonOut(loginAuth(q.user || q.usuario || q.dni, q.pass || q.password || q.clave));
+  }
+
+  if (path === "check" || q.check === "1" || (dni && !q.fecha && !q.desde && path !== "reporte" && path !== "login")) {
+    return jsonOut(checkEntrega(dni));
+  }
+
+  if (path === "setup") {
+    setupSheets();
+    return jsonOut({ ok: true, setup: true });
+  }
+
+  var range = dateRangeFromQuery(q);
+  var list = listEntregas(range.desde, range.hasta);
+  return jsonOut({
+    ok: true,
+    ping: true,
+    version: APP_VERSION,
+    app: "QBerries Entrega Navidad",
+    time: new Date().toISOString(),
+    timezone: TZ,
+    fecha: range.desde === range.hasta ? range.desde : "",
+    desde: range.desde,
+    hasta: range.hasta,
+    total: list.length,
+    entregas: list
+  });
+}
+
+function doPost(e) {
+  var raw = (e && e.postData && e.postData.contents) ? String(e.postData.contents) : "";
+  var body = {};
+  try {
+    body = raw ? JSON.parse(raw) : {};
+  } catch (err) {
+    return jsonOut({ ok: false, error: "json_invalido" });
+  }
+
+  var action = String(body.action || body.accion || body.type || "").toLowerCase();
+  if (action === "login") {
+    return jsonOut(loginAuth(body.user || body.usuario || body.dni, body.pass || body.password || body.clave));
+  }
+  if (action === "check") {
+    return jsonOut(checkEntrega(onlyDni(body.dni)));
+  }
+
+  if (isEntregaPayload(body)) {
+    return saveEntrega(body);
+  }
+
+  return jsonOut({ ok: false, error: "peticion_desconocida" });
+}
+
+/**
+ * Valida DNI + contraseña exacta contra OPERATORS.
+ * user = DNI (8 dígitos). pass debe coincidir carácter por carácter.
+ */
+function loginAuth(userRaw, passRaw) {
+  var user = onlyDni(userRaw);
+  var pass = String(passRaw == null ? "" : passRaw);
+  if (!/^\d{8}$/.test(user)) {
+    return { ok: false, error: "usuario_invalido", message: "Usuario debe ser DNI de 8 digitos" };
+  }
+  if (!pass) {
+    return { ok: false, error: "clave_vacia", message: "Ingresa la contraseña" };
+  }
+
+  var i;
+  for (i = 0; i < OPERATORS.length; i++) {
+    var op = OPERATORS[i];
+    if (op.dni === user && op.pass === pass) {
+      return {
+        ok: true,
+        auth: true,
+        dni: op.dni,
+        nombre: op.nombre,
+        version: APP_VERSION
+      };
+    }
+  }
+
+  return {
+    ok: false,
+    error: "credenciales_invalidas",
+    message: "Usuario o contraseña incorrectos"
+  };
+}
+
+function isEntregaPayload(body) {
+  if (!body || typeof body !== "object") return false;
+  if (body.payload && typeof body.payload === "object") return true;
+  if (body.clientId && (body.type === "entrega" || body.type === "navidad")) return true;
+  return false;
+}
+
+function checkEntrega(dni) {
+  if (!/^\d{8}$/.test(dni)) {
+    return { ok: false, error: "dni_invalido", ya_entregado: false };
+  }
+  var hit = findEntregaByDni(dni);
+  if (hit) {
+    return {
+      ok: true,
+      ya_entregado: true,
+      error: "ya_entregado",
+      entrega: hit
+    };
+  }
+  return { ok: true, ya_entregado: false };
+}
+
+function saveEntrega(body) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) {
+    return jsonOut({ ok: false, error: "lock_timeout" });
+  }
+  try {
+    var clientId = String(body.clientId || "").trim();
+    if (clientId && clientIdSeen(clientId)) {
+      return jsonOut({ ok: true, saved: true, duplicate: true, ya_entregado: true });
+    }
+
+    var p = body.payload || body;
+    var dni = onlyDni(p.dni || p.trabajador_dni);
+    if (!/^\d{8}$/.test(dni)) {
+      return jsonOut({ ok: false, error: "dni_invalido" });
+    }
+
+    var existing = findEntregaByDni(dni);
+    if (existing) {
+      if (clientId) clientIdMark(clientId);
+      return jsonOut({
+        ok: false,
+        saved: false,
+        ya_entregado: true,
+        duplicate: true,
+        error: "ya_entregado",
+        entrega: existing
+      });
+    }
+
+    var fecha = fechaDelPedido(p.fecha_local || p.fecha);
+    var hora = cell(p.hora_escaneada || p.hora_local || p.hora, 20) || limaHora();
+    var nombre = cell(p.nombre || p.trabajador_nombre, 120).toUpperCase();
+    var area = cell(p.area, 60);
+    var fundo = cell(p.fundo, 60);
+    var canasta = boolCheck(p.canasta);
+    var juguetes = boolCheck(p.juguetes != null ? p.juguetes : p.regalos);
+    var hijos = Array.isArray(p.hijos) ? p.hijos : [];
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var packE = ensureEntregasSheet(ss);
+    var packH = ensureHijosSheet(ss);
+
+    appendEntrega(packE, {
+      fecha: fecha,
+      hora: hora,
+      dni: dni,
+      nombre: nombre,
+      area: area,
+      fundo: fundo,
+      canasta: canasta,
+      juguetes: juguetes,
+      hijos_count: hijos.length,
+      status: "confirmed",
+      client_id: clientId
+    });
+
+    writeHijos(packH, hijos, {
+      fecha: fecha,
+      hora: hora,
+      dni: dni
+    });
+
+    // (checks canasta/juguetes se insertan en appendEntrega)
+
+    if (clientId) clientIdMark(clientId);
+    markDniEntregado(dni);
+
+    return jsonOut({
+      ok: true,
+      saved: true,
+      duplicate: false,
+      ya_entregado: false,
+      dni: dni,
+      hijos: hijos.length
+    });
+  } catch (err) {
+    return jsonOut({ ok: false, error: String(err && err.message ? err.message : err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function findEntregaByDni(dni) {
+  if (!/^\d{8}$/.test(dni)) return null;
+  try {
+    if (CacheService.getScriptCache().get("ent:" + dni)) {
+      return { dni: dni, cached: true };
+    }
+  } catch (e) { /* ignore */ }
+
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var pack = ensureEntregasSheet(ss);
+  var sh = pack.sh;
+  var last = sh.getLastRow();
+  if (last < 2) return null;
+  var lastCol = Math.max(sh.getLastColumn(), COLS_ENTREGAS.length);
+  var start = Math.max(2, last - 4999);
+  var values = sh.getRange(start, 1, last - start + 1, lastCol).getValues();
+  for (var i = values.length - 1; i >= 0; i--) {
+    var row = values[i];
+    if (onlyDni(val(pack, row, "trabajador_dni")) !== dni) continue;
+    if (normStatus(val(pack, row, "status")) === "cancelled") continue;
+    var hit = {
+      dni: dni,
+      nombre: String(val(pack, row, "trabajador_nombre") || ""),
+      fecha: normFecha(val(pack, row, "fecha_local")),
+      hora: String(val(pack, row, "hora_escaneada") || ""),
+      canasta: isChecked(val(pack, row, "canasta")),
+      juguetes: isChecked(val(pack, row, "juguetes"))
+    };
+    markDniEntregado(dni);
+    return hit;
+  }
+  return null;
+}
+
+function listEntregas(desde, hasta) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var pack = ensureEntregasSheet(ss);
+  var sh = pack.sh;
+  var last = sh.getLastRow();
+  if (last < 2) return [];
+  var lastCol = Math.max(sh.getLastColumn(), COLS_ENTREGAS.length);
+  var start = Math.max(2, last - 4999);
+  var values = sh.getRange(start, 1, last - start + 1, lastCol).getValues();
+  var out = [];
+  for (var i = 0; i < values.length; i++) {
+    var row = values[i];
+    var fecha = normFecha(val(pack, row, "fecha_local"));
+    if (!fecha || fecha < desde || fecha > hasta) continue;
+    if (normStatus(val(pack, row, "status")) === "cancelled") continue;
+    var dni = onlyDni(val(pack, row, "trabajador_dni"));
+    if (!/^\d{8}$/.test(dni)) continue;
+    out.push({
+      dni: dni,
+      nombre: String(val(pack, row, "trabajador_nombre") || ""),
+      area: String(val(pack, row, "area") || ""),
+      fundo: String(val(pack, row, "fundo") || ""),
+      canasta: isChecked(val(pack, row, "canasta")),
+      juguetes: isChecked(val(pack, row, "juguetes")),
+      regalos: isChecked(val(pack, row, "juguetes")),
+      hijos_count: Number(val(pack, row, "hijos_count")) || 0,
+      fecha: fecha,
+      hora: normHora(val(pack, row, "hora_escaneada")),
+      hijos: listHijosForDni(dni, fecha)
+    });
+  }
+  return out;
+}
+
+function listHijosForDni(dni, fecha) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var pack = ensureHijosSheet(ss);
+  var sh = pack.sh;
+  var last = sh.getLastRow();
+  if (last < 2) return [];
+  var lastCol = Math.max(sh.getLastColumn(), COLS_HIJOS.length);
+  var start = Math.max(2, last - 4999);
+  var values = sh.getRange(start, 1, last - start + 1, lastCol).getValues();
+  var out = [];
+  for (var i = 0; i < values.length; i++) {
+    var row = values[i];
+    if (onlyDni(val(pack, row, "trabajador_dni")) !== dni) continue;
+    if (fecha && !fechaEs(val(pack, row, "fecha_local"), fecha)) continue;
+    out.push({
+      nombre: String(val(pack, row, "hijo_nombre") || ""),
+      edad: Number(val(pack, row, "hijo_edad")) || 0,
+      rango: String(val(pack, row, "hijo_rango") || "")
+    });
+  }
+  return out;
+}
+
+function appendEntrega(pack, rec) {
+  var at = pack.sh.getLastRow() + 1;
+  stampDniColumns(pack.sh, pack, at, 1);
+  pack.sh.getRange(at, 1, 1, pack.width).setValues([entregaRow(pack, rec)]);
+  try {
+    if (pack.map.canasta) {
+      var cCan = pack.sh.getRange(at, pack.map.canasta);
+      cCan.insertCheckboxes();
+      cCan.setValue(!!rec.canasta);
+    }
+    if (pack.map.juguetes) {
+      var cJug = pack.sh.getRange(at, pack.map.juguetes);
+      cJug.insertCheckboxes();
+      cJug.setValue(!!rec.juguetes);
+    }
+  } catch (eChk) {
+    /* si falla checkbox, ya quedó TRUE/FALSE en la celda */
+  }
+}
+
+function writeHijos(pack, hijos, meta) {
+  if (!hijos || !hijos.length) return 0;
+  var rows = [];
+  for (var i = 0; i < hijos.length; i++) {
+    var h = hijos[i] || {};
+    var nom = cell(h.nombre, 80);
+    if (!nom) continue;
+    rows.push(hijoRow(pack, {
+      fecha: meta.fecha,
+      hora: meta.hora,
+      dni: meta.dni,
+      nombre: nom,
+      edad: Number(h.edad) || 0,
+      rango: cell(h.rango, 20)
+    }));
+  }
+  if (!rows.length) return 0;
+  var writeAt = pack.sh.getLastRow() + 1;
+  stampDniColumns(pack.sh, pack, writeAt, rows.length);
+  pack.sh.getRange(writeAt, 1, rows.length, pack.width).setValues(rows);
+  return rows.length;
+}
+
+function entregaRow(pack, rec) {
+  var row = [];
+  for (var i = 0; i < pack.width; i++) row.push("");
+  setCol(pack, row, "fecha_local", fechaCell(rec.fecha));
+  setCol(pack, row, "hora_escaneada", rec.hora);
+  setCol(pack, row, "trabajador_dni", dniCell(rec.dni));
+  setCol(pack, row, "trabajador_nombre", rec.nombre);
+  setCol(pack, row, "area", rec.area);
+  setCol(pack, row, "fundo", rec.fundo);
+  setCol(pack, row, "canasta", !!rec.canasta);
+  setCol(pack, row, "juguetes", !!rec.juguetes);
+  setCol(pack, row, "hijos_count", rec.hijos_count || 0);
+  setCol(pack, row, "status", rec.status || "confirmed");
+  setCol(pack, row, "client_id", cell(rec.client_id, 80));
+  return row;
+}
+
+function hijoRow(pack, rec) {
+  var row = [];
+  for (var i = 0; i < pack.width; i++) row.push("");
+  setCol(pack, row, "fecha_local", fechaCell(rec.fecha));
+  setCol(pack, row, "hora_escaneada", rec.hora);
+  setCol(pack, row, "trabajador_dni", dniCell(rec.dni));
+  setCol(pack, row, "hijo_nombre", rec.nombre);
+  setCol(pack, row, "hijo_edad", rec.edad);
+  // Forzar texto: Sheets convierte "3-5" / "6-10" en fechas
+  setCol(pack, row, "hijo_rango", "'" + String(rec.rango || ""));
+  return row;
+}
+
+function ensureEntregasSheet(ss) {
+  return ensureNamedSheet(ss, "Entregas", COLS_ENTREGAS);
+}
+
+function ensureHijosSheet(ss) {
+  return ensureNamedSheet(ss, "Hijos", COLS_HIJOS);
+}
+
+function ensureNamedSheet(ss, name, headers) {
+  if (PACK_MEMO[name]) return PACK_MEMO[name];
+  var sh = sheetReady(ss, name, headers);
+  var lastCol = Math.max(sh.getLastColumn(), 1);
+  var hdrs = sh.getRange(1, 1, 1, lastCol).getValues()[0];
+  var map = mapFromHeaders(hdrs);
+  for (var j = 0; j < headers.length; j++) {
+    if (!map[headers[j]]) {
+      var col = sh.getLastColumn() + 1;
+      sh.getRange(1, col).setValue(headers[j]).setFontWeight("bold");
+      map[headers[j]] = col;
+    }
+  }
+  paintSheetHead(sh);
+  var pack = { sh: sh, map: map, width: packWidth(map) };
+  PACK_MEMO[name] = pack;
+  return pack;
+}
+
+function setupSheets() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  PACK_MEMO = {};
+  var e = ensureEntregasSheet(ss);
+  var h = ensureHijosSheet(ss);
+  paintSheetHead(e.sh);
+  paintSheetHead(h.sh);
+}
+
+/* ——— helpers ——— */
+
+function clientIdSeen(clientId) {
+  if (!clientId) return false;
+  try {
+    if (CacheService.getScriptCache().get("id:" + clientId)) return true;
+  } catch (e) { /* ignore */ }
+  return false;
+}
+
+function clientIdMark(clientId) {
+  if (!clientId) return;
+  try {
+    CacheService.getScriptCache().put("id:" + clientId, "1", CACHE_TTL_SEC);
+  } catch (e) { /* ignore */ }
+}
+
+function markDniEntregado(dni) {
+  try {
+    CacheService.getScriptCache().put("ent:" + dni, "1", CACHE_TTL_SEC);
+  } catch (e) { /* ignore */ }
+}
+
+function boolCheck(v) {
+  if (v === true || v === 1 || v === "1" || v === "TRUE" || v === "true") return true;
+  if (v === false || v === 0 || v === "0" || v === "FALSE" || v === "false") return false;
+  var s = String(v || "").toLowerCase();
+  return s === "si" || s === "sí" || s === "entregada" || s === "entregados" || s === "x" || s === "✓";
+}
+
+function isChecked(v) {
+  return boolCheck(v);
+}
+
+function setCol(pack, row, name, value) {
+  var col = pack.map[name];
+  if (!col) return;
+  row[col - 1] = value == null ? "" : value;
+}
+
+function val(pack, row, name) {
+  var col = pack.map[name];
+  if (!col) return "";
+  return row[col - 1];
+}
+
+function mapFromHeaders(hdrs) {
+  var map = {};
+  for (var i = 0; i < hdrs.length; i++) {
+    var key = String(hdrs[i] || "").toLowerCase().trim();
+    if (key) map[key] = i + 1;
+  }
+  return map;
+}
+
+function packWidth(map) {
+  var w = 0;
+  for (var k in map) {
+    if (map[k] > w) w = map[k];
+  }
+  return w;
+}
+
+function sheetReady(ss, name, headers) {
+  var sh = ss.getSheetByName(name);
+  if (sh) return sh;
+  sh = ss.insertSheet(name);
+  sh.getRange(1, 1, 1, headers.length).setValues([headers]);
+  sh.getRange(1, 1, 1, headers.length).setFontWeight("bold");
+  sh.setFrozenRows(1);
+  return sh;
+}
+
+function paintSheetHead(sh) {
+  var last = Math.max(sh.getLastColumn(), 1);
+  var head = sh.getRange(1, 1, 1, last);
+  head.setBackground("#5A9E28");
+  head.setFontColor("#ffffff");
+  head.setFontWeight("bold");
+  head.setHorizontalAlignment("center");
+  sh.setFrozenRows(1);
+  sh.setRowHeight(1, 32);
+}
+
+function stampDniColumns(sh, pack, startRow, rowCount) {
+  if (!sh || startRow < 2 || rowCount < 1) return;
+  var cols = [];
+  if (pack.map.trabajador_dni) cols.push(pack.map.trabajador_dni);
+  for (var i = 0; i < cols.length; i++) {
+    sh.getRange(startRow, cols[i], rowCount, 1).setNumberFormat("@");
+  }
+}
+
+function onlyDni(raw) {
+  if (typeof raw === "number" && isFinite(raw)) raw = String(Math.round(raw));
+  var s = String(raw == null ? "" : raw).replace(/\D/g, "");
+  if (s.length > 8) s = s.slice(-8);
+  if (s.length >= 6 && s.length < 8) s = ("00000000" + s).slice(-8);
+  return s;
+}
+
+function dniCell(raw) {
+  var d = onlyDni(raw);
+  return /^\d{8}$/.test(d) ? "'" + d : d;
+}
+
+function cell(v, max) {
+  var s = String(v == null ? "" : v);
+  s = s.replace(/[\u0000-\u001f]/g, " ").trim();
+  if (/^[=+\-@|]/.test(s)) s = "'" + s;
+  return s.slice(0, max || 180);
+}
+
+function limaFecha() {
+  return Utilities.formatDate(new Date(), TZ, "yyyy-MM-dd");
+}
+
+function limaHora() {
+  return Utilities.formatDate(new Date(), TZ, "HH:mm");
+}
+
+function fechaDelPedido(raw) {
+  var hoy = limaFecha();
+  var inDate = String(raw || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(inDate)) return hoy;
+  return inDate;
+}
+
+function fechaCell(iso) {
+  var s = String(iso || "").slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(s) ? "'" + s : s;
+}
+
+function fechaEs(v, fecha) {
+  if (!fecha) return false;
+  if (String(v || "").indexOf(fecha) >= 0) return true;
+  return normFecha(v) === fecha;
+}
+
+function normFecha(v) {
+  if (Object.prototype.toString.call(v) === "[object Date]" && !isNaN(v.getTime())) {
+    return Utilities.formatDate(v, TZ, "yyyy-MM-dd");
+  }
+  var s = String(v || "").trim();
+  var m = s.match(/(\d{4}-\d{2}-\d{2})/);
+  return m ? m[1] : "";
+}
+
+function normHora(v) {
+  if (Object.prototype.toString.call(v) === "[object Date]" && !isNaN(v.getTime())) {
+    return Utilities.formatDate(v, TZ, "HH:mm");
+  }
+  var s = String(v || "").trim();
+  var m = s.match(/(\d{1,2}):(\d{2})/);
+  if (!m) return limaHora();
+  return ("0" + m[1]).slice(-2) + ":" + m[2];
+}
+
+function normStatus(v) {
+  var s = String(v || "").toLowerCase();
+  if (s === "cancelled" || s === "cancelada" || s === "cancelado") return "cancelled";
+  return "confirmed";
+}
+
+function dateRangeFromQuery(q) {
+  var hoy = limaFecha();
+  var fecha = String(q.fecha || q.date || "").slice(0, 10);
+  var desde = String(q.desde || q.from || "").slice(0, 10);
+  var hasta = String(q.hasta || q.to || "").slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return { desde: fecha, hasta: fecha };
+  if (/^\d{4}-\d{2}-\d{2}$/.test(desde) && /^\d{4}-\d{2}-\d{2}$/.test(hasta)) {
+    return desde <= hasta ? { desde: desde, hasta: hasta } : { desde: hasta, hasta: desde };
+  }
+  return { desde: hoy, hasta: hoy };
+}
+
+function jsonOut(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}

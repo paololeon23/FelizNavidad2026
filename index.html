@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#5A9E28" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="QBerries" />
+  <meta name="application-name" content="QBerries" />
+  <meta name="description" content="Entrega de Canastas y Juguetes — QBerries" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="assets/icono.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650;9..144,700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+  <title>QBerries · Entrega de Canastas y Juguetes</title>
+  <script>
+    /* Evita parpadeo del login si ya hay sesión */
+    (function () {
+      try {
+        if (localStorage.getItem("qb_session_v1")) {
+          document.documentElement.classList.add("session-restore");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="booting">
+  <div id="update-banner" class="update-banner" hidden>
+    <div class="update-banner-inner">
+      <p><strong>Nueva versión disponible</strong> · Actualiza sin perder tu sesión ni las entregas.</p>
+      <button type="button" id="btn-update-app" class="btn btn-primary btn-sm">Actualizar</button>
+    </div>
+  </div>
+  <!-- Solo celular / tablet -->
+  <div id="desktop-gate" class="desktop-gate" hidden>
+    <div class="desktop-gate-card">
+      <img class="desktop-gate-logo" src="assets/logo-qberries.png" alt="QBerries" width="120" height="120" />
+      <p class="desktop-gate-kicker">App móvil</p>
+      <h1 class="desktop-gate-title">Solo en celular o tablet</h1>
+      <p class="desktop-gate-text">Esta app de entrega está pensada para usarse en el campo con cámara. Ábrela desde tu teléfono o tablet.</p>
+    </div>
+  </div>
+
+  <div id="app" class="app">
+    <!-- LOGIN -->
+    <section id="view-login" class="view view-login is-active" aria-label="Inicio de sesión">
+      <div class="login-bg" aria-hidden="true"></div>
+      <div class="login-shell">
+        <header class="login-brand">
+          <img
+            class="papa-hero"
+            src="assets/papa-noel.png"
+            alt="QBerries · Papa Noel"
+            width="320"
+            height="400"
+            decoding="async"
+          />
+        </header>
+
+        <form id="login-form" class="login-form" autocomplete="on">
+          <label class="field">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg>
+            </span>
+            <input id="login-user" name="username" type="text" placeholder="DNI (usuario)" required autocomplete="username" inputmode="numeric" maxlength="8" pattern="[0-9]*" />
+          </label>
+          <label class="field">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4Zm3 9.2a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>
+            </span>
+            <input id="login-pass" name="password" type="password" placeholder="Contraseña" required autocomplete="current-password" />
+          </label>
+          <p id="login-error" class="form-error" hidden>Usuario o contraseña incorrectos</p>
+          <button type="submit" class="btn btn-login btn-block">
+            <span>Iniciar Sesión</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M13.2 5.2 19 11H4v2h15l-5.8 5.8 1.4 1.4L23 12l-8.4-8.2-1.4 1.4Z"/></svg>
+          </button>
+          <p class="login-hint">Feliz Navidad te desea <strong>QBerries</strong> — Paolo León</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCANNER -->
+    <section id="view-scan" class="view view-scan" aria-label="Escanear trabajador" hidden>
+      <header class="topbar topbar-scan">
+        <div class="topbar-spacer" aria-hidden="true"></div>
+        <h2 class="topbar-title">Escanear Trabajador</h2>
+        <div class="scan-top-right">
+          <div class="scan-counter" title="Entregas en esta sesión">
+            <span id="entregas-count">0</span>
+          </div>
+          <button type="button" class="user-menu-btn" data-user-menu aria-label="Menú de usuario" title="Usuario">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="scan-stage">
+        <div class="scan-viewport">
+          <video id="scan-video" class="scan-video" playsinline muted autoplay></video>
+          <canvas id="scan-canvas" class="scan-canvas" hidden></canvas>
+          <div class="scan-frame" aria-hidden="true">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+          </div>
+          <p class="scan-caption">Escanea el QR · uno tras otro</p>
+        </div>
+        <p id="scan-status" class="scan-status" role="status">Iniciando cámara…</p>
+        <button type="button" id="btn-scan-shutter" class="scan-shutter" aria-label="Activar cámara">
+          <span class="shutter-ring"></span>
+        </button>
+        <form id="manual-dni-form" class="manual-dni">
+          <label for="manual-dni" class="sr-only">DNI manual</label>
+          <input id="manual-dni" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Ej: 70839380" autocomplete="off" />
+          <button type="submit" class="btn btn-accent btn-sm">Buscar</button>
+        </form>
+        <div class="report-actions">
+          <button type="button" id="btn-report-local" class="btn btn-report">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5zm7-18L5.3 10h3.7v6h6v-6h3.7z"/></svg>
+            PDF celular
+          </button>
+          <button type="button" id="btn-report-server" class="btn btn-report btn-report-server">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5zm7-18L5.3 10h3.7v6h6v-6h3.7z"/></svg>
+            PDF oficial
+          </button>
+          <input type="date" id="report-fecha" class="sr-only" tabindex="-1" aria-hidden="true" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTREGA -->
+    <section id="view-entrega" class="view view-entrega" aria-label="Registrar entrega" hidden>
+      <header class="topbar topbar-entrega">
+        <button type="button" id="btn-back-scan" class="icon-btn" aria-label="Volver a escanear">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+        </button>
+        <h2 class="topbar-title">Registrar entrega</h2>
+        <div class="sync-corner" aria-live="polite">
+          <div class="sync-pill sync-pending" data-sync-pending title="Pendientes de enviar">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 11h4v2h-6V7h2z"/></svg>
+            <strong data-pending-count>0</strong>
+          </div>
+          <div class="sync-pill sync-net is-offline" data-sync-net title="Sin internet">
+            <svg class="sync-net-ico sync-net-on" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 18.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm0-4.2a5.7 5.7 0 0 1 4 1.6l-1.4 1.4a3.7 3.7 0 0 0-5.2 0L8 16a5.7 5.7 0 0 1 4-1.7Zm0-4.3a9.9 9.9 0 0 1 7 2.8l-1.4 1.4a7.9 7.9 0 0 0-11.2 0L5 12.8a9.9 9.9 0 0 1 7-2.8Zm0-4.2A14.2 14.2 0 0 1 22 9.6l-1.4 1.4a12.2 12.2 0 0 0-17.2 0L2 9.6A14.2 14.2 0 0 1 12 5.8Z"/></svg>
+            <svg class="sync-net-ico sync-net-off" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M3.3 2 2 3.3l2.4 2.4A14 14 0 0 0 2 9.6l1.4 1.4a12 12 0 0 1 3.3-2.5l2.1 2.1a8 8 0 0 0-2.8 1.8L7.4 14a5.7 5.7 0 0 1 2.3-1.3l7 7 1.3-1.3L3.3 2Zm8.7 3.8c1.9 0 3.7.4 5.3 1.2l-1.5 1.5a12 12 0 0 0-3.8-.7 14 14 0 0 0-2.6.2l-1.6-1.6c1.3-.4 2.7-.6 4.2-.6Zm0 4.3c.7 0 1.4.1 2 .3l-2.3 2.3c-.3 0-.5 0-.8-.1a5.7 5.7 0 0 0-2.6 1.2L7.9 15a8 8 0 0 1 2.5-1.3l.1-.1c.5-.2 1.1-.3 1.5-.3Zm0 4.4c.3 0 .6.1.8.2l-2.1 2.1a1.5 1.5 0 0 0 1.3.8 1.5 1.5 0 0 0 1.5-1.5c0-.3-.1-.5-.2-.8l.2-.2c.3-.2.6-.3.9-.3.2 0 .3 0 .5.1l1.5 1.5A3.4 3.4 0 0 1 12 21.5 3.5 3.5 0 0 1 8.5 18c0-.6.2-1.2.5-1.7l1.5 1.5c-.1.2-.2.4-.2.7a1.5 1.5 0 0 0 1.5 1.5c.3 0 .5-.1.7-.2Z"/></svg>
+            <span data-net-label>Sin red</span>
+          </div>
+          <button type="button" class="user-menu-btn" data-user-menu aria-label="Menú de usuario" title="Usuario">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="entrega-scroll">
+        <article class="worker-hero">
+          <div class="worker-hero-inner">
+            <header class="worker-head">
+              <div class="worker-head-text">
+                <p class="worker-badge">
+                  <img src="assets/logo-qberries.png" alt="" width="14" height="14" />
+                  Trabajador verificado
+                </p>
+                <h3 id="worker-name" class="worker-name">—</h3>
+              </div>
+              <span class="worker-verified-icon" title="Verificado" aria-label="Verificado">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                  <circle cx="12" cy="12" r="11" fill="currentColor" class="worker-verified-bg"/>
+                  <path fill="#fff" d="M10.2 15.8 6.7 12.3l1.4-1.4 2.1 2.1 5.1-5.1 1.4 1.4z"/>
+                </svg>
+              </span>
+            </header>
+            <div class="worker-body">
+              <div class="worker-avatar" aria-hidden="true">
+                <img class="worker-arandano" src="assets/arandano.png" alt="" width="120" height="120" decoding="async" />
+              </div>
+              <ul class="worker-chips">
+                <li><span>DNI</span><strong id="worker-dni">—</strong></li>
+                <li><span>Área</span><strong id="worker-area">—</strong></li>
+                <li><span>Fundo</span><strong id="worker-fundo">—</strong></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <fieldset class="entrega-opts">
+          <legend>¿Qué entrega?</legend>
+          <label class="check-tile">
+            <input type="checkbox" id="chk-canasta" />
+            <span class="check-tick" aria-hidden="true"></span>
+            <span class="check-visual canasta" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M4 7h16l-1.2 12.2A2 2 0 0 1 16.8 21H7.2a2 2 0 0 1-2-1.8L4 7Zm4-3h8l1 3H7l1-3Z"/></svg>
+            </span>
+            <span class="check-label">Canasta</span>
+            <span class="check-sub">Navideña</span>
+          </label>
+          <label class="check-tile">
+            <input type="checkbox" id="chk-regalos" />
+            <span class="check-tick" aria-hidden="true"></span>
+            <span class="check-visual regalos" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M12 7c-2-3-5-3-5 0 0 2 2 3 5 4 3-1 5-2 5-4 0-3-3-3-5 0Zm-7 4h14v2H5zm1 3h12l-1 7H7z"/></svg>
+            </span>
+            <span class="check-label">Regalos</span>
+            <span class="check-sub">Juguetes</span>
+          </label>
+        </fieldset>
+
+        <section class="hijos-block" aria-label="Hijos registrados">
+          <div class="hijos-head">
+            <div>
+              <h3>Hijos registrados</h3>
+              <p class="hijos-note">Datos de la base · solo lectura</p>
+            </div>
+            <span id="hijos-count" class="hijos-count">0</span>
+          </div>
+          <div id="hijos-list" class="hijos-list"></div>
+        </section>
+      </div>
+
+      <footer class="entrega-footer">
+        <div
+          id="slide-guardar"
+          class="slide-confirm"
+          role="button"
+          tabindex="0"
+          aria-label="Desliza para guardar entrega"
+        >
+          <div class="slide-track">
+            <span class="slide-hint">Desliza para guardar</span>
+            <div class="slide-knob" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M8.6 4.6 7.2 6l6 6-6 6 1.4 1.4L16 12z"/></svg>
+            </div>
+          </div>
+        </div>
+        <button type="button" id="btn-guardar" class="sr-only" tabindex="-1" aria-hidden="true">Guardar</button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- MODAL CONFIRMACIÓN -->
+  <div id="modal-ok" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-sheet">
+      <div class="modal-success" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="40" height="40"><path fill="#fff" d="M9.5 16.2 5.3 12l1.4-1.4 2.8 2.8 7.8-7.8L18.7 7z"/></svg>
+      </div>
+      <h2 id="modal-title" class="modal-title">¡Entrega Registrada!</h2>
+      <dl class="modal-summary">
+        <div><dt>Trabajador:</dt><dd id="sum-nombre">—</dd></div>
+        <div><dt>DNI:</dt><dd id="sum-dni">—</dd></div>
+        <div><dt>Canasta:</dt><dd id="sum-canasta">—</dd></div>
+        <div><dt>Regalos:</dt><dd id="sum-regalos">—</dd></div>
+        <div><dt>Fecha:</dt><dd id="sum-fecha">—</dd></div>
+        <div><dt>Hora:</dt><dd id="sum-hora">—</dd></div>
+      </dl>
+      <button type="button" id="btn-modal-ok" class="btn btn-accent btn-block btn-next">
+        Siguiente trabajador
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.2 5.2 19 11H4v2h15l-5.8 5.8 1.4 1.4L23 12l-8.4-8.2-1.4 1.4Z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/vendor/jsqr.js" defer></script>
+  <script src="js/vendor/jspdf.umd.min.js" defer></script>
+  <script src="js/ui-guard.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/voice.js" defer></script>
+  <script src="js/scanner.js" defer></script>
+  <script src="js/modal.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/queue.js" defer></script>
+  <script src="js/report.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

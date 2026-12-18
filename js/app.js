@@ -56,6 +56,9 @@
   let cameraStarted = false;
   let entregasSesion = Number(sessionStorage.getItem("qb_entregas") || 0) || 0;
   let waitingWorker = null;
+  /** Evita doble modal (check local + GET server) del mismo DNI */
+  let yaEntregadoLockDni = "";
+  let yaEntregadoShowing = false;
 
   function updateEntregasCount() {
     const el = $("#entregas-count");
@@ -244,6 +247,91 @@
     handleScan(dni);
   });
 
+  function formatFechaDisplay(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "—";
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+    return s;
+  }
+
+  function formatHoraDisplay(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "—";
+    // 14:30 → 2:30 pm
+    const m = s.match(/^(\d{1,2}):(\d{2})/);
+    if (!m) return s;
+    let h = Number(m[1]);
+    const min = m[2];
+    const ap = h >= 12 ? "pm" : "am";
+    h = h % 12;
+    if (h === 0) h = 12;
+    return `${h}:${min} ${ap}`;
+  }
+
+  function siNo(v) {
+    return v ? "Sí" : "No";
+  }
+
+  function buildYaEntregadoHtml(worker, check) {
+    const e =
+      (check && check.entrega) ||
+      (Api.normalizeEntregaDetail && Api.normalizeEntregaDetail(check && check.entrega)) ||
+      {};
+    const nombre = (worker && worker.nombre) || e.nombre || "Trabajador";
+    const dni = (worker && worker.dni) || e.dni || "—";
+    const canasta = !!(e.canasta);
+    const juguetes = !!(e.juguetes != null ? e.juguetes : e.regalos);
+    const fecha = formatFechaDisplay(e.fecha || e.fecha_iso);
+    const hora = formatHoraDisplay(e.hora || e.hora_escaneada);
+
+    return {
+      text: `${nombre} (DNI ${dni}) ya tiene entrega registrada. Solo se permite una vez.`,
+      html: `
+        <ul class="ya-detail">
+          <li><span>Canasta</span><strong class="${canasta ? "is-yes" : "is-no"}">${siNo(canasta)}</strong></li>
+          <li><span>Juguetes</span><strong class="${juguetes ? "is-yes" : "is-no"}">${siNo(juguetes)}</strong></li>
+          <li><span>Fecha</span><strong>${escapeHtml(fecha)}</strong></li>
+          <li><span>Hora</span><strong>${escapeHtml(hora)}</strong></li>
+        </ul>`,
+    };
+  }
+
+  function backToScanAfterYa() {
+    currentWorker = null;
+    yaEntregadoLockDni = "";
+    yaEntregadoShowing = false;
+    resetSlideConfirm();
+    Scanner.clearDedupe();
+    Scanner.setBusy(false);
+    Scanner.setPaused(false);
+    showView("scan");
+    startCameraFromGesture({ quiet: true });
+  }
+
+  /** Modal: ya se entregó + Canasta/Juguetes Sí|No + fecha/hora */
+  function showYaEntregadoModal(worker, check) {
+    const dni = String((worker && worker.dni) || (check && check.entrega && check.entrega.dni) || "")
+      .replace(/\D/g, "")
+      .slice(-8);
+    if (yaEntregadoShowing && yaEntregadoLockDni === dni) {
+      return Promise.resolve(true);
+    }
+    yaEntregadoShowing = true;
+    yaEntregadoLockDni = dni;
+
+    Voice.speakNow("Ya entregado");
+    const packed = buildYaEntregadoHtml(worker, check);
+    return Modal.warn("Ya se entregó el regalo", packed.text, {
+      html: packed.html,
+      okText: "OK",
+      dismissible: true,
+    }).then(() => {
+      backToScanAfterYa();
+      return true;
+    });
+  }
+
   function openEntregaFromScan(worker, dni) {
     // 1) VOZ PRIMERO — mismo tick del QR, sin await
     Voice.speakScanned(worker.nombre);
@@ -260,45 +348,28 @@
     });
     resetSlideConfirm();
 
-    // Check local/cola YA (sin red). Servidor en paralelo sin frenar.
+    // Check local/cola/cache YA (sin red). Servidor GET en paralelo (con cache detalle).
     Api.checkYaEntregado(dni, { localOnly: true })
       .then((check) => {
         if (!(check && check.ya_entregado)) return;
         if (!currentWorker || currentWorker.dni !== worker.dni) return;
-        Voice.speakNow("Ya entregado");
-        Modal.warn(
-          "Ya recibió su entrega",
-          `${worker.nombre} (DNI ${dni}) ya fue registrado. Solo se permite una vez.`
-        ).then(() => {
-          currentWorker = null;
-          resetSlideConfirm();
-          Scanner.clearDedupe();
-          Scanner.setBusy(false);
-          Scanner.setPaused(false);
-          showView("scan");
-          startCameraFromGesture({ quiet: true });
-        });
+        return showYaEntregadoModal(worker, check);
       })
       .catch(() => {});
 
     Api.checkYaEntregado(dni)
       .then((check) => {
         if (!(check && check.ya_entregado)) return;
-        if (check.fuente === "local" || check.fuente === "cola") return;
+        // local/cola/cache ya mostraron el modal
+        if (
+          check.fuente === "local" ||
+          check.fuente === "cola" ||
+          check.fuente === "cache"
+        ) {
+          return;
+        }
         if (!currentWorker || currentWorker.dni !== worker.dni) return;
-        Voice.speakNow("Ya entregado");
-        Modal.warn(
-          "Ya recibió su entrega",
-          `${worker.nombre} (DNI ${dni}) ya fue registrado. Solo se permite una vez.`
-        ).then(() => {
-          currentWorker = null;
-          resetSlideConfirm();
-          Scanner.clearDedupe();
-          Scanner.setBusy(false);
-          Scanner.setPaused(false);
-          showView("scan");
-          startCameraFromGesture({ quiet: true });
-        });
+        return showYaEntregadoModal(worker, check);
       })
       .catch(() => {
         /* sin red: no frena el flujo */
@@ -445,17 +516,12 @@
       return false;
     }
 
-    const localHit = (AppData.listEntregas() || []).find(
-      (r) =>
-        String(r.dni).replace(/\D/g, "").slice(-8) ===
-        String(currentWorker.dni).replace(/\D/g, "").slice(-8)
-    );
-    if (localHit || SyncQueue.hasPendingDni(currentWorker.dni)) {
-      Voice.speakNow("Ya entregado");
-      Modal.warn(
-        "Ya recibió su entrega",
-        "Este DNI ya está registrado en este celular o en la cola pendiente."
-      );
+    // Bloqueo duro síncrono: local + cola + cache GET (nada se cuela)
+    const ya = Api.peekYaEntregado
+      ? Api.peekYaEntregado(currentWorker.dni)
+      : { ya_entregado: false };
+    if (ya && ya.ya_entregado) {
+      showYaEntregadoModal(currentWorker, ya);
       resetSlideConfirm();
       return false;
     }
@@ -478,6 +544,7 @@
 
     AppData.saveEntrega(record);
     SyncQueue.enqueue(record);
+    if (Api.writeCheckCache) Api.writeCheckCache(record.dni, record);
 
     entregasSesion += 1;
     sessionStorage.setItem("qb_entregas", String(entregasSesion));

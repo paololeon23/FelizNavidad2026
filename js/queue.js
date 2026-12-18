@@ -109,6 +109,15 @@
     );
   }
 
+  /** Registro pendiente completo (para modal ya entregado) */
+  function getPendingByDni(dni) {
+    const key = normalizeDni(dni);
+    const item = readQueue().find(
+      (row) => normalizeDni(row.record && row.record.dni) === key
+    );
+    return item && item.record ? { ...item.record } : null;
+  }
+
   /** Detecta red real: wifi / 4g / 3g / 2g / slow-2g / offline */
   function readConnection() {
     const c =
@@ -350,6 +359,7 @@
     flush,
     pendingCount,
     hasPendingDni,
+    getPendingByDni,
     onChange,
     onNetChange,
     bindAutoSync,

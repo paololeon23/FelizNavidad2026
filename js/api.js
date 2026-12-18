@@ -58,22 +58,108 @@
     return res.json();
   }
 
-  /** ¿Este DNI ya recibió entrega? (local + cola; servidor opcional) */
-  async function checkYaEntregado(dni, opts) {
+  const CHECK_CACHE_KEY = "qb_ya_entregado_cache_v1";
+
+  function normalizeEntregaDetail(raw, dniFallback) {
+    if (!raw || typeof raw !== "object") return null;
+    const juguetes = !!(raw.juguetes != null ? raw.juguetes : raw.regalos);
+    return {
+      dni: String(raw.dni || dniFallback || "").replace(/\D/g, "").slice(-8),
+      nombre: String(raw.nombre || ""),
+      fecha: String(raw.fecha || raw.fecha_iso || ""),
+      hora: String(raw.hora || raw.hora_escaneada || ""),
+      canasta: !!raw.canasta,
+      juguetes,
+      regalos: juguetes,
+    };
+  }
+
+  function readCheckCache(dni) {
+    try {
+      const map = JSON.parse(localStorage.getItem(CHECK_CACHE_KEY) || "{}");
+      const row = map && map[dni];
+      if (!row || !row.ya_entregado) return null;
+      return {
+        ok: true,
+        ya_entregado: true,
+        error: "ya_entregado",
+        fuente: "cache",
+        entrega: normalizeEntregaDetail(row.entrega, dni),
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /** Cache local del GET check — evita pasar un DNI ya visto en este celular */
+  function writeCheckCache(dni, entrega) {
+    try {
+      const map = JSON.parse(localStorage.getItem(CHECK_CACHE_KEY) || "{}");
+      map[dni] = {
+        ya_entregado: true,
+        at: new Date().toISOString(),
+        entrega: normalizeEntregaDetail(entrega, dni) || { dni },
+      };
+      const keys = Object.keys(map);
+      if (keys.length > 800) {
+        keys
+          .sort((a, b) => String(map[a].at || "").localeCompare(String(map[b].at || "")))
+          .slice(0, keys.length - 800)
+          .forEach((k) => delete map[k]);
+      }
+      localStorage.setItem(CHECK_CACHE_KEY, JSON.stringify(map));
+    } catch (_) {
+      /* ignore */
+    }
+  }
+
+  /**
+   * Check síncrono: local + cola + cache GET.
+   * Usar antes de guardar para no dejar pasar un DNI ya bloqueado.
+   */
+  function peekYaEntregado(dni) {
     const key = String(dni || "").replace(/\D/g, "").slice(-8);
     if (!/^\d{8}$/.test(key)) return { ok: false, ya_entregado: false, error: "dni_invalido" };
-    const quick = !!(opts && opts.localOnly);
 
     const local = (AppData.listEntregas() || []).find(
       (r) => String(r.dni).replace(/\D/g, "").slice(-8) === key
     );
     if (local) {
-      return { ok: true, ya_entregado: true, error: "ya_entregado", fuente: "local", entrega: local };
+      const entrega = normalizeEntregaDetail(local, key);
+      writeCheckCache(key, entrega);
+      return { ok: true, ya_entregado: true, error: "ya_entregado", fuente: "local", entrega };
     }
 
     if (global.SyncQueue && SyncQueue.hasPendingDni(key)) {
-      return { ok: true, ya_entregado: true, error: "ya_entregado", fuente: "cola" };
+      const pending =
+        typeof SyncQueue.getPendingByDni === "function"
+          ? SyncQueue.getPendingByDni(key)
+          : null;
+      const entrega = normalizeEntregaDetail(pending, key);
+      writeCheckCache(key, entrega);
+      return {
+        ok: true,
+        ya_entregado: true,
+        error: "ya_entregado",
+        fuente: "cola",
+        entrega,
+      };
     }
+
+    const cached = readCheckCache(key);
+    if (cached) return cached;
+
+    return { ok: true, ya_entregado: false, fuente: "local" };
+  }
+
+  /** ¿Este DNI ya recibió entrega? (local + cola + cache GET + servidor) */
+  async function checkYaEntregado(dni, opts) {
+    const key = String(dni || "").replace(/\D/g, "").slice(-8);
+    if (!/^\d{8}$/.test(key)) return { ok: false, ya_entregado: false, error: "dni_invalido" };
+    const quick = !!(opts && opts.localOnly);
+
+    const localHit = peekYaEntregado(key);
+    if (localHit.ya_entregado) return localHit;
 
     if (quick || !configured()) {
       return { ok: true, ya_entregado: false, fuente: "local" };
@@ -85,6 +171,11 @@
 
     try {
       const data = await getJson({ path: "check", dni: key });
+      if (data && data.ya_entregado) {
+        const entrega = normalizeEntregaDetail(data.entrega, key);
+        writeCheckCache(key, entrega);
+        return { ...data, entrega, fuente: "server" };
+      }
       return { ...data, fuente: "server" };
     } catch (_) {
       return { ok: true, ya_entregado: false, fuente: "offline", offline: true };
@@ -210,6 +301,9 @@
     gasUrl,
     limaParts,
     checkYaEntregado,
+    peekYaEntregado,
+    writeCheckCache,
+    normalizeEntregaDetail,
     postEntrega,
     fetchEntregas,
     login,

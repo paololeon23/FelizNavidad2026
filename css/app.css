@@ -1618,6 +1618,44 @@ button, input, select {
   text-align: left;
 }
 
+.ya-detail {
+  list-style: none;
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--green-100) 70%, white);
+  border: 1px solid color-mix(in srgb, var(--green-700) 18%, transparent);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.ya-detail li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--app);
+  font-size: 0.92rem;
+}
+
+.ya-detail li span {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.ya-detail li strong {
+  color: var(--green-950);
+  font-weight: 800;
+}
+
+.ya-detail li strong.is-yes {
+  color: var(--green-700);
+}
+
+.ya-detail li strong.is-no {
+  color: #a45a1a;
+}
+
 .qb-modal-actions {
   display: grid;
   gap: 0.55rem;

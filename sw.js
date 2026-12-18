@@ -1,5 +1,5 @@
 /* QBerries Entrega — Service Worker (offline + update controlado) */
-const CACHE = "qberries-entrega-v32";
+const CACHE = "qberries-entrega-v33";
 const ASSETS = [
   "./",
   "./index.html",

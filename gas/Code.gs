@@ -17,7 +17,7 @@
  */
 
 var CACHE_TTL_SEC = 21600;
-var APP_VERSION = "1.1.0";
+var APP_VERSION = "1.2.0";
 var TZ = "America/Lima";
 
 /** Solo estas 3 personas pueden iniciar sesión en la app */
@@ -175,7 +175,7 @@ function checkEntrega(dni) {
       ok: true,
       ya_entregado: true,
       error: "ya_entregado",
-      entrega: hit
+      entrega: normalizeEntregaCache(hit)
     };
   }
   return { ok: true, ya_entregado: false };
@@ -201,13 +201,15 @@ function saveEntrega(body) {
     var existing = findEntregaByDni(dni);
     if (existing) {
       if (clientId) clientIdMark(clientId);
+      var existingNorm = normalizeEntregaCache(existing);
+      markDniEntregado(dni, existingNorm);
       return jsonOut({
         ok: false,
         saved: false,
         ya_entregado: true,
         duplicate: true,
         error: "ya_entregado",
-        entrega: existing
+        entrega: existingNorm
       });
     }
 
@@ -246,7 +248,16 @@ function saveEntrega(body) {
     // (checks canasta/juguetes se insertan en appendEntrega)
 
     if (clientId) clientIdMark(clientId);
-    markDniEntregado(dni);
+    var savedEntrega = {
+      dni: dni,
+      nombre: nombre,
+      fecha: fecha,
+      hora: hora,
+      canasta: canasta,
+      juguetes: juguetes,
+      regalos: juguetes
+    };
+    markDniEntregado(dni, savedEntrega);
 
     return jsonOut({
       ok: true,
@@ -254,7 +265,8 @@ function saveEntrega(body) {
       duplicate: false,
       ya_entregado: false,
       dni: dni,
-      hijos: hijos.length
+      hijos: hijos.length,
+      entrega: savedEntrega
     });
   } catch (err) {
     return jsonOut({ ok: false, error: String(err && err.message ? err.message : err) });
@@ -263,19 +275,30 @@ function saveEntrega(body) {
   }
 }
 
+/**
+ * Cache GET "ent:DNI" guarda JSON con canasta/juguetes/fecha/hora.
+ * Nunca devolver solo { cached:true } — eso era el bug (modal sin datos).
+ * Si el cache legacy es "1", se busca en Sheets y se reescribe el JSON.
+ */
 function findEntregaByDni(dni) {
   if (!/^\d{8}$/.test(dni)) return null;
-  try {
-    if (CacheService.getScriptCache().get("ent:" + dni)) {
-      return { dni: dni, cached: true };
-    }
-  } catch (e) { /* ignore */ }
+
+  var fromCache = readEntregaCache(dni);
+  if (fromCache && fromCache.completo) {
+    return fromCache.entrega;
+  }
 
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var pack = ensureEntregasSheet(ss);
   var sh = pack.sh;
   var last = sh.getLastRow();
-  if (last < 2) return null;
+  if (last < 2) {
+    // Cache viejo "1" sin fila (raro): igual bloquea duplicado
+    if (fromCache && fromCache.hit) {
+      return normalizeEntregaCache({ dni: dni, cached: true });
+    }
+    return null;
+  }
   var lastCol = Math.max(sh.getLastColumn(), COLS_ENTREGAS.length);
   var start = Math.max(2, last - 4999);
   var values = sh.getRange(start, 1, last - start + 1, lastCol).getValues();
@@ -283,16 +306,21 @@ function findEntregaByDni(dni) {
     var row = values[i];
     if (onlyDni(val(pack, row, "trabajador_dni")) !== dni) continue;
     if (normStatus(val(pack, row, "status")) === "cancelled") continue;
-    var hit = {
+    var hit = normalizeEntregaCache({
       dni: dni,
       nombre: String(val(pack, row, "trabajador_nombre") || ""),
       fecha: normFecha(val(pack, row, "fecha_local")),
-      hora: String(val(pack, row, "hora_escaneada") || ""),
+      hora: normHora(val(pack, row, "hora_escaneada")),
       canasta: isChecked(val(pack, row, "canasta")),
-      juguetes: isChecked(val(pack, row, "juguetes"))
-    };
-    markDniEntregado(dni);
+      juguetes: isChecked(val(pack, row, "juguetes")),
+      regalos: isChecked(val(pack, row, "juguetes"))
+    });
+    markDniEntregado(dni, hit);
     return hit;
+  }
+
+  if (fromCache && fromCache.hit) {
+    return normalizeEntregaCache({ dni: dni, cached: true });
   }
   return null;
 }
@@ -480,9 +508,53 @@ function clientIdMark(clientId) {
   } catch (e) { /* ignore */ }
 }
 
-function markDniEntregado(dni) {
+function normalizeEntregaCache(raw) {
+  var e = raw && typeof raw === "object" ? raw : {};
+  var juguetes = !!(e.juguetes != null ? e.juguetes : e.regalos);
+  return {
+    dni: onlyDni(e.dni) || "",
+    nombre: String(e.nombre || ""),
+    fecha: String(e.fecha || ""),
+    hora: String(e.hora || ""),
+    canasta: !!e.canasta,
+    juguetes: juguetes,
+    regalos: juguetes,
+    cached: !!e.cached
+  };
+}
+
+function readEntregaCache(dni) {
   try {
-    CacheService.getScriptCache().put("ent:" + dni, "1", CACHE_TTL_SEC);
+    var raw = CacheService.getScriptCache().get("ent:" + dni);
+    if (!raw) return null;
+    // Legacy: solo marcaba "1" → hit sin detalle
+    if (raw === "1") return { hit: true, completo: false, entrega: null };
+    var parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") {
+      return { hit: true, completo: false, entrega: null };
+    }
+    var entrega = normalizeEntregaCache(parsed);
+    var completo = !!(entrega.fecha || entrega.hora || entrega.nombre);
+    return { hit: true, completo: completo, entrega: entrega };
+  } catch (e) {
+    return null;
+  }
+}
+
+/** Guarda en cache GET el detalle completo (canasta / juguetes / fecha / hora) */
+function markDniEntregado(dni, entrega) {
+  if (!/^\d{8}$/.test(String(dni || ""))) return;
+  try {
+    var payload = normalizeEntregaCache(
+      entrega && typeof entrega === "object"
+        ? Object.assign({ dni: dni }, entrega)
+        : { dni: dni }
+    );
+    // Si no hay detalle, al menos marca presencia (y el próximo check irá a Sheets)
+    var value = payload.fecha || payload.hora || payload.nombre
+      ? JSON.stringify(payload)
+      : "1";
+    CacheService.getScriptCache().put("ent:" + dni, value, CACHE_TTL_SEC);
   } catch (e) { /* ignore */ }
 }
 

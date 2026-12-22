@@ -401,8 +401,31 @@
     };
   }
 
+  function clearWorkerCard() {
+    const name = $("#worker-name");
+    const dni = $("#worker-dni");
+    const area = $("#worker-area");
+    const cargo = $("#worker-cargo");
+    if (name) name.textContent = "—";
+    if (dni) dni.textContent = "—";
+    if (area) area.textContent = "—";
+    if (cargo) cargo.textContent = "—";
+  }
+
+  function paintWorkerCard(worker) {
+    if (!worker) {
+      clearWorkerCard();
+      return;
+    }
+    $("#worker-name").textContent = worker.nombre || "—";
+    $("#worker-dni").textContent = worker.dni || "—";
+    $("#worker-area").textContent = worker.area || "—";
+    $("#worker-cargo").textContent = worker.cargo || worker.fundo || "—";
+  }
+
   function backToScanAfterYa() {
     currentWorker = null;
+    clearWorkerCard();
     yaEntregadoLockDni = "";
     yaEntregadoShowing = false;
     resetSlideConfirm();
@@ -451,13 +474,18 @@
   async function openEntregaFromScan(worker, dni) {
     const gate = ++scanGate;
 
-    // 1) VOZ PRIMERO — mismo tick del QR, sin await
+    // Corta al tiro el nombre anterior y pinta el nuevo, antes del GET
+    Voice.cancel();
+    clearWorkerCard();
+    paintWorkerCard(worker);
     Voice.speakScanned(worker.nombre);
 
     Scanner.setBusy(true);
     Scanner.setPaused(true);
     // No dejar el formulario visible mientras se verifica
     showView("scan");
+    const status = $("#scan-status");
+    if (status) status.textContent = worker.nombre;
 
     const canAskServer =
       Api.configured() &&
@@ -478,7 +506,7 @@
     // Con internet: GET fresco del servidor ANTES de mostrar checks/slider
     if (canAskServer) {
       Modal.loading(
-        "Verificando entrega",
+        worker.nombre || "Verificando entrega",
         "Espera un momento. Estamos confirmando si ya recibió el regalo…"
       );
       let check = null;
@@ -583,10 +611,7 @@
       scanned_at: meta.scanned_at || new Date().toISOString(),
     };
 
-    $("#worker-name").textContent = currentWorker.nombre;
-    $("#worker-dni").textContent = currentWorker.dni;
-    $("#worker-area").textContent = currentWorker.area;
-    $("#worker-cargo").textContent = currentWorker.cargo || currentWorker.fundo;
+    paintWorkerCard(currentWorker);
     $("#chk-canasta").checked = false;
     $("#chk-regalos").checked = false;
     syncRegalosPorHijos();
@@ -708,6 +733,8 @@
 
   $("#btn-back-scan").addEventListener("click", () => {
     currentWorker = null;
+    clearWorkerCard();
+    Voice.cancel();
     resetSlideConfirm();
     Scanner.clearDedupe();
     Scanner.setBusy(false);
@@ -993,6 +1020,7 @@
   function readyNextWorker() {
     $("#modal-ok").hidden = true;
     currentWorker = null;
+    clearWorkerCard();
     resetSlideConfirm();
     Scanner.clearDedupe();
     Scanner.setBusy(false);

@@ -23,6 +23,7 @@
   --radius-sm: 0.75rem;
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
+  --app-h: 100dvh;
   --font: "Plus Jakarta Sans", "Outfit", "Segoe UI", system-ui, sans-serif;
   --display: "Fraunces", Georgia, serif;
   --app: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -36,6 +37,8 @@
 html, body {
   margin: 0;
   min-height: 100%;
+  height: var(--app-h, 100dvh);
+  max-height: var(--app-h, 100dvh);
   font-family: var(--font);
   font-optical-sizing: auto;
   font-feature-settings: "ss01" on, "kern" on;
@@ -52,7 +55,7 @@ html, body {
 }
 
 body {
-  min-height: 100dvh;
+  min-height: 0;
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
@@ -160,13 +163,22 @@ button, input, select {
 
 .app {
   position: relative;
-  height: 100vh;
-  height: 100dvh;
+  height: var(--app-h, 100dvh);
+  max-height: var(--app-h, 100dvh);
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
   overflow: hidden;
   background: #ffffff;
+}
+
+/* App instalada: la barra de Android tapa el borde inferior si el inset llega en 0 */
+@media (display-mode: standalone),
+       (display-mode: fullscreen),
+       (display-mode: minimal-ui) {
+  :root {
+    --safe-b: max(env(safe-area-inset-bottom, 0px), 48px);
+  }
 }
 
 /* Tablets: un poco más de aire, sin marco de PC */
@@ -1262,11 +1274,13 @@ button, input, select {
 
 .hijos-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   overflow: hidden;
-  border-radius: 0.9rem;
+  border-radius: 1rem;
   background: #fff;
-  border: 1px solid #d5e0d2;
+  border: 1.5px solid #8eae88;
+  box-shadow: 0 8px 18px color-mix(in srgb, #1a3d12 7%, transparent);
 }
 
 .hijos-table th,
@@ -1288,6 +1302,14 @@ button, input, select {
   border-bottom: 0;
 }
 
+.hijos-table thead th:first-child {
+  border-top-left-radius: 0.9rem;
+}
+
+.hijos-table thead th:last-child {
+  border-top-right-radius: 0.9rem;
+}
+
 .hijos-table td {
   color: var(--ink);
   font-weight: 600;
@@ -1300,6 +1322,14 @@ button, input, select {
 
 .hijos-table tbody tr:last-child td {
   border-bottom: 0;
+}
+
+.hijos-table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 0.9rem;
+}
+
+.hijos-table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 0.9rem;
 }
 
 .hijos-table tbody tr:nth-child(even) td {
@@ -1665,7 +1695,7 @@ button, input, select {
   z-index: 1;
   width: min(100%, 340px);
   max-width: 100%;
-  max-height: calc(100dvh - 2.2rem - var(--safe-b));
+  max-height: calc(var(--app-h, 100dvh) - 2.2rem - var(--safe-b));
   margin: 0 auto;
   padding: 1.55rem 1.2rem 1.2rem;
   border-radius: 1.5rem;
@@ -1861,7 +1891,7 @@ button, input, select {
 
   .qb-modal-sheet {
     width: min(100%, 420px);
-    max-height: calc(100dvh - 0.9rem - var(--safe-b));
+    max-height: calc(var(--app-h, 100dvh) - 0.9rem - var(--safe-b));
     padding: 0.7rem 0.9rem 0.75rem;
     border-radius: 1.15rem;
   }

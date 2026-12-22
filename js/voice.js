@@ -9,7 +9,12 @@
   let keepAliveTimer = null;
   let speakToken = 0;
   let warmed = false;
-  const isAndroid = /Android/i.test(navigator.userAgent);
+  const ua = navigator.userAgent || "";
+  const isAndroid = /Android/i.test(ua);
+  const isIOS =
+    /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1);
+  const needsSpeakKick = isAndroid || isIOS;
 
   function loadVoices() {
     const voices = speechSynthesis.getVoices() || [];
@@ -81,11 +86,12 @@
     }
   }
 
-  function startKeepAlive() {
+  function startKeepAlive(token) {
     stopKeepAlive();
     if (!isAndroid) return;
     keepAliveTimer = setInterval(() => {
       try {
+        if (token !== speakToken) return;
         if (speechSynthesis.speaking) speechSynthesis.resume();
       } catch (_) {
         /* ignore */
@@ -95,6 +101,11 @@
 
   function hardCancel() {
     stopKeepAlive();
+    try {
+      speechSynthesis.pause();
+    } catch (_) {
+      /* ignore */
+    }
     try {
       speechSynthesis.cancel();
     } catch (_) {
@@ -121,7 +132,7 @@
       if (token === speakToken) stopKeepAlive();
     };
 
-    startKeepAlive();
+    startKeepAlive(token);
     try {
       speechSynthesis.speak(u);
       if (isAndroid) {
@@ -150,9 +161,10 @@
       utter(clean, token, opts);
     };
 
-    // Android: cancel() necesita un tick antes de speak o se traga el audio
-    if (isAndroid) {
-      setTimeout(kick, 35);
+    // En celular, cancel() no corta al instante: hay que esperar un tick
+    // o el nombre anterior sigue pegado unos segundos junto al nuevo.
+    if (needsSpeakKick) {
+      setTimeout(kick, 70);
     } else {
       kick();
     }
@@ -180,7 +192,7 @@
   function speakScanned(name) {
     const n = shortSpeakName(name);
     if (!n) return;
-    // Nombre completo, ritmo claro, sin trabar el escaneo
+    // Corta cualquier nombre anterior y lee el nuevo completo
     speakNow(n, { rate: isAndroid ? 0.96 : 1.0 });
   }
 

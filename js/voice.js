@@ -56,15 +56,22 @@
   }
 
   /**
-   * Nombre claro para campo: APELLIDO APELLIDO NOMBRE
-   * (en PE el orden suele ser apellidos + nombres)
+   * Nombre completo para voz: no recortar.
+   * Pasa de MAYÚSCULAS a lectura natural (Acuña Felix...).
    */
   function shortSpeakName(raw) {
     const full = prepareSpeakName(raw);
     if (!full) return "";
-    const parts = full.split(/\s+/).filter(Boolean);
-    if (parts.length <= 3) return full;
-    return parts.slice(0, 3).join(" ");
+    const small = { de: 1, del: 1, la: 1, las: 1, los: 1, y: 1, e: 1 };
+    return full
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((part, i) => {
+        const lower = part.toLocaleLowerCase("es-PE");
+        if (i > 0 && small[lower]) return lower;
+        return lower.charAt(0).toLocaleUpperCase("es-PE") + lower.slice(1);
+      })
+      .join(" ");
   }
 
   function stopKeepAlive() {
@@ -95,15 +102,15 @@
     }
   }
 
-  function utter(text, token) {
+  function utter(text, token, opts) {
     if (typeof speechSynthesis === "undefined") return;
     if (token !== speakToken) return;
 
     const u = new SpeechSynthesisUtterance(text);
     u.lang = (preferredVoice && preferredVoice.lang) || "es-PE";
     if (preferredVoice) u.voice = preferredVoice;
-    // Claro y ágil
-    u.rate = isAndroid ? 1.05 : 1.12;
+    const rate = opts && opts.rate != null ? opts.rate : isAndroid ? 1.02 : 1.06;
+    u.rate = rate;
     u.pitch = 1;
     u.volume = 1;
 
@@ -130,7 +137,7 @@
   }
 
   /** Habla YA — sin cola */
-  function speakNow(text) {
+  function speakNow(text, opts) {
     const clean = prepareSpeakText(text);
     if (!clean || typeof speechSynthesis === "undefined") return;
 
@@ -140,7 +147,7 @@
 
     const kick = () => {
       if (token !== speakToken) return;
-      utter(clean, token);
+      utter(clean, token, opts);
     };
 
     // Android: cancel() necesita un tick antes de speak o se traga el audio
@@ -173,7 +180,15 @@
   function speakScanned(name) {
     const n = shortSpeakName(name);
     if (!n) return;
-    speakNow(n);
+    // Nombre completo, ritmo claro, sin trabar el escaneo
+    speakNow(n, { rate: isAndroid ? 0.96 : 1.0 });
+  }
+
+  /** Sigue hablando sin cortar el nombre que ya empezó */
+  function speakQueued(text) {
+    const clean = prepareSpeakText(text);
+    if (!clean || typeof speechSynthesis === "undefined") return;
+    utter(clean, speakToken);
   }
 
   /** Despierta el motor de voz en el gesto de login/cámara */
@@ -203,6 +218,7 @@
     speakNow,
     speakNameNow,
     speakScanned,
+    speakQueued,
     warmUp,
     prepareSpeakText,
     prepareSpeakName,

@@ -1,5 +1,5 @@
 /* QBerries Entrega — Service Worker (offline + update controlado) */
-const CACHE = "qberries-entrega-v42";
+const CACHE = "qberries-entrega-v53";
 const ASSETS = [
   "./",
   "./index.html",
@@ -16,7 +16,8 @@ const ASSETS = [
   "./js/voice.js",
   "./js/vendor/jsqr.js",
   "./js/vendor/jspdf.umd.min.js",
-  "./data/trabajadores.json",
+  "./data/personal_trabajadores.json",
+  "./data/hijos_trabajadores.json",
   "./manifest.json",
   "./assets/icono.png",
   "./icons/icon-192.png",

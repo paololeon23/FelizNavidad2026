@@ -139,6 +139,16 @@
    * Se actualiza SIEMPRE que llega un DNI nuevo o una respuesta del servidor:
    * guardar local → POST ok → GET ya_entregado → cola sincronizada.
    */
+  function clearCheckCache() {
+    memCheckMap = {};
+    try {
+      localStorage.removeItem(CHECK_CACHE_KEY);
+      localStorage.removeItem("qb_entregas_backup_at_v1");
+    } catch (_) {
+      persistCheckMap();
+    }
+  }
+
   function dropCheckCache(dni) {
     const key = String(dni || "").replace(/\D/g, "").slice(-8);
     if (!/^\d{8}$/.test(key)) return;
@@ -299,6 +309,9 @@
       if (hold) return hold;
 
       dropCheckCache(key);
+      if (global.AppData && typeof AppData.dropServerEntrega === "function") {
+        AppData.dropServerEntrega(key);
+      }
       return { ...(data || {}), ok: true, ya_entregado: false, fuente: "server" };
     } catch (_) {
       const fallback = peekYaEntregado(key);
@@ -421,7 +434,8 @@
       dni: record.dni,
       nombre: record.nombre,
       area: record.area,
-      fundo: record.fundo,
+      cargo: record.cargo || record.fundo,
+      fundo: record.cargo || record.fundo,
       canasta: !!record.canasta,
       juguetes: !!(record.regalos != null ? record.regalos : record.juguetes),
       regalos: !!(record.regalos != null ? record.regalos : record.juguetes),
@@ -558,6 +572,7 @@
     peekYaEntregado,
     writeCheckCache,
     dropCheckCache,
+    clearCheckCache,
     normalizeEntregaDetail,
     postEntrega,
     fetchEntregas,

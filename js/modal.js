@@ -81,8 +81,9 @@
     el.dataset.type = type;
     el.dataset.dismissible =
       opts.dismissible === false || isLoading ? "0" : "1";
-    icon.className = `qb-modal-icon is-${type}`;
-    icon.innerHTML = ICONS[type] || ICONS.info;
+    const danger = !!opts.danger;
+    icon.className = `qb-modal-icon is-${danger && type === "confirm" ? "warn" : type}`;
+    icon.innerHTML = danger && type === "confirm" ? ICONS.warn : ICONS[type] || ICONS.info;
     title.textContent = opts.title || "";
 
     if (opts.text) {
@@ -107,26 +108,60 @@
 
     actions.innerHTML = "";
     const isConfirm = type === "confirm";
+    const extraButtons = Array.isArray(opts.extraButtons) ? opts.extraButtons : [];
+    const tagged = extraButtons.length > 0;
 
     if (!isLoading) {
+      const built = {};
       if (isConfirm) {
         const cancel = document.createElement("button");
         cancel.type = "button";
         cancel.className = "btn btn-soft btn-block";
         cancel.textContent = opts.cancelText || "Cancelar";
-        cancel.addEventListener("click", () => close(false));
-        actions.appendChild(cancel);
+        cancel.addEventListener("click", () => close(tagged ? "cancel" : false));
+        built.cancel = cancel;
       }
 
       const ok = document.createElement("button");
       ok.type = "button";
       ok.className = `btn btn-block ${
-        type === "error" ? "btn-danger" : type === "warn" ? "btn-warn" : "btn-primary"
+        opts.okClass ||
+        (danger || type === "error"
+          ? "btn-danger"
+          : type === "warn"
+            ? "btn-warn"
+            : "btn-primary")
       }`;
       ok.textContent = opts.okText || (isConfirm ? "Confirmar" : "OK");
-      ok.addEventListener("click", () => close(true));
-      actions.appendChild(ok);
-      requestAnimationFrame(() => ok.focus());
+      ok.addEventListener("click", () => close(tagged ? "ok" : true));
+      built.ok = ok;
+
+      extraButtons.forEach((item) => {
+        if (!item || !item.id) return;
+        const extra = document.createElement("button");
+        extra.type = "button";
+        extra.className = `btn btn-block ${item.className || "btn-soft"}`;
+        extra.textContent = item.text || item.id;
+        extra.addEventListener("click", () => close(item.id));
+        built[item.id] = extra;
+      });
+
+      const order = Array.isArray(opts.buttonOrder) && opts.buttonOrder.length
+        ? opts.buttonOrder
+        : ["cancel", "ok"].concat(extraButtons.map((item) => item && item.id).filter(Boolean));
+      const seen = {};
+      order.forEach((id) => {
+        if (!built[id] || seen[id]) return;
+        seen[id] = true;
+        actions.appendChild(built[id]);
+      });
+      Object.keys(built).forEach((id) => {
+        if (!seen[id]) actions.appendChild(built[id]);
+      });
+
+      const focusEl =
+        opts.focus === "cancel" && built.cancel ? built.cancel : ok;
+      requestAnimationFrame(() => focusEl.focus());
     } else {
       actions.hidden = true;
     }

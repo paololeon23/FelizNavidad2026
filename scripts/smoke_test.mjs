@@ -49,11 +49,15 @@ const apiJs = fs.readFileSync(path.join(root, "js/api.js"), "utf8");
 assert(apiJs.includes("localAuth"), "login con fallback local");
 assert(apiJs.includes("credenciales_invalidas"), "rechazo duro solo credenciales");
 
-const workers = JSON.parse(
-  fs.readFileSync(path.join(root, "data/trabajadores.json"), "utf8")
+const personal = JSON.parse(
+  fs.readFileSync(path.join(root, "data/personal_trabajadores.json"), "utf8")
 );
-assert(workers.byDni && workers.byDni["70839380"], "catálogo tiene 70839380");
-assert(workers.byDni["10007166"], "catálogo tiene 10007166");
+const hijos = JSON.parse(
+  fs.readFileSync(path.join(root, "data/hijos_trabajadores.json"), "utf8")
+);
+assert(Array.isArray(personal) && personal.length === 890, "catálogo 890 trabajadores");
+assert(personal.some((w) => w.DNI === "70839380"), "catálogo tiene 70839380");
+assert(hijos.some((h) => h.DNI_Padre === "48001631"), "hijos enlazados por DNI padre");
 
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 assert(index.includes("session-restore"), "anti-parpadeo sesión");

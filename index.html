@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650;9..144,700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/app.css?v=53" />
   <title>QBerries · Entrega de Canastas y Juguetes</title>
   <script>
     /* Evita parpadeo del login si ya hay sesión */
@@ -186,7 +186,7 @@
               <ul class="worker-chips">
                 <li><span>DNI</span><strong id="worker-dni">—</strong></li>
                 <li><span>Área</span><strong id="worker-area">—</strong></li>
-                <li><span>Fundo</span><strong id="worker-fundo">—</strong></li>
+                <li><span>Cargo</span><strong id="worker-cargo">—</strong></li>
               </ul>
             </div>
           </div>
@@ -203,14 +203,14 @@
             <span class="check-label">Canasta</span>
             <span class="check-sub">Navideña</span>
           </label>
-          <label class="check-tile">
+          <label class="check-tile" id="tile-regalos">
             <input type="checkbox" id="chk-regalos" />
             <span class="check-tick" aria-hidden="true"></span>
             <span class="check-visual regalos" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M12 7c-2-3-5-3-5 0 0 2 2 3 5 4 3-1 5-2 5-4 0-3-3-3-5 0Zm-7 4h14v2H5zm1 3h12l-1 7H7z"/></svg>
             </span>
             <span class="check-label">Regalos</span>
-            <span class="check-sub">Juguetes</span>
+            <span class="check-sub" id="regalos-sub">Juguetes</span>
           </label>
         </fieldset>
 
@@ -222,7 +222,19 @@
             </div>
             <span id="hijos-count" class="hijos-count">0</span>
           </div>
-          <div id="hijos-list" class="hijos-list"></div>
+          <div id="hijos-list" class="hijos-list">
+            <table class="hijos-table" aria-label="Tabla de hijos">
+              <thead>
+                <tr>
+                  <th>Hijo</th>
+                  <th>DNI</th>
+                  <th>Edad</th>
+                  <th>Sexo</th>
+                </tr>
+              </thead>
+              <tbody id="hijos-body"></tbody>
+            </table>
+          </div>
         </section>
       </div>
 
@@ -232,10 +244,10 @@
           class="slide-confirm"
           role="button"
           tabindex="0"
-          aria-label="Desliza para guardar entrega"
+          aria-label="Desliza para enviar entrega"
         >
           <div class="slide-track">
-            <span class="slide-hint">Desliza para guardar</span>
+            <span class="slide-hint">Desliza para enviar</span>
             <div class="slide-knob" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M8.6 4.6 7.2 6l6 6-6 6 1.4 1.4L16 12z"/></svg>
             </div>
@@ -273,13 +285,13 @@
   <script src="js/vendor/jspdf.umd.min.js" defer></script>
   <script src="js/ui-guard.js" defer></script>
   <script src="js/config.js" defer></script>
-  <script src="js/voice.js" defer></script>
+  <script src="js/voice.js?v=45" defer></script>
   <script src="js/scanner.js" defer></script>
-  <script src="js/modal.js" defer></script>
-  <script src="js/data.js?v=42" defer></script>
-  <script src="js/api.js?v=42" defer></script>
-  <script src="js/queue.js?v=42" defer></script>
+  <script src="js/modal.js?v=51" defer></script>
+  <script src="js/data.js?v=50" defer></script>
+  <script src="js/api.js?v=50" defer></script>
+  <script src="js/queue.js?v=50" defer></script>
   <script src="js/report.js" defer></script>
-  <script src="js/app.js?v=42" defer></script>
+  <script src="js/app.js?v=51" defer></script>
 </body>
 </html>

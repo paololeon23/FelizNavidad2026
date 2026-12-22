@@ -129,14 +129,117 @@
     startServerSync();
   }
 
+  async function downloadPdfCelular() {
+    Modal.loading(
+      "Generando PDF",
+      "Espere un momento. Estamos preparando el reporte del celular…"
+    );
+    try {
+      const result = await Report.downloadLocalPdf();
+      Modal.hideLoading();
+      await Modal.success(
+        "PDF local listo",
+        `Se descargó el reporte con ${result.total} entrega(s), orden A–Z.`
+      );
+      return true;
+    } catch (err) {
+      Modal.hideLoading();
+      if (err && err.message === "empty") {
+        await Modal.warn("Sin entregas", "Aún no hay registros en este celular.");
+      } else {
+        await Modal.error("No se pudo crear el PDF", "Intenta de nuevo.");
+      }
+      return false;
+    } finally {
+      Modal.hideLoading();
+    }
+  }
+
+  async function wipeTestCache() {
+    const locales = (AppData.listEntregas && AppData.listEntregas()) || [];
+    const pending =
+      SyncQueue && typeof SyncQueue.pendingCount === "function"
+        ? SyncQueue.pendingCount()
+        : 0;
+    const first = await Modal.confirm(
+      "¿Borrar caché?",
+      `Hay ${locales.length} entrega(s) y ${pending} pendiente(s) en este celular.\n\nPara guardar la prueba, descarga primero el PDF celular. Después borra todo y comienza de cero. La sesión se mantiene.`,
+      {
+        okText: "Borrar todo",
+        cancelText: "Cancelar",
+        danger: true,
+        focus: "cancel",
+        buttonOrder: ["pdf", "ok", "cancel"],
+        extraButtons: [
+          { id: "pdf", text: "PDF celular", className: "btn-accent" },
+        ],
+      }
+    );
+    if (first === "pdf") {
+      await downloadPdfCelular();
+      return wipeTestCache();
+    }
+    if (first !== "ok") return;
+
+    const sure = await Modal.confirm(
+      "Confirmar borrado",
+      "Se eliminan las entregas, la cola y el caché de este celular. La sesión se mantiene para comenzar de cero.",
+      {
+        okText: "Sí, borrar todo",
+        cancelText: "No",
+        danger: true,
+        focus: "cancel",
+      }
+    );
+    if (sure !== true && sure !== "ok") return;
+
+    if (AppData.clearEntregas) AppData.clearEntregas();
+    if (Api.clearCheckCache) Api.clearCheckCache();
+    if (SyncQueue && typeof SyncQueue.clearAll === "function") SyncQueue.clearAll();
+    entregasSesion = 0;
+    try {
+      sessionStorage.setItem("qb_entregas", "0");
+    } catch (_) {
+      /* ignore */
+    }
+    updateEntregasCount();
+    updateSyncUi();
+
+    Modal.loading("Actualizando", "Trayendo el GET nuevo del servidor…");
+    try {
+      if (Api.syncServerEntregas) await Api.syncServerEntregas({ force: true });
+    } catch (_) {
+      /* si no hay red, el celular queda en cero hasta el próximo GET */
+    }
+    Modal.hideLoading();
+
+    const restored = ((AppData.listEntregas && AppData.listEntregas()) || []).length;
+    await Modal.success(
+      "Caché borrado",
+      restored
+        ? `El celular quedó limpio. El servidor devolvió ${restored} entrega(s) oficiales.`
+        : "El celular quedó en cero. Ya puedes comenzar de nuevo."
+    );
+  }
+
   async function logoutOperator() {
     const name = (sessionUser && sessionUser.nombre) || "operador";
-    const ok = await Modal.confirm(
+    const action = await Modal.confirm(
       "¿Cambiar de usuario?",
-      `${name}\n\nSolo cierra la sesión. No se borran entregas ni la cola pendiente.`,
-      { okText: "Cerrar sesión", cancelText: "Seguir" }
+      `${name}\n\nSolo cierra la sesión. No se borran entregas ni la cola pendiente.\n\nBorrar caché es para la prueba: limpia este celular y deja empezar de cero.`,
+      {
+        okText: "Cerrar sesión",
+        cancelText: "Seguir",
+        extraButtons: [
+          { id: "wipe", text: "Borrar caché", className: "btn-danger" },
+        ],
+      }
     );
-    if (!ok) return;
+    if (action === "wipe") {
+      await wipeTestCache();
+      return;
+    }
+    if (action !== "ok" && action !== true) return;
 
     sessionOk = false;
     sessionUser = null;
@@ -321,7 +424,8 @@
     yaEntregadoShowing = true;
     yaEntregadoLockDni = dni;
 
-    Voice.speakNow("Ya entregado");
+    if (Voice.speakQueued) Voice.speakQueued("Ya entregado");
+    else Voice.speakNow("Ya entregado");
     const packed = buildYaEntregadoHtml(worker, check);
     return Modal.warn("Ya se entregó el regalo", packed.text, {
       html: packed.html,
@@ -448,7 +552,7 @@
             Voice.speakNow("No encontrado");
             Modal.error(
               "Trabajador no encontrado",
-              `No hay registro con DNI ${dni} en data/trabajadores.json.`
+              `No hay registro con DNI ${dni} en la lista de trabajadores.`
             );
             return;
           }
@@ -463,7 +567,7 @@
     Voice.speakNow("No encontrado");
     Modal.error(
       "Trabajador no encontrado",
-      `No hay registro con DNI ${dni} en data/trabajadores.json.`
+      `No hay registro con DNI ${dni} en la lista de trabajadores.`
     );
   }
 
@@ -482,9 +586,10 @@
     $("#worker-name").textContent = currentWorker.nombre;
     $("#worker-dni").textContent = currentWorker.dni;
     $("#worker-area").textContent = currentWorker.area;
-    $("#worker-fundo").textContent = currentWorker.fundo;
+    $("#worker-cargo").textContent = currentWorker.cargo || currentWorker.fundo;
     $("#chk-canasta").checked = false;
     $("#chk-regalos").checked = false;
+    syncRegalosPorHijos();
     syncCheckTiles();
     renderHijos();
 
@@ -492,15 +597,51 @@
     showView("entrega");
   }
 
+  function workerTieneHijos(worker) {
+    return !!(worker && Array.isArray(worker.hijos) && worker.hijos.length);
+  }
+
+  /** Juguetes solo si el DNI tiene hijos en hijos_trabajadores.json */
+  function syncRegalosPorHijos() {
+    const chk = $("#chk-regalos");
+    const tile = $("#tile-regalos");
+    const sub = $("#regalos-sub");
+    const ok = workerTieneHijos(currentWorker);
+    if (chk) {
+      chk.disabled = !ok;
+      if (!ok) chk.checked = false;
+    }
+    if (tile) {
+      tile.classList.toggle("is-locked", !ok);
+      tile.setAttribute("aria-disabled", ok ? "false" : "true");
+      tile.title = ok ? "" : "Sin hijos registrados: no corresponde juguetes";
+    }
+    if (sub) sub.textContent = ok ? "Juguetes" : "Sin hijos";
+  }
+
   function syncCheckTiles() {
     $$(".check-tile").forEach((tile) => {
       const input = tile.querySelector("input");
-      tile.classList.toggle("is-checked", !!(input && input.checked));
+      tile.classList.toggle("is-checked", !!(input && input.checked && !input.disabled));
     });
   }
 
   $$(".check-tile input").forEach((input) => {
-    input.addEventListener("change", syncCheckTiles);
+    input.addEventListener("change", () => {
+      if (input.id === "chk-regalos" && !workerTieneHijos(currentWorker)) {
+        input.checked = false;
+      }
+      syncCheckTiles();
+    });
+  });
+
+  $("#tile-regalos")?.addEventListener("click", (e) => {
+    if (!workerTieneHijos(currentWorker)) {
+      e.preventDefault();
+      const chk = $("#chk-regalos");
+      if (chk) chk.checked = false;
+      syncCheckTiles();
+    }
   });
 
   function escapeHtml(s) {
@@ -516,33 +657,51 @@
     return t ? t.charAt(0).toUpperCase() : "?";
   }
 
-  /** Hijos solo lectura (vienen de la BD) */
+  function sexoLabel(sexo) {
+    const s = String(sexo || "").toUpperCase();
+    if (s === "F") return "F";
+    if (s === "M") return "M";
+    return "—";
+  }
+
+  /** Hijos solo lectura: tabla enlazada por DNI del trabajador */
   function renderHijos() {
     const listEl = $("#hijos-list");
+    const body = $("#hijos-body");
+    const table = listEl ? listEl.querySelector(".hijos-table") : null;
     const countEl = $("#hijos-count");
     const list = currentWorker?.hijos || [];
     if (countEl) countEl.textContent = String(list.length);
     if (!listEl) return;
 
     if (!list.length) {
-      listEl.innerHTML =
-        '<p class="hijos-empty">Sin hijos registrados en la base de datos</p>';
+      if (table) table.hidden = true;
+      let empty = listEl.querySelector(".hijos-empty");
+      if (!empty) {
+        empty = document.createElement("p");
+        empty.className = "hijos-empty";
+        listEl.appendChild(empty);
+      }
+      empty.hidden = false;
+      empty.textContent = "Sin hijos registrados en la base de datos";
+      if (body) body.innerHTML = "";
       return;
     }
 
-    listEl.innerHTML = list
+    if (table) table.hidden = false;
+    const empty = listEl.querySelector(".hijos-empty");
+    if (empty) empty.hidden = true;
+    if (!body) return;
+
+    body.innerHTML = list
       .map(
         (hijo) => `
-      <article class="hijo-card">
-        <div class="hijo-avatar" aria-hidden="true">${escapeHtml(
-          initialOf(hijo.nombre)
-        )}</div>
-        <div>
-          <p class="hijo-name">${escapeHtml(hijo.nombre || "—")}</p>
-          <p class="hijo-meta">${Number(hijo.edad) || 0} años</p>
-        </div>
-        <span class="hijo-rango">${escapeHtml(hijo.rango || "—")}</span>
-      </article>`
+      <tr>
+        <td class="hijo-name">${escapeHtml(hijo.nombre || "—")}</td>
+        <td>${escapeHtml(hijo.dni || "—")}</td>
+        <td>${Number.isFinite(Number(hijo.edad)) ? Number(hijo.edad) : "—"}</td>
+        <td>${escapeHtml(sexoLabel(hijo.sexo))}</td>
+      </tr>`
       )
       .join("");
   }
@@ -563,26 +722,26 @@
     if (!currentWorker) return false;
 
     const canasta = $("#chk-canasta").checked;
-    const regalos = $("#chk-regalos").checked;
+    const regalos = workerTieneHijos(currentWorker) && $("#chk-regalos").checked;
 
     if (!canasta && !regalos) {
       return false;
     }
 
-    // Bloqueo duro: local + cola + cache, y si hay red el GET nuevo del servidor
+    // Con red: el GET nuevo manda. La cola de este celular sí se sostiene.
     const yaLocal = Api.peekYaEntregado
       ? Api.peekYaEntregado(currentWorker.dni)
       : { ya_entregado: false };
-    if (yaLocal && yaLocal.ya_entregado && yaLocal.fuente !== "cache") {
-      showYaEntregadoModal(currentWorker, yaLocal);
-      resetSlideConfirm();
-      return false;
-    }
 
     const canAskServer =
       Api.configured() &&
       typeof navigator !== "undefined" &&
       navigator.onLine !== false;
+    if (canAskServer && yaLocal && yaLocal.ya_entregado && yaLocal.fuente === "cola") {
+      showYaEntregadoModal(currentWorker, yaLocal);
+      resetSlideConfirm();
+      return false;
+    }
     if (canAskServer) {
       Modal.loading(
         "Verificando entrega",
@@ -629,7 +788,8 @@
       dni: currentWorker.dni,
       nombre: currentWorker.nombre,
       area: currentWorker.area,
-      fundo: currentWorker.fundo,
+      cargo: currentWorker.cargo || currentWorker.fundo,
+      fundo: currentWorker.cargo || currentWorker.fundo,
       canasta,
       regalos,
       juguetes: regalos,
@@ -667,7 +827,7 @@
     slideX = 0;
     slideKnob.style.transform = "translateX(0px)";
     if (slideHint) {
-      slideHint.textContent = "Desliza para guardar";
+      slideHint.textContent = "Desliza para enviar";
       slideHint.style.opacity = "1";
     }
   }
@@ -679,7 +839,7 @@
     slideKnob.style.transform = `translateX(${max}px)`;
     if (slideHint) {
       slideHint.style.opacity = "1";
-      slideHint.textContent = "Guardado";
+      slideHint.textContent = "Enviado";
     }
   }
 
@@ -862,26 +1022,9 @@
 
   $("#btn-report-local").addEventListener("click", async () => {
     Scanner.setPaused(true);
-    Modal.loading(
-      "Generando PDF",
-      "Espere un momento. Estamos preparando el reporte del celular…"
-    );
     try {
-      const result = await Report.downloadLocalPdf();
-      Modal.hideLoading();
-      await Modal.success(
-        "PDF local listo",
-        `Se descargó el reporte con ${result.total} entrega(s), orden A–Z.`
-      );
-    } catch (err) {
-      Modal.hideLoading();
-      if (err && err.message === "empty") {
-        await Modal.warn("Sin entregas", "Aún no hay registros en este celular.");
-      } else {
-        await Modal.error("No se pudo crear el PDF", "Intenta de nuevo.");
-      }
+      await downloadPdfCelular();
     } finally {
-      Modal.hideLoading();
       if (views.scan.classList.contains("is-active")) Scanner.setPaused(false);
     }
   });

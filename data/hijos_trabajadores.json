@@ -1,0 +1,4736 @@
+[
+  {
+    "DNI_Padre": "71707499",
+    "Apellidos_Nombres_Padre": "ABANTO GARRIDO SUSANA ESPERANZA",
+    "DNI_Hijo": "92724496",
+    "Nombres_Hijo": "CHAVEZ ABANTO CATTALEYA BELEN",
+    "Fecha_Nacimiento": "24-01-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48001631",
+    "Apellidos_Nombres_Padre": "ABANTO SANCHEZ ANALI",
+    "DNI_Hijo": "93042880",
+    "Nombres_Hijo": "HUACCHA ABANTO AYTANA SAHILY",
+    "Fecha_Nacimiento": "01-09-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48001631",
+    "Apellidos_Nombres_Padre": "ABANTO SANCHEZ ANALI",
+    "DNI_Hijo": "90965156",
+    "Nombres_Hijo": "HUACCHA ABANTO SAMIRA HEILEY",
+    "Fecha_Nacimiento": "17-09-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "46266888",
+    "Apellidos_Nombres_Padre": "ACEVEDO PEREZ ELENA ROSMERY",
+    "DNI_Hijo": "81684318",
+    "Nombres_Hijo": "ACEVEDO ACEVEDO VALERIA KAORY",
+    "Fecha_Nacimiento": "29-10-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "74293121",
+    "Apellidos_Nombres_Padre": "ACUÑA FELIX ANTHONY RENZZO",
+    "DNI_Hijo": "93195640",
+    "Nombres_Hijo": "ACUÑA GALARRETA ANTHONY ISMAEL",
+    "Fecha_Nacimiento": "27-12-2022",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74293121",
+    "Apellidos_Nombres_Padre": "ACUÑA FELIX ANTHONY RENZZO",
+    "DNI_Hijo": "94534069",
+    "Nombres_Hijo": "ACUÑA GALARRETA NOAH ADRIEL",
+    "Fecha_Nacimiento": "03-02-2026",
+    "Edad": 0,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "47037854",
+    "Apellidos_Nombres_Padre": "AGREDA GONZALES SEGUNDO FRANCISCO",
+    "DNI_Hijo": "79944294",
+    "Nombres_Hijo": "AGREDA TERRONES LUZ CLARITA",
+    "Fecha_Nacimiento": "07-10-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48877381",
+    "Apellidos_Nombres_Padre": "AGUILAR ANGULO GIANELLA PAOLA",
+    "DNI_Hijo": "93486973",
+    "Nombres_Hijo": "AMAYA  AGUILAR  MATHIAS DASSIEL",
+    "Fecha_Nacimiento": "02-08-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48877381",
+    "Apellidos_Nombres_Padre": "AGUILAR ANGULO GIANELLA PAOLA",
+    "DNI_Hijo": "79751737",
+    "Nombres_Hijo": "BAUTISTA AGUILAR DYLAN EMILIANO",
+    "Fecha_Nacimiento": "10-07-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "76172812",
+    "Apellidos_Nombres_Padre": "AGUILAR FERNANDEZ YRVIN YVAN",
+    "DNI_Hijo": "92090417",
+    "Nombres_Hijo": "AGUILAR LOPEZ LIA IVANA COSSET",
+    "Fecha_Nacimiento": "09-05-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "43489627",
+    "Apellidos_Nombres_Padre": "AGUILAR LARA ROSA OLGA",
+    "DNI_Hijo": "79931868",
+    "Nombres_Hijo": "VALDERRAMA AGUILAR ISAMAR ESTHER",
+    "Fecha_Nacimiento": "16-10-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "43489627",
+    "Apellidos_Nombres_Padre": "AGUILAR LARA ROSA OLGA",
+    "DNI_Hijo": "90784908",
+    "Nombres_Hijo": "VALDERRAMA AGUILAR MOISES FABIAN",
+    "Fecha_Nacimiento": "15-05-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "80181968",
+    "Apellidos_Nombres_Padre": "AGUILAR OTINIANO RICHARD AUGUSTO",
+    "DNI_Hijo": "93191240",
+    "Nombres_Hijo": "AGUILAR OTINIANO CARMELITA ESTHER",
+    "Fecha_Nacimiento": "23-12-2022",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47765463",
+    "Apellidos_Nombres_Padre": "AGUILAR VERGARA OSCAR WILMER",
+    "DNI_Hijo": "94431640",
+    "Nombres_Hijo": "AGUILAR RODRIGUEZ JADE MAEL",
+    "Fecha_Nacimiento": "29-10-2025",
+    "Edad": 1,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "77703750",
+    "Apellidos_Nombres_Padre": "AGUIRRE GARCIA ARMANDO JHONATAN",
+    "DNI_Hijo": "94005397",
+    "Nombres_Hijo": "AGUIRRE PONCE ALINA CRISTEL",
+    "Fecha_Nacimiento": "11-10-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77703750",
+    "Apellidos_Nombres_Padre": "AGUIRRE GARCIA ARMANDO JHONATAN",
+    "DNI_Hijo": "92433534",
+    "Nombres_Hijo": "AGUIRRE PONCE NAJAIDA BRIGITH",
+    "Fecha_Nacimiento": "04-07-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "45861575",
+    "Apellidos_Nombres_Padre": "AGUIRRE OBESO FREDESMINDA ROXANA",
+    "DNI_Hijo": "92526719",
+    "Nombres_Hijo": "CORREA AGUIRRE ALDAIR ALESSANDRO",
+    "Fecha_Nacimiento": "07-09-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "45738299",
+    "Apellidos_Nombres_Padre": "AGUSTIN REYES FRANCISCO",
+    "DNI_Hijo": "911883354",
+    "Nombres_Hijo": "AGUSTIN  HURTADO JHORDYN KARIM",
+    "Fecha_Nacimiento": "28-01-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "75458787",
+    "Apellidos_Nombres_Padre": "ALAYO PAREDES JUANITA MARIA FERNANDA",
+    "DNI_Hijo": "91546785",
+    "Nombres_Hijo": "BACA ALAYO VALERIA ALEXANDRA",
+    "Fecha_Nacimiento": "16-10-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "40607650",
+    "Apellidos_Nombres_Padre": "ALCANTARA MOYA SILVIA OTILIA",
+    "DNI_Hijo": "81782989",
+    "Nombres_Hijo": "CALDERON ALCANTARA MATHIAS ALBERTO",
+    "Fecha_Nacimiento": "25-07-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "60383327",
+    "Apellidos_Nombres_Padre": "ALCANTARA TANTA SHIRLEY TATIANA",
+    "DNI_Hijo": "93014784",
+    "Nombres_Hijo": "ROJAS ALCANTARA ADRIANA JAZMIN",
+    "Fecha_Nacimiento": "11-08-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "08889246",
+    "Apellidos_Nombres_Padre": "ALFARO GARCIA HENRY WILLIAM",
+    "DNI_Hijo": "92095635",
+    "Nombres_Hijo": "ALFARO NARRO CATALEYA SOFIA",
+    "Fecha_Nacimiento": "06-09-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "60245128",
+    "Apellidos_Nombres_Padre": "ALFARO MORALES IRWING DANIEL",
+    "DNI_Hijo": "79741377",
+    "Nombres_Hijo": "ALFARO CHINCHAY GREGORY GABRIEL JAMES",
+    "Fecha_Nacimiento": "03-07-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74713177",
+    "Apellidos_Nombres_Padre": "ALFARO PLASENCIA YURICO ESTHER",
+    "DNI_Hijo": "91003707",
+    "Nombres_Hijo": "CASTREJON ALFARO BRUNELLA SOFIA",
+    "Fecha_Nacimiento": "13-10-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "72211885",
+    "Apellidos_Nombres_Padre": "AMAYA FERRER JONEL FREDDY",
+    "DNI_Hijo": "93486973",
+    "Nombres_Hijo": "AMAYA  AGUILAR  MATHIAS DASSIEL",
+    "Fecha_Nacimiento": "02-08-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "73074018",
+    "Apellidos_Nombres_Padre": "ANTICONA MONZON JOSELITO SANTIAGO",
+    "DNI_Hijo": "92182327",
+    "Nombres_Hijo": "ANTICONA PASTOR ALISSON IVETTE ADABELLA",
+    "Fecha_Nacimiento": "12-11-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73074015",
+    "Apellidos_Nombres_Padre": "ANTICONA MONZON LELIS BUENAVENTURA",
+    "DNI_Hijo": "79727422",
+    "Nombres_Hijo": "ANTICONA PASTOR CRISTEL CATALEYA",
+    "Fecha_Nacimiento": "17-06-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73074015",
+    "Apellidos_Nombres_Padre": "ANTICONA MONZON LELIS BUENAVENTURA",
+    "DNI_Hijo": "91226643",
+    "Nombres_Hijo": "ANTICONA PASTOR SARITA YASURI",
+    "Fecha_Nacimiento": "10-03-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73074016",
+    "Apellidos_Nombres_Padre": "ANTICONA MONZON SANTOS MELANIA",
+    "DNI_Hijo": "90357591",
+    "Nombres_Hijo": "ALTAMIRANO ANTICONA CARLOS JHAIR",
+    "Fecha_Nacimiento": "07-08-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "73074016",
+    "Apellidos_Nombres_Padre": "ANTICONA MONZON SANTOS MELANIA",
+    "DNI_Hijo": "92042002",
+    "Nombres_Hijo": "ALTAMIRANO ANTICONA CRISTIAN GAEL",
+    "Fecha_Nacimiento": "01-10-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "43625734",
+    "Apellidos_Nombres_Padre": "AQUINO PEREZ PASCUALA",
+    "DNI_Hijo": "90363068",
+    "Nombres_Hijo": "CARRION AQUINO ANGEL GRABIEL SALOMON",
+    "Fecha_Nacimiento": "10-08-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "76603514",
+    "Apellidos_Nombres_Padre": "ARANA AMAMBAL ALEJANDRINA",
+    "DNI_Hijo": "93414800",
+    "Nombres_Hijo": "MAURICIO ARANA ABEL",
+    "Fecha_Nacimiento": "06-06-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "42649405",
+    "Apellidos_Nombres_Padre": "ARANA CRISOLOGO MAGALI JANETT",
+    "DNI_Hijo": "90432449",
+    "Nombres_Hijo": "POLO ARANA ERICK",
+    "Fecha_Nacimiento": "02-10-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "45336731",
+    "Apellidos_Nombres_Padre": "ARANDA CESIAS NILA ROSA",
+    "DNI_Hijo": "93508997",
+    "Nombres_Hijo": "ALFARO ARANDA RUTH LUCIANA",
+    "Fecha_Nacimiento": "19-08-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71001680",
+    "Apellidos_Nombres_Padre": "ARCE PEREZ YANITZA YABELIN",
+    "DNI_Hijo": "92812317",
+    "Nombres_Hijo": "GIL ARCE SAJAMY LISNEYDA",
+    "Fecha_Nacimiento": "22-03-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "46202415",
+    "Apellidos_Nombres_Padre": "ARCE QUIROZ DILMA ANELI",
+    "DNI_Hijo": "91336247",
+    "Nombres_Hijo": "RODRIGUEZ ARCE CAMILA YAMILET",
+    "Fecha_Nacimiento": "23-05-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70376936",
+    "Apellidos_Nombres_Padre": "ARCE VILLANUEVA PERLA TATIANA",
+    "DNI_Hijo": "92924369",
+    "Nombres_Hijo": "MENDOZA ARCE JAILANY DARIANA",
+    "Fecha_Nacimiento": "07-06-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "60611009",
+    "Apellidos_Nombres_Padre": "AREDO CRUZ KENYU OMAR",
+    "DNI_Hijo": "93213358",
+    "Nombres_Hijo": "AREDO LAVADO ERICA BRILLIT",
+    "Fecha_Nacimiento": "07-12-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71767080",
+    "Apellidos_Nombres_Padre": "AREDO UCEDA MAICOL ABEL",
+    "DNI_Hijo": "93467988",
+    "Nombres_Hijo": "AREDO ARGOMEDO JHEREMY DARIEL ABEL",
+    "Fecha_Nacimiento": "17-07-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71767080",
+    "Apellidos_Nombres_Padre": "AREDO UCEDA MAICOL ABEL",
+    "DNI_Hijo": "92327392",
+    "Nombres_Hijo": "AREDO ARGOMEDO STHIVEN GAEL",
+    "Fecha_Nacimiento": "22-04-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48362543",
+    "Apellidos_Nombres_Padre": "ARENAS ALVAREZ DEYSI MARISOL",
+    "DNI_Hijo": "91204016",
+    "Nombres_Hijo": "ESPINOZA ARENAS ALISON YAMILETH",
+    "Fecha_Nacimiento": "26-02-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47958945",
+    "Apellidos_Nombres_Padre": "ARRESTEGUI RAMOS JOSEPH YEAN PIERE",
+    "DNI_Hijo": "91948481",
+    "Nombres_Hijo": "ARRESTEGUI QUIROZ MATTHEW JOSEPI",
+    "Fecha_Nacimiento": "27-07-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71760731",
+    "Apellidos_Nombres_Padre": "ARROYO EVANGELISTA MAGALI NOEMI",
+    "DNI_Hijo": "90618894",
+    "Nombres_Hijo": "CASTILLO ARROYO SAID JHULEN",
+    "Fecha_Nacimiento": "07-02-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "73799359",
+    "Apellidos_Nombres_Padre": "ARROYO ROJAS YURI MARILIN",
+    "DNI_Hijo": "93950514",
+    "Nombres_Hijo": "VENTURO ARROYO DANNA CRISTEL",
+    "Fecha_Nacimiento": "24-08-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73807961",
+    "Apellidos_Nombres_Padre": "ARROYO ZAVALETA DARLI ELISA",
+    "DNI_Hijo": "91785182",
+    "Nombres_Hijo": "REYES ARROYO ANDERSON SEBASTIAN",
+    "Fecha_Nacimiento": "22-03-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48569139",
+    "Apellidos_Nombres_Padre": "ASPAJO MORI CONSUELO ELIZABETH",
+    "DNI_Hijo": "81816650",
+    "Nombres_Hijo": "NUREÑA ASPAJO FATIMA VALESKA",
+    "Fecha_Nacimiento": "28-12-2015",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48569139",
+    "Apellidos_Nombres_Padre": "ASPAJO MORI CONSUELO ELIZABETH",
+    "DNI_Hijo": "81516650",
+    "Nombres_Hijo": "NUREÑA ASPAJO FATIMA VALESKA",
+    "Fecha_Nacimiento": "28-12-2015",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47223624",
+    "Apellidos_Nombres_Padre": "ASUNCION RUBIO CARMEN ROSA",
+    "DNI_Hijo": "79827237",
+    "Nombres_Hijo": "ORTIZ ASUNCION ANDREA YASUMI",
+    "Fecha_Nacimiento": "27-08-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47223624",
+    "Apellidos_Nombres_Padre": "ASUNCION RUBIO CARMEN ROSA",
+    "DNI_Hijo": "80766408",
+    "Nombres_Hijo": "ORTIZ ASUNCION ESMERALDA YASMIN",
+    "Fecha_Nacimiento": "02-07-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76537917",
+    "Apellidos_Nombres_Padre": "ASUNCION RUBIO ROXANA ESTHER",
+    "DNI_Hijo": "90622932",
+    "Nombres_Hijo": "PUEMAPE ASUNCION STEVEN VALIER",
+    "Fecha_Nacimiento": "10-02-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "46793271",
+    "Apellidos_Nombres_Padre": "AVALOS MORALES YOANA MARLENY",
+    "DNI_Hijo": "91296715",
+    "Nombres_Hijo": "AREDO AVALOS JHONATAN ALDAIR",
+    "Fecha_Nacimiento": "27-04-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74966413",
+    "Apellidos_Nombres_Padre": "AZAÑERO RODRIGUEZ JUVIRI EMMA JULIA",
+    "DNI_Hijo": "90005371",
+    "Nombres_Hijo": "CEPEDA AZAÑERO JADEN SAMIR",
+    "Fecha_Nacimiento": "01-01-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "63285701",
+    "Apellidos_Nombres_Padre": "BARRETO AGUIRRE ROSALY ELENA",
+    "DNI_Hijo": "92889942",
+    "Nombres_Hijo": "ZAVALETA BARRETO AITANA MELINA",
+    "Fecha_Nacimiento": "13-05-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "80509408",
+    "Apellidos_Nombres_Padre": "BARRETO RUIZ CARITO DOLORES",
+    "DNI_Hijo": "90824021",
+    "Nombres_Hijo": "SALDAÑA BARRETO BRYTANI ELIZABETH",
+    "Fecha_Nacimiento": "16-06-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76962248",
+    "Apellidos_Nombres_Padre": "BAUTISTA CASTILLO BRAYAN ALEXANDER",
+    "DNI_Hijo": "94772385",
+    "Nombres_Hijo": "BAUTISTA  QUIROZ  ALISSON EMILIA",
+    "Fecha_Nacimiento": "03-09-2026",
+    "Edad": 0,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76953745",
+    "Apellidos_Nombres_Padre": "BAYLON GOMEZ RENZO SAUL",
+    "DNI_Hijo": "93185152",
+    "Nombres_Hijo": "BAYLON CHACON SAMY DANAE",
+    "Fecha_Nacimiento": "19-12-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77817068",
+    "Apellidos_Nombres_Padre": "BAZAN PIZARRO ELOISA ESTELITA",
+    "DNI_Hijo": "81348340",
+    "Nombres_Hijo": "CHAVEZ BAZAN ANGGELO ANUEL JHAIR",
+    "Fecha_Nacimiento": "29-12-2015",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71412624",
+    "Apellidos_Nombres_Padre": "BECERRA CULQUICHICON YUBIRI VANESSA",
+    "DNI_Hijo": "91561891",
+    "Nombres_Hijo": "CHUQUIPOMA BECERRA VANIA ANGELLY",
+    "Fecha_Nacimiento": "27-10-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70374082",
+    "Apellidos_Nombres_Padre": "BERMUDEZ VILLANUEVA LIDIA FLOR DE MARIA",
+    "DNI_Hijo": "81840597",
+    "Nombres_Hijo": "BERMUDEZ VILLANUEVA GALA YAMILET",
+    "Fecha_Nacimiento": "26-07-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70374082",
+    "Apellidos_Nombres_Padre": "BERMUDEZ VILLANUEVA LIDIA FLOR DE MARIA",
+    "DNI_Hijo": "92244149",
+    "Nombres_Hijo": "JARA BERMUDEZ YAIZA KHALESSI",
+    "Fecha_Nacimiento": "23-02-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "74482919",
+    "Apellidos_Nombres_Padre": "BIBIANO AGUIRRE YOVER ANTONI",
+    "DNI_Hijo": "94802180",
+    "Nombres_Hijo": "BIBIANO VELASQUEZ EITHAN ANTONI",
+    "Fecha_Nacimiento": "28-09-2026",
+    "Edad": 0,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "60208199",
+    "Apellidos_Nombres_Padre": "BLANCO SANCHEZ JHOSELYN SOLEDAD",
+    "DNI_Hijo": "82373926",
+    "Nombres_Hijo": "CACHI BLANCO EYLAN DAEL",
+    "Fecha_Nacimiento": "15-04-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48043169",
+    "Apellidos_Nombres_Padre": "BLAS LOPEZ LILIANA ARASELI",
+    "DNI_Hijo": "91708818",
+    "Nombres_Hijo": "ZAVALETA BLAS VALERY LUCIANA",
+    "Fecha_Nacimiento": "01-02-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "40682928",
+    "Apellidos_Nombres_Padre": "BOCANEGRA AGUILAR IVAN MARTIN",
+    "DNI_Hijo": "91778100",
+    "Nombres_Hijo": "BOCANEGRA OCAS ROSA IVANNA",
+    "Fecha_Nacimiento": "17-03-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "43410965",
+    "Apellidos_Nombres_Padre": "BOY ALCANTARA JUAN CARLOS",
+    "DNI_Hijo": "91843754",
+    "Nombres_Hijo": "BOY CASTRO HELLEN MARIANA MELODY",
+    "Fecha_Nacimiento": "07-05-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71491626",
+    "Apellidos_Nombres_Padre": "BOY QUISPE MARICARMEN",
+    "DNI_Hijo": "90416531",
+    "Nombres_Hijo": "GANOZA BOY ASTRID ANTHONELLA VALENTINA",
+    "Fecha_Nacimiento": "19-09-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "42619096",
+    "Apellidos_Nombres_Padre": "BRICEÑO BRICEÑO GRACIELA TOMASA",
+    "DNI_Hijo": "92961234",
+    "Nombres_Hijo": "BALLENA BRICEÑO ELIZABETH ABIGAIL",
+    "Fecha_Nacimiento": "04-07-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47617324",
+    "Apellidos_Nombres_Padre": "BRICEÑO CAMACHO CRISTINA MARGARITA",
+    "DNI_Hijo": "91288459",
+    "Nombres_Hijo": "SARI BRICEÑO ADRIEL EMANUEL",
+    "Fecha_Nacimiento": "19-04-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "40529770",
+    "Apellidos_Nombres_Padre": "BRICEÑO LUIS VICENTE PAUL",
+    "DNI_Hijo": "92694824",
+    "Nombres_Hijo": "BRICEÑO VALDIVIA GAEL JARED",
+    "Fecha_Nacimiento": "04-01-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "44399354",
+    "Apellidos_Nombres_Padre": "BRICEÑO VALDERRAMA VICENTA",
+    "DNI_Hijo": "91515040",
+    "Nombres_Hijo": "SAONA BRICEÑO TEOFILO GAEL",
+    "Fecha_Nacimiento": "24-09-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "45357159",
+    "Apellidos_Nombres_Padre": "CABRERA ABANTO DE SANCHEZ MARIA ROSAURA",
+    "DNI_Hijo": "90150800",
+    "Nombres_Hijo": "MORALES CABRERA JHON WILLY",
+    "Fecha_Nacimiento": "16-03-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71327844",
+    "Apellidos_Nombres_Padre": "CABRERA GONZALES ROSITA FIORELLA",
+    "DNI_Hijo": "93784765",
+    "Nombres_Hijo": "LOPEZ CABRERA GEORGINA JASIBE",
+    "Fecha_Nacimiento": "04-04-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75617716",
+    "Apellidos_Nombres_Padre": "CACERES SALINAS STEVEN SMITH",
+    "DNI_Hijo": "94081683",
+    "Nombres_Hijo": "CACERES TAPULLIMA HATZEL DOMINICK",
+    "Fecha_Nacimiento": "22-12-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "63117677",
+    "Apellidos_Nombres_Padre": "CACHI VILLANUEVA DIEGO DAVID",
+    "DNI_Hijo": "82373926",
+    "Nombres_Hijo": "CACHI BLANCO EYLAN DAEL",
+    "Fecha_Nacimiento": "15-04-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "44278788",
+    "Apellidos_Nombres_Padre": "CALDERON PINEDO MARIELA ISENIA",
+    "DNI_Hijo": "90379357",
+    "Nombres_Hijo": "ORDOÑEZ CALDERON CAMILA GISSEL",
+    "Fecha_Nacimiento": "03-07-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70840580",
+    "Apellidos_Nombres_Padre": "CALDERON PINEDO SONIA ESMERALDA",
+    "DNI_Hijo": "91056543",
+    "Nombres_Hijo": "OSORIO CALDERON LIAM DAYRON",
+    "Fecha_Nacimiento": "02-10-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "73241410",
+    "Apellidos_Nombres_Padre": "CALUA ALAYO CYNTHIA MAGDALENA",
+    "DNI_Hijo": "91996458",
+    "Nombres_Hijo": "FUENTES CALUA BRIANNA JAZMIN",
+    "Fecha_Nacimiento": "27-08-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "46662286",
+    "Apellidos_Nombres_Padre": "CAMPOS BAUTISTA TEONILA",
+    "DNI_Hijo": "91819600",
+    "Nombres_Hijo": "DELGADO CAMPOS YUDEYSI",
+    "Fecha_Nacimiento": "18-04-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73263588",
+    "Apellidos_Nombres_Padre": "CAMPOS QUISPE AZUCENA DE LOS ANGELES",
+    "DNI_Hijo": "93016904",
+    "Nombres_Hijo": "TUCTO CAMPOS ALVARO DY ANGELO",
+    "Fecha_Nacimiento": "13-08-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "77567674",
+    "Apellidos_Nombres_Padre": "CARDENAS BRINGAS JOSE ISMAEL",
+    "DNI_Hijo": "82090054",
+    "Nombres_Hijo": "CARDENAS PETSA SARAY NICOL",
+    "Fecha_Nacimiento": "28-05-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70563390",
+    "Apellidos_Nombres_Padre": "CARDENAS LEON JORGE DANIEL",
+    "DNI_Hijo": "90453595",
+    "Nombres_Hijo": "CARDENAS RUDAS DANIELA VALENTINA",
+    "Fecha_Nacimiento": "05-10-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70563390",
+    "Apellidos_Nombres_Padre": "CARDENAS LEON JORGE DANIEL",
+    "DNI_Hijo": "92053766",
+    "Nombres_Hijo": "CARDENAS RUDAS IVANNA CAROLINA",
+    "Fecha_Nacimiento": "08-10-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47751411",
+    "Apellidos_Nombres_Padre": "CARGUALLAY PITA MIGUEL ANGEL",
+    "DNI_Hijo": "90996196",
+    "Nombres_Hijo": "CARHUALLAY CRISPIN GEORGINHIO ADRIANO",
+    "Fecha_Nacimiento": "08-10-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "40443011",
+    "Apellidos_Nombres_Padre": "CARO BENITES TOMASA RENE",
+    "DNI_Hijo": "82055170",
+    "Nombres_Hijo": "VALDEZ CARO DAYANA NOEMI",
+    "Fecha_Nacimiento": "20-08-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "72143108",
+    "Apellidos_Nombres_Padre": "CARRANZA ROJALES HELEN EDITHA",
+    "DNI_Hijo": "93988046",
+    "Nombres_Hijo": "ROJAS CARRANZA ITZEL ARIANNY",
+    "Fecha_Nacimiento": "25-09-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77201666",
+    "Apellidos_Nombres_Padre": "CARRANZA SANCHEZ JAIRO ALEXANDER",
+    "DNI_Hijo": "92000481",
+    "Nombres_Hijo": "CARRANZA GALLARDO GIA FRANCHESKA",
+    "Fecha_Nacimiento": "04-09-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "45206316",
+    "Apellidos_Nombres_Padre": "CARUAJULCA CHUSHO JOSE EDILBERTO",
+    "DNI_Hijo": "93429818",
+    "Nombres_Hijo": "CARUAJULCA MOSTACERO STEVEN LIONEL",
+    "Fecha_Nacimiento": "17-06-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "43694801",
+    "Apellidos_Nombres_Padre": "CASAS REYES SANTOS SEGUNDO",
+    "DNI_Hijo": "90120034",
+    "Nombres_Hijo": "CASAS HERMENEGILDO ANGHELO SEBASTIAN",
+    "Fecha_Nacimiento": "10-03-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "70135405",
+    "Apellidos_Nombres_Padre": "CASIANO CABRERA JAYNI PAMELA",
+    "DNI_Hijo": "82373920",
+    "Nombres_Hijo": "FIESTAS CASIANO JHAZIEL ALESSIO",
+    "Fecha_Nacimiento": "04-02-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "75651188",
+    "Apellidos_Nombres_Padre": "CASIQUE HUANCAS JEAN CHARLY",
+    "DNI_Hijo": "92944974",
+    "Nombres_Hijo": "CASIQUE CABRERA GABY GREY",
+    "Fecha_Nacimiento": "22-06-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71492352",
+    "Apellidos_Nombres_Padre": "CASTILLO CASTAÑEDA FANNY ESTHER",
+    "DNI_Hijo": "91122067",
+    "Nombres_Hijo": "VENEGAS CASTILLO VICTORIA HOSHYN",
+    "Fecha_Nacimiento": "05-01-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "42699211",
+    "Apellidos_Nombres_Padre": "CAYPO VARGAS SABINO JAIME",
+    "DNI_Hijo": "90573117",
+    "Nombres_Hijo": "CAYPO PONCE MARVIN JHOEL",
+    "Fecha_Nacimiento": "10-01-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48626510",
+    "Apellidos_Nombres_Padre": "CESPEDES CAJO DEYSI RENE",
+    "DNI_Hijo": "90341676",
+    "Nombres_Hijo": "DIAZ CESPEDES DAYANA CELESTE",
+    "Fecha_Nacimiento": "04-08-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70499355",
+    "Apellidos_Nombres_Padre": "CHARCAPE DE LA CRUZ ALEXIS LIZANDRO",
+    "DNI_Hijo": "93868922",
+    "Nombres_Hijo": "CHARCAPE AGUILAR ALESSIA SOFIA",
+    "Fecha_Nacimiento": "13-06-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "43505320",
+    "Apellidos_Nombres_Padre": "CHAVEZ VASQUEZ MARIA LUCILA",
+    "DNI_Hijo": "90685352",
+    "Nombres_Hijo": "VARGAS CHAVEZ DAYRON CAIN",
+    "Fecha_Nacimiento": "19-03-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48529665",
+    "Apellidos_Nombres_Padre": "CHIGNE QUISPE ARTURO JUAN MERARDO",
+    "DNI_Hijo": "81336594",
+    "Nombres_Hijo": "CHIGNE CORTEZ JAEL CATALEYA ARYMMAR",
+    "Fecha_Nacimiento": "18-05-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75707980",
+    "Apellidos_Nombres_Padre": "CHILCON SANCHEZ MARCELA",
+    "DNI_Hijo": "92572321",
+    "Nombres_Hijo": "ALTAMIRANO CHILCON YARITA LIZBETH",
+    "Fecha_Nacimiento": "26-09-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48177347",
+    "Apellidos_Nombres_Padre": "CHINGAY SANCHEZ JOSUE",
+    "DNI_Hijo": "94399478",
+    "Nombres_Hijo": "CHINGAY TELLO JAYDEN JOSUÉ JAZIEL",
+    "Fecha_Nacimiento": "30-09-2025",
+    "Edad": 1,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "80182137",
+    "Apellidos_Nombres_Padre": "CHIRINOS TORRES HENRY LUIS",
+    "DNI_Hijo": "93396096",
+    "Nombres_Hijo": "CHIRINOS MACHUCA AMIRA GEORGINA",
+    "Fecha_Nacimiento": "22-05-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71133231",
+    "Apellidos_Nombres_Padre": "CHOLAN HUAMANJULCA ANDLER",
+    "DNI_Hijo": "93343168",
+    "Nombres_Hijo": "CHOLAN BRICEÑO ELIZABETH TATIANA",
+    "Fecha_Nacimiento": "12-04-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71133231",
+    "Apellidos_Nombres_Padre": "CHOLAN HUAMANJULCA ANDLER",
+    "DNI_Hijo": "94863433",
+    "Nombres_Hijo": "CHOLAN BRICEÑO THIAGO ANDRE",
+    "Fecha_Nacimiento": "24-11-2026",
+    "Edad": 0,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "60632985",
+    "Apellidos_Nombres_Padre": "CHUGNAS ZAVALETA RAQUEL ANAIS",
+    "DNI_Hijo": "92007174",
+    "Nombres_Hijo": "MARTINEZ CHUGNAS ANDREA MARGARITA",
+    "Fecha_Nacimiento": "08-09-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77159373",
+    "Apellidos_Nombres_Padre": "CHUQUIPOMA GARCIA MARCEL ANTONY",
+    "DNI_Hijo": "91561891",
+    "Nombres_Hijo": "CHUQUIPOMA BECERRA VANIA ANGELLY",
+    "Fecha_Nacimiento": "27-10-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "74292710",
+    "Apellidos_Nombres_Padre": "CHUQUIRUNA ESTACIO OMAR BRANDOLI",
+    "DNI_Hijo": "92175672",
+    "Nombres_Hijo": "CHUQUIRUNA CHUZO DALESKA MARTINA",
+    "Fecha_Nacimiento": "31-12-2020",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "74292710",
+    "Apellidos_Nombres_Padre": "CHUQUIRUNA ESTACIO OMAR BRANDOLI",
+    "DNI_Hijo": "90322124",
+    "Nombres_Hijo": "CHUQUIRUNA CHUZO JHERIKO VALENTINO",
+    "Fecha_Nacimiento": "13-07-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "78039265",
+    "Apellidos_Nombres_Padre": "CLAVO VERA MERLY JADIRA",
+    "DNI_Hijo": "93057671",
+    "Nombres_Hijo": "VALENCIA CLAVO ALESSIA FERNANDA",
+    "Fecha_Nacimiento": "12-09-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "78039265",
+    "Apellidos_Nombres_Padre": "CLAVO VERA MERLY JADIRA",
+    "DNI_Hijo": "90172022",
+    "Nombres_Hijo": "VALENCIA CLAVO BRIANA JARUMY",
+    "Fecha_Nacimiento": "13-04-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75332630",
+    "Apellidos_Nombres_Padre": "CONCHA SABALETA CARLOS ENRIQUE",
+    "DNI_Hijo": "91710567",
+    "Nombres_Hijo": "CONCHA ORDOÑEZ  ALISSON JAIRO",
+    "Fecha_Nacimiento": "02-02-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74709961",
+    "Apellidos_Nombres_Padre": "CONDORLUICHO RAMIREZ YULISSA",
+    "DNI_Hijo": "91313508",
+    "Nombres_Hijo": "HUINGO CONDORLUICHO SAYURI SOLANYI MAGDIEL",
+    "Fecha_Nacimiento": "08-05-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77921480",
+    "Apellidos_Nombres_Padre": "CONTRERAS RODRIGUEZ IVAN",
+    "DNI_Hijo": "81978689",
+    "Nombres_Hijo": "CONTRERAS REYES KEILY EDIANY",
+    "Fecha_Nacimiento": "27-08-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "10456838",
+    "Apellidos_Nombres_Padre": "CORCINO LEIVA FERMIN EMILIANO",
+    "DNI_Hijo": "93415480",
+    "Nombres_Hijo": "CORCINO BECERRA ELIANA SOFIA",
+    "Fecha_Nacimiento": "06-06-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "62240182",
+    "Apellidos_Nombres_Padre": "CORONEL ORTEGA RAFAEL",
+    "DNI_Hijo": "81930987",
+    "Nombres_Hijo": "CORONEL MATOS CASUMY ITZAYANA",
+    "Fecha_Nacimiento": "22-01-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "41509030",
+    "Apellidos_Nombres_Padre": "COTRINA GUERRERO GINO PAOLO",
+    "DNI_Hijo": "91190970",
+    "Nombres_Hijo": "COTRINA IZQUIERDO ADRIANO GAEL",
+    "Fecha_Nacimiento": "14-02-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48419758",
+    "Apellidos_Nombres_Padre": "CRUZ HUAMAN OBLITAS",
+    "DNI_Hijo": "79541996",
+    "Nombres_Hijo": "CRUZ RODRIGUEZ EDWIN RENZO",
+    "Fecha_Nacimiento": "03-02-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "42232876",
+    "Apellidos_Nombres_Padre": "CRUZ ROMERO LELIS",
+    "DNI_Hijo": "79489457",
+    "Nombres_Hijo": "CRUZ ALVARADO LIONEL MATHIAS",
+    "Fecha_Nacimiento": "21-01-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48970735",
+    "Apellidos_Nombres_Padre": "CRUZ SEGURA ISAIAS PEDRO",
+    "DNI_Hijo": "92381875",
+    "Nombres_Hijo": "CRUZ GOMEZ PEDRO ADRIEL",
+    "Fecha_Nacimiento": "30-05-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "47914168",
+    "Apellidos_Nombres_Padre": "CRUZADO CARRERA ELDA",
+    "DNI_Hijo": "81760673",
+    "Nombres_Hijo": "MINEZ CRUZADO MILITA YANSU",
+    "Fecha_Nacimiento": "08-05-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "43662384",
+    "Apellidos_Nombres_Padre": "CUENCA FLORES ELADIO",
+    "DNI_Hijo": "91901342",
+    "Nombres_Hijo": "CUENCA TAFUR WILMER BENJAMIN",
+    "Fecha_Nacimiento": "14-06-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71433911",
+    "Apellidos_Nombres_Padre": "CULQUI AGUILAR SARA WENDY",
+    "DNI_Hijo": "90759386",
+    "Nombres_Hijo": "ZAMUDIO CULQUI EMILIA HAYDEE",
+    "Fecha_Nacimiento": "04-05-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47966770",
+    "Apellidos_Nombres_Padre": "CUSQUISIBAN RABANAL VICTOR MANUEL",
+    "DNI_Hijo": "90877251",
+    "Nombres_Hijo": "CUSQUISIBAN PABLO JARED ELIÚ",
+    "Fecha_Nacimiento": "22-07-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "41804553",
+    "Apellidos_Nombres_Padre": "D ANGELO ACUÑA GINO HUMBERTO",
+    "DNI_Hijo": "94498326",
+    "Nombres_Hijo": "D ANGELO PRINCIPE GINO MATEO",
+    "Fecha_Nacimiento": "02-01-2026",
+    "Edad": 0,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "43728629",
+    "Apellidos_Nombres_Padre": "DE LA CRUZ CRISOLOGO BERTILA",
+    "DNI_Hijo": "91444015",
+    "Nombres_Hijo": "COLUNCHE DE LA CRUZ CAMILA DANIELA",
+    "Fecha_Nacimiento": "07-08-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76648503",
+    "Apellidos_Nombres_Padre": "DE LA CRUZ GARCIA RUTH YEMINA",
+    "DNI_Hijo": "92102659",
+    "Nombres_Hijo": "CASTILLO DE LA CRUZ AITHANA CAMILA",
+    "Fecha_Nacimiento": "09-11-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70996432",
+    "Apellidos_Nombres_Padre": "DE LA CRUZ HERMENEGILDO DELIN RAQUEL",
+    "DNI_Hijo": "91349482",
+    "Nombres_Hijo": "REYES DE LA CRUZ VALERIA KAHORY",
+    "Fecha_Nacimiento": "28-05-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47294352",
+    "Apellidos_Nombres_Padre": "DE LA CRUZ ROJAS LEYLA ELIZABETH",
+    "DNI_Hijo": "93934911",
+    "Nombres_Hijo": "MELGAREJO DE LA CRUZ EITHAM LEONARDO",
+    "Fecha_Nacimiento": "10-08-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "62245920",
+    "Apellidos_Nombres_Padre": "DE LA CRUZ ZEVALLOS MARIBEL ALEJANDRINA",
+    "DNI_Hijo": "91800659",
+    "Nombres_Hijo": "MANTILLA DE LA CRUZ TREYSI ALESSANDRA",
+    "Fecha_Nacimiento": "03-04-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76691463",
+    "Apellidos_Nombres_Padre": "DE LOS SANTOS CRISOLOGO JUAN MANUEL",
+    "DNI_Hijo": "93563571",
+    "Nombres_Hijo": "DE LOS SANTOS QUISPE CAREL ALESSANDRO",
+    "Fecha_Nacimiento": "24-09-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71914811",
+    "Apellidos_Nombres_Padre": "DELGADO DELGADO JHERLY",
+    "DNI_Hijo": "94460071",
+    "Nombres_Hijo": "DELGADO SANCHEZ ARITZEL SANCHEZ",
+    "Fecha_Nacimiento": "26-11-2025",
+    "Edad": 1,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76532363",
+    "Apellidos_Nombres_Padre": "DIAZ UCEDA DANY JAVIER",
+    "DNI_Hijo": "90341676",
+    "Nombres_Hijo": "DIAZ CESPEDES DAYANA CELESTE",
+    "Fecha_Nacimiento": "04-08-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "43558894",
+    "Apellidos_Nombres_Padre": "DIAZ VARAS FANNY DEL MILAGRO",
+    "DNI_Hijo": "91040391",
+    "Nombres_Hijo": "GUITIERREZ DIAZ FARID SAID",
+    "Fecha_Nacimiento": "06-11-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "44816585",
+    "Apellidos_Nombres_Padre": "DIONICIO HERNANDEZ DELIZ ORFELINA",
+    "DNI_Hijo": "79598086",
+    "Nombres_Hijo": "ARROYO DIONICIO MARIANA CRISTEL",
+    "Fecha_Nacimiento": "01-04-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75895070",
+    "Apellidos_Nombres_Padre": "DIONICIO HERNANDEZ ESGAR",
+    "DNI_Hijo": "81952996",
+    "Nombres_Hijo": "DIONICIO HERNANDEZ ALESSIA JASLYN",
+    "Fecha_Nacimiento": "24-04-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77487216",
+    "Apellidos_Nombres_Padre": "DIONICIO HERNANDEZ VIDARTE ROMAY",
+    "DNI_Hijo": "81866786",
+    "Nombres_Hijo": "DIONICIO RIVEROS EMILY DASHA",
+    "Fecha_Nacimiento": "26-11-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "44373138",
+    "Apellidos_Nombres_Padre": "DIONICIO MENDOZA ANGELINA",
+    "DNI_Hijo": "81866706",
+    "Nombres_Hijo": "POLO DIONICIO MARVIN JHAEL",
+    "Fecha_Nacimiento": "18-10-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "44058786",
+    "Apellidos_Nombres_Padre": "DIOSES LARREA JHON ERICK",
+    "DNI_Hijo": "93178876",
+    "Nombres_Hijo": "DIOSES ALCANTARA ERICK YOSEMIR",
+    "Fecha_Nacimiento": "14-12-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "44058786",
+    "Apellidos_Nombres_Padre": "DIOSES LARREA JHON ERICK",
+    "DNI_Hijo": "79692338",
+    "Nombres_Hijo": "DIOSES ALCANTARA LIAM ISMAEL",
+    "Fecha_Nacimiento": "29-05-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "45818791",
+    "Apellidos_Nombres_Padre": "DURAN RONDO FAVIO ROLANDO",
+    "DNI_Hijo": "90439084",
+    "Nombres_Hijo": "DURAN HUARIPATA YATZURI SHANTALL",
+    "Fecha_Nacimiento": "03-09-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73903003",
+    "Apellidos_Nombres_Padre": "ESCOBAL HERNANDEZ ALDAIR",
+    "DNI_Hijo": "79815472",
+    "Nombres_Hijo": "ESCOBAL RIVEROS LEIRI ARIANA",
+    "Fecha_Nacimiento": "28-07-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "19075945",
+    "Apellidos_Nombres_Padre": "ESCOBAL RIVEROS MARIA ANA",
+    "DNI_Hijo": "81523282",
+    "Nombres_Hijo": "HERNANDEZ ESCOBAL YARITA YBETH",
+    "Fecha_Nacimiento": "24-06-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71643798",
+    "Apellidos_Nombres_Padre": "ESCOBAL RODRIGUEZ MERLY FREDISMINDA",
+    "DNI_Hijo": "81836671",
+    "Nombres_Hijo": "GERONIMO ESCOBAL YORDAN SEBASTIAN",
+    "Fecha_Nacimiento": "23-06-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "46575304",
+    "Apellidos_Nombres_Padre": "ESCOBAL SAONA JOSE ULICES",
+    "DNI_Hijo": "82435320",
+    "Nombres_Hijo": "ESCOBAL REYES SAYURI SOFIA",
+    "Fecha_Nacimiento": "10-05-2025",
+    "Edad": 1,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48383352",
+    "Apellidos_Nombres_Padre": "ESPINOZA SEVILLANO ALBERTO AMERICO",
+    "DNI_Hijo": "79636611",
+    "Nombres_Hijo": "ESPINOZA VASQUEZ LUANA MAYALEN",
+    "Fecha_Nacimiento": "08-04-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47773796",
+    "Apellidos_Nombres_Padre": "ESPINOZA SEVILLANO SANTIAGO",
+    "DNI_Hijo": "91204016",
+    "Nombres_Hijo": "ESPINOZA ARENAS ALISON YAMILETH",
+    "Fecha_Nacimiento": "26-02-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73903193",
+    "Apellidos_Nombres_Padre": "EUSTAQUIO GARCÍA IRIS LUCÍA",
+    "DNI_Hijo": "91016010",
+    "Nombres_Hijo": "ANTICONA EUSTAQUIO BRAYAN NICOLAS FARID",
+    "Fecha_Nacimiento": "21-10-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "40216369",
+    "Apellidos_Nombres_Padre": "FERNANDEZ FERNANDEZ LAZARO",
+    "DNI_Hijo": "79694656",
+    "Nombres_Hijo": "FERNANDEZ SANDOVAL ORIANA YISU",
+    "Fecha_Nacimiento": "15-05-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77129589",
+    "Apellidos_Nombres_Padre": "FLORES BARTRA ERLITH",
+    "DNI_Hijo": "92634261",
+    "Nombres_Hijo": "ROMERO FLORES MILAN YUSAK",
+    "Fecha_Nacimiento": "20-11-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71496131",
+    "Apellidos_Nombres_Padre": "FLORES DIAZ ALAN JOEL",
+    "DNI_Hijo": "92861107",
+    "Nombres_Hijo": "FLORES JUAREZ ALISSON CRISTHELL",
+    "Fecha_Nacimiento": "24-04-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47584769",
+    "Apellidos_Nombres_Padre": "FLORES GUERRA ANIBAL YOBER",
+    "DNI_Hijo": "92197445",
+    "Nombres_Hijo": "FLORES GONZALES DYLAN STEVEN",
+    "Fecha_Nacimiento": "18-01-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "41340584",
+    "Apellidos_Nombres_Padre": "FLORES MATA HENRRY JHERFY",
+    "DNI_Hijo": "92275400",
+    "Nombres_Hijo": "FLORES ARCE KHAORIE EDITH SOLANGE",
+    "Fecha_Nacimiento": "17-03-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "61256470",
+    "Apellidos_Nombres_Padre": "FLORES MURGA JOSE AUGUSTO",
+    "DNI_Hijo": "94619253",
+    "Nombres_Hijo": "FLORES NOVOA ARLETTE ANTONELLA",
+    "Fecha_Nacimiento": "18-04-2026",
+    "Edad": 0,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71767032",
+    "Apellidos_Nombres_Padre": "FLORES VENTURO ROSTANI MILER",
+    "DNI_Hijo": "94376476",
+    "Nombres_Hijo": "FLORES SANDOVAL MATEO MILER",
+    "Fecha_Nacimiento": "10-09-2025",
+    "Edad": 1,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "75078533",
+    "Apellidos_Nombres_Padre": "FLORES VILCA ELEMER JAMES",
+    "DNI_Hijo": "93484752",
+    "Nombres_Hijo": "FLORES CONDOR ROMINA LARISSA",
+    "Fecha_Nacimiento": "27-07-2026",
+    "Edad": 0,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47591336",
+    "Apellidos_Nombres_Padre": "FLORES VILCA IVES MARTIN",
+    "DNI_Hijo": "90016622",
+    "Nombres_Hijo": "FLORES PACHERRES ASHLY MASSIEL",
+    "Fecha_Nacimiento": "03-01-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "45529546",
+    "Apellidos_Nombres_Padre": "FLORES VILCA YRVING LESTER",
+    "DNI_Hijo": "94283596",
+    "Nombres_Hijo": "FLORES SALAZAR ASTRID AILANY",
+    "Fecha_Nacimiento": "16-06-2025",
+    "Edad": 1,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "45529546",
+    "Apellidos_Nombres_Padre": "FLORES VILCA YRVING LESTER",
+    "DNI_Hijo": "90768298",
+    "Nombres_Hijo": "FLORES SALAZAR KIARA ADHANARY",
+    "Fecha_Nacimiento": "15-04-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "45865680",
+    "Apellidos_Nombres_Padre": "GALLARDO LLAJARUNA JHON CARLOS",
+    "DNI_Hijo": "92189305",
+    "Nombres_Hijo": "GALLARDO CACEDA JHON MATÍAS",
+    "Fecha_Nacimiento": "11-01-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48043020",
+    "Apellidos_Nombres_Padre": "GALLARDO MANTILLA LENIN EDUARDO",
+    "DNI_Hijo": "94850458",
+    "Nombres_Hijo": "GALLARDO  VERA EMMA LUNA",
+    "Fecha_Nacimiento": "12-11-2026",
+    "Edad": 0,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "72022567",
+    "Apellidos_Nombres_Padre": "GALLARDO ZONAC TAISER ESLEYTHER",
+    "DNI_Hijo": "93653822",
+    "Nombres_Hijo": "GALLARDO MOSQUEIRA ITZAN ADRIANO",
+    "Fecha_Nacimiento": "17-12-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "40996348",
+    "Apellidos_Nombres_Padre": "GALVEZ POLO SARA LEONOR",
+    "DNI_Hijo": "79945808",
+    "Nombres_Hijo": "ALVAREZ GALVEZ ANGEL ADRIAN ALEJANDRO",
+    "Fecha_Nacimiento": "31-10-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "78110079",
+    "Apellidos_Nombres_Padre": "GAMBOA BRICEÑO MOISES",
+    "DNI_Hijo": "93461702",
+    "Nombres_Hijo": "GAMBOA ROJAS HEIDI GABRIELA",
+    "Fecha_Nacimiento": "12-07-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "78110079",
+    "Apellidos_Nombres_Padre": "GAMBOA BRICEÑO MOISES",
+    "DNI_Hijo": "92043298",
+    "Nombres_Hijo": "GAMBOA ROJAS LUCIANA BELEN",
+    "Fecha_Nacimiento": "25-09-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77161163",
+    "Apellidos_Nombres_Padre": "GAMBOA CAMPOS ROGER ALEXANDER",
+    "DNI_Hijo": "93984756",
+    "Nombres_Hijo": "GAMBOA CORREA MARÍA AYTANA",
+    "Fecha_Nacimiento": "22-09-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "44571138",
+    "Apellidos_Nombres_Padre": "GARCIA AGREDA MATILDE ELENA",
+    "DNI_Hijo": "79942424",
+    "Nombres_Hijo": "PUMAYALA GARCIA  EDWARD JOSUE",
+    "Fecha_Nacimiento": "15-11-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74220135",
+    "Apellidos_Nombres_Padre": "GARCIA ARANDA EDGAR DAVID",
+    "DNI_Hijo": "91654649",
+    "Nombres_Hijo": "GARCIA HURTADO YOSTIN AYAS",
+    "Fecha_Nacimiento": "27-12-2019",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "75743336",
+    "Apellidos_Nombres_Padre": "GARCIA BUENO SESY LLANET",
+    "DNI_Hijo": "90498907",
+    "Nombres_Hijo": "SANCHEZ GARCIA THIAGO GAEL",
+    "Fecha_Nacimiento": "18-11-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "43729707",
+    "Apellidos_Nombres_Padre": "GARCIA EUSEBIO ERLE",
+    "DNI_Hijo": "81537474",
+    "Nombres_Hijo": "REYES  GARCIA CRISTOFER MATHIAS",
+    "Fecha_Nacimiento": "14-10-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "43729707",
+    "Apellidos_Nombres_Padre": "GARCIA EUSEBIO ERLE",
+    "DNI_Hijo": "92683910",
+    "Nombres_Hijo": "SARI GARCIA ALISSON ALIZZE",
+    "Fecha_Nacimiento": "25-12-2021",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "42485338",
+    "Apellidos_Nombres_Padre": "GARCIA EUSTAQUIO HILDA YOBANY",
+    "DNI_Hijo": "91850325",
+    "Nombres_Hijo": "GARCIA GARCIA ANTHONY JHOSEP GADIEL",
+    "Fecha_Nacimiento": "12-05-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "47969041",
+    "Apellidos_Nombres_Padre": "GARCIA GIPA TERESA ISABEL",
+    "DNI_Hijo": "81814409",
+    "Nombres_Hijo": "BOCANEGRA GARCIA JHOSELIN SOFHIA",
+    "Fecha_Nacimiento": "14-09-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "44435068",
+    "Apellidos_Nombres_Padre": "GARCIA SUCCHIL YOMAHIRA YESSENIA",
+    "DNI_Hijo": "90245164",
+    "Nombres_Hijo": "GOICOCHEA GARCIA CAMILA DALESSKA",
+    "Fecha_Nacimiento": "22-04-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48488322",
+    "Apellidos_Nombres_Padre": "GARCIA TORRES DINO DEL JESUS",
+    "DNI_Hijo": "93318083",
+    "Nombres_Hijo": "GARCIA CANTO MAGGIE AURORA",
+    "Fecha_Nacimiento": "24-03-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71024664",
+    "Apellidos_Nombres_Padre": "GASPAR CHIGUALA MARLITA",
+    "DNI_Hijo": "91735798",
+    "Nombres_Hijo": "ALAYO GASPAR LESLY SIOMARA",
+    "Fecha_Nacimiento": "18-01-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "45608103",
+    "Apellidos_Nombres_Padre": "GAVIDIA RAMIREZ LUIGI ANDERSON",
+    "DNI_Hijo": "93420105",
+    "Nombres_Hijo": "GAVIDIA LEON REITZEL CATALEYA",
+    "Fecha_Nacimiento": "10-06-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77336910",
+    "Apellidos_Nombres_Padre": "GERONIMO MANTILLA ESTELITA JOSEIN",
+    "DNI_Hijo": "92352537",
+    "Nombres_Hijo": "LAZARO  GERONIMO VALENTINA JAZIEL",
+    "Fecha_Nacimiento": "03-05-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71626382",
+    "Apellidos_Nombres_Padre": "GERONIMO POLO DARIS DERLI",
+    "DNI_Hijo": "82022522",
+    "Nombres_Hijo": "MELCHOR GERONIMO AXEL GAEL",
+    "Fecha_Nacimiento": "13-11-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71658909",
+    "Apellidos_Nombres_Padre": "GERONIMO RIVEROS RONAIR KEINER",
+    "DNI_Hijo": "92283746",
+    "Nombres_Hijo": "GERONIMO HERNANDEZ JHASTIN JHONSSON",
+    "Fecha_Nacimiento": "22-03-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "63267792",
+    "Apellidos_Nombres_Padre": "GERONIMO RIVEROS SINDY YANELI",
+    "DNI_Hijo": "93454428",
+    "Nombres_Hijo": "POLO GERONIMO EVELYN GRETTEL",
+    "Fecha_Nacimiento": "06-07-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71834532",
+    "Apellidos_Nombres_Padre": "GIL CASTILLO DARIELA MILAGROS",
+    "DNI_Hijo": "81868360",
+    "Nombres_Hijo": "DE LA CRUZ GIL AYRTON CALEB",
+    "Fecha_Nacimiento": "22-06-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "43172648",
+    "Apellidos_Nombres_Padre": "GOMEZ CASTILLO LUCIA",
+    "DNI_Hijo": "81834940",
+    "Nombres_Hijo": "GONZALES GOMEZ DULCE LUCERO",
+    "Fecha_Nacimiento": "04-12-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48283799",
+    "Apellidos_Nombres_Padre": "GONZALES ARENAS DANI MARIANELA",
+    "DNI_Hijo": "91380133",
+    "Nombres_Hijo": "GOMEZ GONZALES XIMENA ZAMANTHA",
+    "Fecha_Nacimiento": "16-06-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73782961",
+    "Apellidos_Nombres_Padre": "GONZALES EVANGELISTA SAHARA DEL PILAR",
+    "DNI_Hijo": "94133892",
+    "Nombres_Hijo": "RUIZ GONZALES LYANNA KAILANI",
+    "Fecha_Nacimiento": "08-02-2025",
+    "Edad": 1,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70653354",
+    "Apellidos_Nombres_Padre": "GONZALES FLORES JORKAELF",
+    "DNI_Hijo": "93307568",
+    "Nombres_Hijo": "GONZALES ALBINO ARIAN ADRYEL",
+    "Fecha_Nacimiento": "15-03-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "45069798",
+    "Apellidos_Nombres_Padre": "GONZALES GONZALES JAMNER OLVAN",
+    "DNI_Hijo": "82426786",
+    "Nombres_Hijo": "GONZALES MENDOZA JUSTIN YADIEL",
+    "Fecha_Nacimiento": "12-10-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71639192",
+    "Apellidos_Nombres_Padre": "GONZALES GONZALES MELIZA EVELICA",
+    "DNI_Hijo": "92792535",
+    "Nombres_Hijo": "JARA GONZALES THIAGO GAEL",
+    "Fecha_Nacimiento": "24-02-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "46403778",
+    "Apellidos_Nombres_Padre": "GONZALES RODRIGUEZ AGUSTINA",
+    "DNI_Hijo": "90240482",
+    "Nombres_Hijo": "VARAS GONZALES JEYCOB ALEJANDRO",
+    "Fecha_Nacimiento": "16-08-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "18221294",
+    "Apellidos_Nombres_Padre": "GONZALES RODRIGUEZ JULIA ISABEL",
+    "DNI_Hijo": "92469900",
+    "Nombres_Hijo": "MUDARRA GONZALES ELIAM MISAEL",
+    "Fecha_Nacimiento": "29-07-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "73993627",
+    "Apellidos_Nombres_Padre": "GONZALES SANCHEZ JEIMI ALEXANDER",
+    "DNI_Hijo": "81834940",
+    "Nombres_Hijo": "GONZALES GOMEZ DULCE LUCERO",
+    "Fecha_Nacimiento": "04-12-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77289202",
+    "Apellidos_Nombres_Padre": "GONZALEZ ROMERO RONALDO SAUL",
+    "DNI_Hijo": "94780134",
+    "Nombres_Hijo": "GONZALEZ VARGAS MIA CATALEYA",
+    "Fecha_Nacimiento": "08-09-2026",
+    "Edad": 0,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "41625610",
+    "Apellidos_Nombres_Padre": "GRAUS TICLIA ALBERTO BENERANDO",
+    "DNI_Hijo": "92813164",
+    "Nombres_Hijo": "GRAUS RUIZ EMILI AISHA",
+    "Fecha_Nacimiento": "28-02-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70845004",
+    "Apellidos_Nombres_Padre": "GUARNIZ MARIÑOS ALBERTO LEONEL",
+    "DNI_Hijo": "90310081",
+    "Nombres_Hijo": "GUARNIZ CHUJUTALLI DOMINICK GEYCKOOLL LEONEL",
+    "Fecha_Nacimiento": "13-07-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "70845004",
+    "Apellidos_Nombres_Padre": "GUARNIZ MARIÑOS ALBERTO LEONEL",
+    "DNI_Hijo": "91052773",
+    "Nombres_Hijo": "GUARNIZ CHUJUTALLI LEONEL ALBERTO JESUS",
+    "Fecha_Nacimiento": "12-11-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "70845004",
+    "Apellidos_Nombres_Padre": "GUARNIZ MARIÑOS ALBERTO LEONEL",
+    "DNI_Hijo": "93979397",
+    "Nombres_Hijo": "GUARNIZ CUEVA LUNA DAILYN",
+    "Fecha_Nacimiento": "12-09-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70843780",
+    "Apellidos_Nombres_Padre": "GUEVARA TIZNADO WILLIAM JOSIAS",
+    "DNI_Hijo": "91047169",
+    "Nombres_Hijo": "GUEVARA MESTANZA ZOE ARLETTE",
+    "Fecha_Nacimiento": "05-11-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "43734279",
+    "Apellidos_Nombres_Padre": "GUEVARA ZAVALETA FIDELINA JULIANA",
+    "DNI_Hijo": "79754735",
+    "Nombres_Hijo": "VALDIVIEZO GUEVARA LUIS JUNIOR",
+    "Fecha_Nacimiento": "11-07-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "40372506",
+    "Apellidos_Nombres_Padre": "GUIBERT CHUNGA MARCOS JOAN",
+    "DNI_Hijo": "90556801",
+    "Nombres_Hijo": "GUIBERT QUIROZ MARIA ANGELA",
+    "Fecha_Nacimiento": "29-12-2017",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "45518383",
+    "Apellidos_Nombres_Padre": "GUTIERREZ ALFARO LENY YANET",
+    "DNI_Hijo": "92051656",
+    "Nombres_Hijo": "ZUMARAN GUTIERREZ JOSUE CRISTOBAL",
+    "Fecha_Nacimiento": "07-10-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "41617386",
+    "Apellidos_Nombres_Padre": "GUTIERREZ ANGULO GLADYS CECILIA",
+    "DNI_Hijo": "91467876",
+    "Nombres_Hijo": "MORENO GUTIERREZ JOSUE RODRIGO",
+    "Fecha_Nacimiento": "17-08-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "60501274",
+    "Apellidos_Nombres_Padre": "GUTIERREZ FLORES FRANKLIN EFRAIN",
+    "DNI_Hijo": "93997503",
+    "Nombres_Hijo": "GUTIERREZ REYES MATIAS KENHET",
+    "Fecha_Nacimiento": "04-10-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "45763247",
+    "Apellidos_Nombres_Padre": "GUTIERREZ GIL OSCAR VIDER",
+    "DNI_Hijo": "79589137",
+    "Nombres_Hijo": "GUTIERREZ TOLENTINO MAYLIN LUANA",
+    "Fecha_Nacimiento": "28-03-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76173220",
+    "Apellidos_Nombres_Padre": "GUTIERREZ VALQUI ETHEL YAMELI",
+    "DNI_Hijo": "90573759",
+    "Nombres_Hijo": "MANAYAY GUTIERREZ BRIANNA SOLANGE",
+    "Fecha_Nacimiento": "11-12-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75959169",
+    "Apellidos_Nombres_Padre": "GUZMAN MENDEZ JOHAQUIN ANDERSON",
+    "DNI_Hijo": "93276465",
+    "Nombres_Hijo": "GUZMAN CHAVEZ ERICA CRISTHEL",
+    "Fecha_Nacimiento": "23-02-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "42631843",
+    "Apellidos_Nombres_Padre": "GUZMAN PEÑA JULINNA MARIZA",
+    "DNI_Hijo": "90970217",
+    "Nombres_Hijo": "LARA GUZMAN SIXTO LYAN BENJAMIN",
+    "Fecha_Nacimiento": "15-09-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "77704422",
+    "Apellidos_Nombres_Padre": "HANCCO LEZAMA JEAN PAUL",
+    "DNI_Hijo": "90238934",
+    "Nombres_Hijo": "HANCCO TORRES  JEAN PIERO",
+    "Fecha_Nacimiento": "28-05-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "43665030",
+    "Apellidos_Nombres_Padre": "HERMENEGILDO CHAVEZ LUCY ARACELY",
+    "DNI_Hijo": "90120034",
+    "Nombres_Hijo": "CASAS HERMENEGILDO ANGHELO SEBASTIAN",
+    "Fecha_Nacimiento": "10-03-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74724947",
+    "Apellidos_Nombres_Padre": "HINOSTROZA PAREDES KEIVIN ANTHONY",
+    "DNI_Hijo": "93329226",
+    "Nombres_Hijo": "HINOSTROZA MALDONADO KEYDAN ANTHONY",
+    "Fecha_Nacimiento": "02-04-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74988251",
+    "Apellidos_Nombres_Padre": "HONORES GUARNIZ MILAGROS MARIANELA",
+    "DNI_Hijo": "81834939",
+    "Nombres_Hijo": "CHIMOBEN HONORES BIANKA YALESSY",
+    "Fecha_Nacimiento": "01-11-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "46632393",
+    "Apellidos_Nombres_Padre": "HORNA BENITES INDIRA JANE",
+    "DNI_Hijo": "79640739",
+    "Nombres_Hijo": "CARRETERO HORNA LUIS FRANCO",
+    "Fecha_Nacimiento": "21-04-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "80976228",
+    "Apellidos_Nombres_Padre": "HORNA CRUZ DAIBIS CRISTHOPER",
+    "DNI_Hijo": "92216284",
+    "Nombres_Hijo": "HORNA CRUZ MIA CAYETANA",
+    "Fecha_Nacimiento": "01-02-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75162400",
+    "Apellidos_Nombres_Padre": "HORNA JUAREZ TITO JACOB",
+    "DNI_Hijo": "94743633",
+    "Nombres_Hijo": "HORNA JUAREZ TITO JACOB",
+    "Fecha_Nacimiento": "06-08-2026",
+    "Edad": 0,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "42905832",
+    "Apellidos_Nombres_Padre": "HORNA MARQUINA PROPETIZA GRISELDA",
+    "DNI_Hijo": "90913677",
+    "Nombres_Hijo": "CRUZ HORNA ANGELA BRIGITH",
+    "Fecha_Nacimiento": "02-08-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48200435",
+    "Apellidos_Nombres_Padre": "HOYOS BUSTAMANTE HILDE MEISTER",
+    "DNI_Hijo": "79794667",
+    "Nombres_Hijo": "HOYOS RAMIREZ WENDY CORALY",
+    "Fecha_Nacimiento": "08-08-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47555972",
+    "Apellidos_Nombres_Padre": "HUACCHA AZAÑERO MANUEL NATIVIDAD",
+    "DNI_Hijo": "79818672",
+    "Nombres_Hijo": "HUACCHA SAUCEDO MARITA LISETH",
+    "Fecha_Nacimiento": "23-08-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75843798",
+    "Apellidos_Nombres_Padre": "HUACCHA MORILLO YOSMEL",
+    "DNI_Hijo": "94582431",
+    "Nombres_Hijo": "HUACCHA CHUQUIRUNA DAYRON KALET",
+    "Fecha_Nacimiento": "17-03-2026",
+    "Edad": 0,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "75843798",
+    "Apellidos_Nombres_Padre": "HUACCHA MORILLO YOSMEL",
+    "DNI_Hijo": "91185520",
+    "Nombres_Hijo": "HUACCHA SALDAÑA GHAEL LIAM",
+    "Fecha_Nacimiento": "14-02-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74252917",
+    "Apellidos_Nombres_Padre": "HUACCHA OYARCE NOEMI ISABEL",
+    "DNI_Hijo": "79934681",
+    "Nombres_Hijo": "CABANILLAS HUACCHA BRIANA NAHOMI",
+    "Fecha_Nacimiento": "10-11-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48489693",
+    "Apellidos_Nombres_Padre": "HUACCHA TERRONES ESTHEFANI LIZBETH",
+    "DNI_Hijo": "92110182",
+    "Nombres_Hijo": "GAMARRA HUACCHA IVANA SOFIA",
+    "Fecha_Nacimiento": "14-11-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70749513",
+    "Apellidos_Nombres_Padre": "HUAMAN CASTRO ARNOLD HENRY",
+    "DNI_Hijo": "92099698",
+    "Nombres_Hijo": "HUAMAN PAREDES STEVEN JHADIEL",
+    "Fecha_Nacimiento": "07-11-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "43759123",
+    "Apellidos_Nombres_Padre": "HUAMAN CHINCHAY EDI",
+    "DNI_Hijo": "93693503",
+    "Nombres_Hijo": "SANTOS HUAMAN KEVIN SMITH",
+    "Fecha_Nacimiento": "21-01-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "75578394",
+    "Apellidos_Nombres_Padre": "HUAMAN HUANCAY ELMER MISAEL",
+    "DNI_Hijo": "92595987",
+    "Nombres_Hijo": "HUAMAN CASTILLO MATEO PATRICK",
+    "Fecha_Nacimiento": "24-10-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "73949768",
+    "Apellidos_Nombres_Padre": "HUAMAN RODRIGUEZ VICTOR",
+    "DNI_Hijo": "81336573",
+    "Nombres_Hijo": "HUAMAN MORALES DANNA ALESSANDRA",
+    "Fecha_Nacimiento": "14-05-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73949768",
+    "Apellidos_Nombres_Padre": "HUAMAN RODRIGUEZ VICTOR",
+    "DNI_Hijo": "93730153",
+    "Nombres_Hijo": "HUAMAN MORALES JAZMIN AITANA",
+    "Fecha_Nacimiento": "20-02-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "18988314",
+    "Apellidos_Nombres_Padre": "HUAMAN VEGA EDELMIRO",
+    "DNI_Hijo": "94751157",
+    "Nombres_Hijo": "HUAMAN ARAUJO AXEL LEONEL",
+    "Fecha_Nacimiento": "13-08-2026",
+    "Edad": 0,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "42002758",
+    "Apellidos_Nombres_Padre": "HUAYLLA POLO JOSE NELQUI",
+    "DNI_Hijo": "81836684",
+    "Nombres_Hijo": "HUAYLLA REYES YUSEIRI ANAE",
+    "Fecha_Nacimiento": "21-08-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "43174666",
+    "Apellidos_Nombres_Padre": "HURTADO VILLANUEVA SANTOS JOAQUINA",
+    "DNI_Hijo": "90054863",
+    "Nombres_Hijo": "PERALTA HURTADO YASELI DAYANA",
+    "Fecha_Nacimiento": "31-01-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "19701667",
+    "Apellidos_Nombres_Padre": "IRAITA RODRIGUEZ DE ORTIZ ROSARIO MELINA",
+    "DNI_Hijo": "90425943",
+    "Nombres_Hijo": "DOMINGUEZ IRAITA JORGE ANTHONY",
+    "Fecha_Nacimiento": "03-09-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "70380571",
+    "Apellidos_Nombres_Padre": "JARA BAUTISTA CESAR ANTONIO",
+    "DNI_Hijo": "93647821",
+    "Nombres_Hijo": "JARA SANCHEZ EITHAN GAEL CESAR",
+    "Fecha_Nacimiento": "24-11-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "73467845",
+    "Apellidos_Nombres_Padre": "JARA CRUZ DANIEL JOSUE",
+    "DNI_Hijo": "94429325",
+    "Nombres_Hijo": "JARA RUIZ  EITHAN DANIEL",
+    "Fecha_Nacimiento": "27-10-2025",
+    "Edad": 1,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48537772",
+    "Apellidos_Nombres_Padre": "JIMENEZ JARA IRMA",
+    "DNI_Hijo": "93940725",
+    "Nombres_Hijo": "CORDOVA JIMENEZ DEIVY JUNIOR",
+    "Fecha_Nacimiento": "15-08-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48983551",
+    "Apellidos_Nombres_Padre": "JIMENEZ MUÑOZ DAMIAN JONY",
+    "DNI_Hijo": "93513824",
+    "Nombres_Hijo": "JIMENEZ JARA VALENTINA THAIZ",
+    "Fecha_Nacimiento": "23-08-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76204300",
+    "Apellidos_Nombres_Padre": "JUAREZ LLARO YARYTZA PAMELA",
+    "DNI_Hijo": "93477608",
+    "Nombres_Hijo": "CCENTE JUAREZ ALESSANDRO KAEL",
+    "Fecha_Nacimiento": "24-07-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "45601781",
+    "Apellidos_Nombres_Padre": "JUAREZ REYES LIRA YURIT",
+    "DNI_Hijo": "91216658",
+    "Nombres_Hijo": "PERALTA JUAREZ DILAN YAIR",
+    "Fecha_Nacimiento": "06-03-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48533707",
+    "Apellidos_Nombres_Padre": "JULCA GAMBOA DILMER ELICER",
+    "DNI_Hijo": "94359086",
+    "Nombres_Hijo": "JULCA DIAZ LUCIANA GISELLE",
+    "Fecha_Nacimiento": "05-04-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "41540460",
+    "Apellidos_Nombres_Padre": "JULCA POLO SANTOS ABELARDO",
+    "DNI_Hijo": "90203553",
+    "Nombres_Hijo": "JULCA POLO JHERALD JOSUE",
+    "Fecha_Nacimiento": "02-05-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "41983070",
+    "Apellidos_Nombres_Padre": "KOLQUE TICLIA TOMASA DOLORES",
+    "DNI_Hijo": "92101136",
+    "Nombres_Hijo": "GARCIA KOLQUE ANDY JEFERSON",
+    "Fecha_Nacimiento": "08-11-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "77032583",
+    "Apellidos_Nombres_Padre": "LARA SOLIS JHOVANNY PABLO",
+    "DNI_Hijo": "91770718",
+    "Nombres_Hijo": "LARA FLORES MAXELL JHOBRITSON",
+    "Fecha_Nacimiento": "12-03-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "45842871",
+    "Apellidos_Nombres_Padre": "LEON CHUAN RUTH",
+    "DNI_Hijo": "79814119",
+    "Nombres_Hijo": "CAPRISTAN LEON ALEXIA DANAE",
+    "Fecha_Nacimiento": "22-08-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "41070370",
+    "Apellidos_Nombres_Padre": "LEON GUZMAN SEGUNDO MAURO",
+    "DNI_Hijo": "90978998",
+    "Nombres_Hijo": "LEON MENDEZ GESSIA JASIDA",
+    "Fecha_Nacimiento": "25-09-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "63174271",
+    "Apellidos_Nombres_Padre": "LEON ROJAS ANA MARIA",
+    "DNI_Hijo": "93092812",
+    "Nombres_Hijo": "ALFARO LEON LIDIA",
+    "Fecha_Nacimiento": "09-10-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71017580",
+    "Apellidos_Nombres_Padre": "LEYTON RODRIGUEZ YADIRA IVET",
+    "DNI_Hijo": "90440871",
+    "Nombres_Hijo": "JARA LEYTON FABIANO STEPHANO",
+    "Fecha_Nacimiento": "08-10-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "47279945",
+    "Apellidos_Nombres_Padre": "LEYVA ALTAMIRANO SERGIO WALMER",
+    "DNI_Hijo": "92903328",
+    "Nombres_Hijo": "LEYVA MORENO MARVIC JOHASIN",
+    "Fecha_Nacimiento": "23-05-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "44143685",
+    "Apellidos_Nombres_Padre": "LLAJARUNA ALAYO ANGELITA ROSMERY",
+    "DNI_Hijo": "91732271",
+    "Nombres_Hijo": "GRAUS LLAJARUNA GAEL ALEXANDER",
+    "Fecha_Nacimiento": "17-02-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "43295414",
+    "Apellidos_Nombres_Padre": "LLAPO CALDERON KARIN YESENIA",
+    "DNI_Hijo": "90685936",
+    "Nombres_Hijo": "GUTIERREZ LLAPO ADRIANO FUGARTHINY",
+    "Fecha_Nacimiento": "05-03-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "73055633",
+    "Apellidos_Nombres_Padre": "LLAURY RUIZ ANGELICA ADELMIRA",
+    "DNI_Hijo": "81869022",
+    "Nombres_Hijo": "VALENCIA LLAURY DYLAN YADIEL",
+    "Fecha_Nacimiento": "23-03-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "72009029",
+    "Apellidos_Nombres_Padre": "LOPEZ ALFARO CARMEN ROSA",
+    "DNI_Hijo": "91118133",
+    "Nombres_Hijo": "ANTICONA LOPEZ YORDIN NEYMAR",
+    "Fecha_Nacimiento": "03-01-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "72009027",
+    "Apellidos_Nombres_Padre": "LOPEZ ALFARO CELINDA JULISA",
+    "DNI_Hijo": "90189360",
+    "Nombres_Hijo": "BLAS LOPEZ KIWDERLYN YANIRA",
+    "Fecha_Nacimiento": "07-04-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "42601264",
+    "Apellidos_Nombres_Padre": "LOPEZ RIVA MAGALY",
+    "DNI_Hijo": "92613247",
+    "Nombres_Hijo": "MENDEZ LOPEZ ADRIAN MATHIAS",
+    "Fecha_Nacimiento": "05-11-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "47957013",
+    "Apellidos_Nombres_Padre": "LOZANO PUELLES TATIANA",
+    "DNI_Hijo": "81870345",
+    "Nombres_Hijo": "ESPINOZA LOZANO THIAGO ESMITH",
+    "Fecha_Nacimiento": "01-03-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "41834393",
+    "Apellidos_Nombres_Padre": "LUQUE FLOREZ RONY",
+    "DNI_Hijo": "93730791",
+    "Nombres_Hijo": "LUQUE MARTINEZ MATHIAS HERNANDO",
+    "Fecha_Nacimiento": "13-02-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "47728114",
+    "Apellidos_Nombres_Padre": "MACEDO VASQUEZ TEDDY JERSON",
+    "DNI_Hijo": "82061077",
+    "Nombres_Hijo": "MACEDO DIAZ PABLO GADIEL",
+    "Fecha_Nacimiento": "15-08-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "76156777",
+    "Apellidos_Nombres_Padre": "MANUYAMA MOENA NEY MARWIN",
+    "DNI_Hijo": "93926889",
+    "Nombres_Hijo": "MANUYAMA ROBLES DANNA YAMILETH",
+    "Fecha_Nacimiento": "03-08-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "60425500",
+    "Apellidos_Nombres_Padre": "MARQUINA CABELLOS LUCAS DAVID",
+    "DNI_Hijo": "93888147",
+    "Nombres_Hijo": "MARQUINA QUISPE MIA VALENTINA",
+    "Fecha_Nacimiento": "30-06-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "18079719",
+    "Apellidos_Nombres_Padre": "MARQUINA FERNANDEZ MATILDE",
+    "DNI_Hijo": "90892665",
+    "Nombres_Hijo": "ARANDA MARQUINA ADRIANO",
+    "Fecha_Nacimiento": "31-07-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48181257",
+    "Apellidos_Nombres_Padre": "MARTINEZ GARCIA JUAN CARLOS",
+    "DNI_Hijo": "93734973",
+    "Nombres_Hijo": "MARTINEZ  TOLENTINO JACK JHEREMY SANTIAGO",
+    "Fecha_Nacimiento": "24-02-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "47735150",
+    "Apellidos_Nombres_Padre": "MARTINEZ GUTIERREZ EMMY LIZ",
+    "DNI_Hijo": "79846169",
+    "Nombres_Hijo": "BALTODANO MARTINEZ EZIO SAID",
+    "Fecha_Nacimiento": "11-09-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "77066207",
+    "Apellidos_Nombres_Padre": "MARTÍNEZ JUÁREZ SARI",
+    "DNI_Hijo": "93463824",
+    "Nombres_Hijo": "PAREDES MARTÍNEZ BELEN LUCIANITA",
+    "Fecha_Nacimiento": "13-07-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "60519815",
+    "Apellidos_Nombres_Padre": "MELCHOR GERONIMO EUNER ALAIN",
+    "DNI_Hijo": "82426800",
+    "Nombres_Hijo": "MELCHOR RODRIGUEZ GAEL JAYSER",
+    "Fecha_Nacimiento": "28-11-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "42416984",
+    "Apellidos_Nombres_Padre": "MELCHOR GERONIMO WILMER",
+    "DNI_Hijo": "81836653",
+    "Nombres_Hijo": "MELCHOR POLO DYLAN SAID",
+    "Fecha_Nacimiento": "16-04-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "19064680",
+    "Apellidos_Nombres_Padre": "MELCHOR MENDOZA MARIA IGNACIA",
+    "DNI_Hijo": "81523299",
+    "Nombres_Hijo": "LLAPO MELCHOR NILBER OLGIN",
+    "Fecha_Nacimiento": "22-03-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "46406336",
+    "Apellidos_Nombres_Padre": "MENDOZA ROJAS RAFAEL",
+    "DNI_Hijo": "81836662",
+    "Nombres_Hijo": "MENDOZA ESCOBAL JENYFER YASMIN",
+    "Fecha_Nacimiento": "28-05-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "41978921",
+    "Apellidos_Nombres_Padre": "MENGOLE MEREGILDO MARIELA MAGALY",
+    "DNI_Hijo": "90136439",
+    "Nombres_Hijo": "CASTRO MENGOLE YENSSAMIN DANIELITHA",
+    "Fecha_Nacimiento": "05-02-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77665454",
+    "Apellidos_Nombres_Padre": "MERCEDES CARDENAS NOEMI",
+    "DNI_Hijo": "91463477",
+    "Nombres_Hijo": "CRUZ MERCEDES HASSAN FAHRID",
+    "Fecha_Nacimiento": "19-08-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "46875245",
+    "Apellidos_Nombres_Padre": "MERCEDES MARTINEZ GREGORIA FELICITA",
+    "DNI_Hijo": "79655864",
+    "Nombres_Hijo": "MENDEZ MERCEDES SILVIANA AYALY",
+    "Fecha_Nacimiento": "08-05-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "62749258",
+    "Apellidos_Nombres_Padre": "MIRANDA GARCIA KEILA BRIGGITHE",
+    "DNI_Hijo": "93492767",
+    "Nombres_Hijo": "VEGA MIRANDA TAYLOR GABRIEL",
+    "Fecha_Nacimiento": "06-08-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "18902867",
+    "Apellidos_Nombres_Padre": "MIRANDA URBINA NANCER OMEL",
+    "DNI_Hijo": "93199332",
+    "Nombres_Hijo": "MIRANDA IGLESIAS KATRIANA LUCIANA",
+    "Fecha_Nacimiento": "30-12-2022",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "42694960",
+    "Apellidos_Nombres_Padre": "MONZON OLIVA EUGENIO",
+    "DNI_Hijo": "91208532",
+    "Nombres_Hijo": "MONZON PONCE ALESSIA XIOMARA YAMILETH",
+    "Fecha_Nacimiento": "28-02-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "72468528",
+    "Apellidos_Nombres_Padre": "MORALES QUIROZ EDUARDO YAIR",
+    "DNI_Hijo": "81970930",
+    "Nombres_Hijo": "MORALES YNCIL ALANNA AINHOA",
+    "Fecha_Nacimiento": "28-03-2026",
+    "Edad": 0,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71567041",
+    "Apellidos_Nombres_Padre": "MORENO ROMERO LIZ ARACELI",
+    "DNI_Hijo": "90969493",
+    "Nombres_Hijo": "CERDAN MORENO ROSSY ANAIS",
+    "Fecha_Nacimiento": "04-07-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "74771478",
+    "Apellidos_Nombres_Padre": "MORENO SAUCEDO DAYANA ANTHONELA",
+    "DNI_Hijo": "92903328",
+    "Nombres_Hijo": "LEYVA MORENO MARVIC JOHASIN",
+    "Fecha_Nacimiento": "23-05-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "42273989",
+    "Apellidos_Nombres_Padre": "MORENO YGLESIAS SEGUNDO ALEXANDER",
+    "DNI_Hijo": "90369719",
+    "Nombres_Hijo": "MORENO  SANTOS  ALEXANDRA MILETT",
+    "Fecha_Nacimiento": "18-08-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "41606497",
+    "Apellidos_Nombres_Padre": "MOROCHO MENDOZA ISABEL MERCEDES",
+    "DNI_Hijo": "91162832",
+    "Nombres_Hijo": "QUIPUZCO MOROCHO ARTHUR JAIR",
+    "Fecha_Nacimiento": "30-01-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "61184614",
+    "Apellidos_Nombres_Padre": "MOSTACERO NAMOC WHISMAN ULER",
+    "DNI_Hijo": "94827056",
+    "Nombres_Hijo": "MOSTACERO ASMAT EMMY KATTLEYA",
+    "Fecha_Nacimiento": "20-10-2026",
+    "Edad": 0,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "43843224",
+    "Apellidos_Nombres_Padre": "MUDARRA MONZON NELLY",
+    "DNI_Hijo": "90539492",
+    "Nombres_Hijo": "ANTICONA MUDARRA YANDI ESTRELLITA JHAVIN",
+    "Fecha_Nacimiento": "15-12-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70809921",
+    "Apellidos_Nombres_Padre": "MUÑOZ VASQUEZ LINDER",
+    "DNI_Hijo": "93846433",
+    "Nombres_Hijo": "MUÑOZ  ULLOA DECO NAYIB",
+    "Fecha_Nacimiento": "25-05-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "75054748",
+    "Apellidos_Nombres_Padre": "MUÑOZ VIGO AYDEE",
+    "DNI_Hijo": "91421256",
+    "Nombres_Hijo": "AGUILAR MUÑOZ ARIANA MAYLIN",
+    "Fecha_Nacimiento": "21-07-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75054748",
+    "Apellidos_Nombres_Padre": "MUÑOZ VIGO AYDEE",
+    "DNI_Hijo": "93750306",
+    "Nombres_Hijo": "AGUILAR MUÑOZ GENESIS ABIGAIL",
+    "Fecha_Nacimiento": "07-03-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "60876506",
+    "Apellidos_Nombres_Padre": "MUÑOZ VIGO JHONATAN ABDIAS",
+    "DNI_Hijo": "94631284",
+    "Nombres_Hijo": "MUÑOZ CHALAN MIA CATTALEYA",
+    "Fecha_Nacimiento": "28-04-2026",
+    "Edad": 0,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75392917",
+    "Apellidos_Nombres_Padre": "NAVARRETE MOSTACERO CORAIMA ELISABET",
+    "DNI_Hijo": "93540473",
+    "Nombres_Hijo": "ABANTO NAVARRETE ALAIA ADALET",
+    "Fecha_Nacimiento": "14-09-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73317860",
+    "Apellidos_Nombres_Padre": "NAVARRO MANTILLA ARNOLD JAFET",
+    "DNI_Hijo": "93440114",
+    "Nombres_Hijo": "NAVARRO CACEDA AYTHANA SOFIA",
+    "Fecha_Nacimiento": "25-06-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70893461",
+    "Apellidos_Nombres_Padre": "NAVEZ PEREDA MILCA OLIVIA",
+    "DNI_Hijo": "93480243",
+    "Nombres_Hijo": "DE LA CRUZ NAVEZ EMILY CAMILA",
+    "Fecha_Nacimiento": "27-07-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "45972851",
+    "Apellidos_Nombres_Padre": "NEYRA VALDERRAMA MARGARITA DEL PILAR",
+    "DNI_Hijo": "79719494",
+    "Nombres_Hijo": "QUEZADA NEYRA DEIMAR GABRIEL",
+    "Fecha_Nacimiento": "17-06-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "46241060",
+    "Apellidos_Nombres_Padre": "NIQUIN AZAÑERO ALVARO JOSE",
+    "DNI_Hijo": "90392988",
+    "Nombres_Hijo": "NIQUIN MARTINEZ KAORY ELIF",
+    "Fecha_Nacimiento": "07-09-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "44211424",
+    "Apellidos_Nombres_Padre": "NOLASCO MORENO JUAN",
+    "DNI_Hijo": "94286874",
+    "Nombres_Hijo": "NOLASCO ACOSTA LEONEL MATHIAS",
+    "Fecha_Nacimiento": "19-06-2025",
+    "Edad": 1,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "46487239",
+    "Apellidos_Nombres_Padre": "NORIEGA NARRO EDITA SOLEDAD",
+    "DNI_Hijo": "91074354",
+    "Nombres_Hijo": "REYES NORIEGA ARIANA KRISTELL",
+    "Fecha_Nacimiento": "30-11-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "74305386",
+    "Apellidos_Nombres_Padre": "NORIEGA PORRAS KENY ALEXANDER",
+    "DNI_Hijo": "92392139",
+    "Nombres_Hijo": "NORIEGA IMAN JHADYEL EDER",
+    "Fecha_Nacimiento": "06-06-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74730349",
+    "Apellidos_Nombres_Padre": "NUÑEZ SANCHEZ ROSALINDA ANABEL",
+    "DNI_Hijo": "93490394",
+    "Nombres_Hijo": "VASQUEZ NUÑEZ ITHAM LUIS GAEL",
+    "Fecha_Nacimiento": "04-08-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "47917243",
+    "Apellidos_Nombres_Padre": "NUREÑA DIAZ EDIN MARTIN",
+    "DNI_Hijo": "93411698",
+    "Nombres_Hijo": "NUREÑA ANICETO DEREK MARTIN",
+    "Fecha_Nacimiento": "03-06-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "41159790",
+    "Apellidos_Nombres_Padre": "OBESO RUBIO JENY MILAGROS",
+    "DNI_Hijo": "91713393",
+    "Nombres_Hijo": "JULIAN OBESO YLIAM ESTER",
+    "Fecha_Nacimiento": "04-02-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75548727",
+    "Apellidos_Nombres_Padre": "OCAS CHILON LUIS EDUARDO",
+    "DNI_Hijo": "90964473",
+    "Nombres_Hijo": "OCAS CHERO JOSE LUIS ISMAEL",
+    "Fecha_Nacimiento": "08-09-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "72687265",
+    "Apellidos_Nombres_Padre": "OCAS LEIVA DE ESTACIO MARIA VICTORIA",
+    "DNI_Hijo": "92770310",
+    "Nombres_Hijo": "ESTACIO OCAS DANIEL OSAIAS",
+    "Fecha_Nacimiento": "23-02-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "72797659",
+    "Apellidos_Nombres_Padre": "OLIVARES LAIZA FAUSTINO NARCISO",
+    "DNI_Hijo": "94486634",
+    "Nombres_Hijo": "OLIVARES FACUNDO DYLAND ADIEL",
+    "Fecha_Nacimiento": "21-12-2025",
+    "Edad": 1,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "44448394",
+    "Apellidos_Nombres_Padre": "OTINIANO ALFARO LUZ MARLENY",
+    "DNI_Hijo": "90027407",
+    "Nombres_Hijo": "LOPEZ OTINIANO JOSUEL ESAU",
+    "Fecha_Nacimiento": "15-01-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "70607806",
+    "Apellidos_Nombres_Padre": "OTINIANO NINAQUISPE SANTOS DELIA",
+    "DNI_Hijo": "79888634",
+    "Nombres_Hijo": "VALVERDE OTINIANO NASLIT DAYANA",
+    "Fecha_Nacimiento": "07-10-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71661231",
+    "Apellidos_Nombres_Padre": "OTINIANO SICCHA YALENY MARISOL",
+    "DNI_Hijo": "93418162",
+    "Nombres_Hijo": "RODRIGUEZ OTINIANO FRANYELI GESABE",
+    "Fecha_Nacimiento": "23-01-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73806404",
+    "Apellidos_Nombres_Padre": "OTINIANO VEGA VHILA ANELI",
+    "DNI_Hijo": "91511757",
+    "Nombres_Hijo": "RODRIGUEZ OTINIANO ALEXIA ARLETH",
+    "Fecha_Nacimiento": "05-09-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71327315",
+    "Apellidos_Nombres_Padre": "PAJARES CASTILLO HENRY HERNAN",
+    "DNI_Hijo": "94555336",
+    "Nombres_Hijo": "PAJARES ROMERO DAFNE ALAIA",
+    "Fecha_Nacimiento": "21-02-2026",
+    "Edad": 0,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "60516621",
+    "Apellidos_Nombres_Padre": "PALACIOS GALLARDO DARCY MIRELLA",
+    "DNI_Hijo": "92135928",
+    "Nombres_Hijo": "ROJAS PALACIOS SAID ALEXANDER",
+    "Fecha_Nacimiento": "01-12-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "76170083",
+    "Apellidos_Nombres_Padre": "PALACIOS VILLACORTA JULEISY LORENA",
+    "DNI_Hijo": "92766680",
+    "Nombres_Hijo": "LOYAGA PALACIOS ANTHONY MACKLEY",
+    "Fecha_Nacimiento": "07-02-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48299368",
+    "Apellidos_Nombres_Padre": "PARDO CURITIMA MARCO ANTONIO",
+    "DNI_Hijo": "81672523",
+    "Nombres_Hijo": "PARDO VENTURA MARCO LIAM",
+    "Fecha_Nacimiento": "16-09-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "76293442",
+    "Apellidos_Nombres_Padre": "PAREDES GALLARDO JHEYSON JHAHIR",
+    "DNI_Hijo": "90469310",
+    "Nombres_Hijo": "PAREDES QUISPE THIAGO ALESSANDRO JHAHIR",
+    "Fecha_Nacimiento": "30-10-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "60306417",
+    "Apellidos_Nombres_Padre": "PAREDES VALLES ANITA ESTELA",
+    "DNI_Hijo": "81988943",
+    "Nombres_Hijo": "SICCHA PAREDES FABRIZIO JHAMPIER",
+    "Fecha_Nacimiento": "01-11-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71694687",
+    "Apellidos_Nombres_Padre": "PASCUAL RIVEROS ILDER ALDAIR",
+    "DNI_Hijo": "81952999",
+    "Nombres_Hijo": "PASCUAL DIONICIO IPMAN EDUARDO",
+    "Fecha_Nacimiento": "05-06-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71694687",
+    "Apellidos_Nombres_Padre": "PASCUAL RIVEROS ILDER ALDAIR",
+    "DNI_Hijo": "81523293",
+    "Nombres_Hijo": "PASCUAL DIONICIO JHANMER JHAMIR",
+    "Fecha_Nacimiento": "24-07-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "76769404",
+    "Apellidos_Nombres_Padre": "PASTOR LAIZA SARAI SIORELA",
+    "DNI_Hijo": "92182327",
+    "Nombres_Hijo": "ANTICONA PASTOR ALISSON IVETTE ADABELLA",
+    "Fecha_Nacimiento": "12-11-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73113772",
+    "Apellidos_Nombres_Padre": "PECHE ZEVALLOS FRANKLIN JHONATAN",
+    "DNI_Hijo": "93497989",
+    "Nombres_Hijo": "PECHE RENGIFO AXEL JHAIR",
+    "Fecha_Nacimiento": "10-06-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "76786115",
+    "Apellidos_Nombres_Padre": "PELAES CRUZADO JOSE TITO",
+    "DNI_Hijo": "92491357",
+    "Nombres_Hijo": "PELAES PELAEZ YON ALEXSIS",
+    "Fecha_Nacimiento": "13-08-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "43056531",
+    "Apellidos_Nombres_Padre": "PELAEZ CHAVEZ KELY JUDITH",
+    "DNI_Hijo": "92684837",
+    "Nombres_Hijo": "MORENO PELAEZ OLWED FARID",
+    "Fecha_Nacimiento": "15-12-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "45713429",
+    "Apellidos_Nombres_Padre": "PELAEZ GONZALES BERNAVITA NELIDA",
+    "DNI_Hijo": "92491357",
+    "Nombres_Hijo": "PELAES PELAEZ YON ALEXSIS",
+    "Fecha_Nacimiento": "13-08-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "60340761",
+    "Apellidos_Nombres_Padre": "PERALTA CARRERA MARIA MIRIAM",
+    "DNI_Hijo": "93241925",
+    "Nombres_Hijo": "QUIROZ PERALTA LIAM SAMUEL",
+    "Fecha_Nacimiento": "30-01-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "18893295",
+    "Apellidos_Nombres_Padre": "PIZAN VASQUEZ JOVANI PETRONILA",
+    "DNI_Hijo": "81376342",
+    "Nombres_Hijo": "GAMBOA PIZAN SUSANA MARIA",
+    "Fecha_Nacimiento": "22-07-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "44914484",
+    "Apellidos_Nombres_Padre": "PLASENCIA BAZALAR ANA NOELI",
+    "DNI_Hijo": "932026440",
+    "Nombres_Hijo": "CASTILLO PLASENCIA ANDRE ALEJANDRO",
+    "Fecha_Nacimiento": "05-01-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "43583858",
+    "Apellidos_Nombres_Padre": "PLASENCIA CORREA NADIA YVONNE",
+    "DNI_Hijo": "81760660",
+    "Nombres_Hijo": "ALFARO PLASENCIA BRUCE ISAIAS",
+    "Fecha_Nacimiento": "25-04-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48469448",
+    "Apellidos_Nombres_Padre": "POLO CALDERON VERILDA",
+    "DNI_Hijo": "82365876",
+    "Nombres_Hijo": "POLO POLO HERLIN CARIN",
+    "Fecha_Nacimiento": "29-03-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76558677",
+    "Apellidos_Nombres_Padre": "POLO DIONICIO EMELIT LIZBETH",
+    "DNI_Hijo": "81818084",
+    "Nombres_Hijo": "RIVEROS POLO EDRIC GAEL",
+    "Fecha_Nacimiento": "12-05-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "46877299",
+    "Apellidos_Nombres_Padre": "POLO GERONIMO RODELINDA",
+    "DNI_Hijo": "81523265",
+    "Nombres_Hijo": "DIONICIO POLO JHANYURIE MARICELY",
+    "Fecha_Nacimiento": "11-01-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71658943",
+    "Apellidos_Nombres_Padre": "POLO RIVEROS ILIEL",
+    "DNI_Hijo": "81818043",
+    "Nombres_Hijo": "POLO RIVEROS DRAXLER",
+    "Fecha_Nacimiento": "17-11-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "80447458",
+    "Apellidos_Nombres_Padre": "POLO RODRIGUEZ SANTOS TIMOTEO",
+    "DNI_Hijo": "93961137",
+    "Nombres_Hijo": "POLO CUEVA IVANNA KEILY",
+    "Fecha_Nacimiento": "02-09-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "42391556",
+    "Apellidos_Nombres_Padre": "POLO ROJAS ADELMO",
+    "DNI_Hijo": "63726561",
+    "Nombres_Hijo": "CHASNAMOTE VALENCIA NASLY CAORI",
+    "Fecha_Nacimiento": "02-05-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "42391556",
+    "Apellidos_Nombres_Padre": "POLO ROJAS ADELMO",
+    "DNI_Hijo": "81818016",
+    "Nombres_Hijo": "POLO DIONICIO HAROLD ALONSO",
+    "Fecha_Nacimiento": "07-07-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "47312853",
+    "Apellidos_Nombres_Padre": "PONCE JARA AUREA",
+    "DNI_Hijo": "91208532",
+    "Nombres_Hijo": "MONZON PONCE ALESSIA XIOMARA YAMILETH",
+    "Fecha_Nacimiento": "28-02-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48348205",
+    "Apellidos_Nombres_Padre": "PORRAS SILVA JUNIOR JONATHAN",
+    "DNI_Hijo": "91323356",
+    "Nombres_Hijo": "PORRAS SANDOVAL KIT DEE JUNIOR",
+    "Fecha_Nacimiento": "15-05-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48342110",
+    "Apellidos_Nombres_Padre": "PORRAS SILVA LUZ MARIA",
+    "DNI_Hijo": "90121716",
+    "Nombres_Hijo": "PURIZAGA  PORRAS DERECK ABDIEL",
+    "Fecha_Nacimiento": "27-02-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "70192702",
+    "Apellidos_Nombres_Padre": "PURIZAGA SAAVEDRA PIERRE OSNAR",
+    "DNI_Hijo": "91325729",
+    "Nombres_Hijo": "PURIZAGA PORRAS MARIA AITANA",
+    "Fecha_Nacimiento": "10-05-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76090885",
+    "Apellidos_Nombres_Padre": "QUILICHE LUCANO CESAR JULIO",
+    "DNI_Hijo": "94127625",
+    "Nombres_Hijo": "QUILICHE VERGARA DANNA RUBI",
+    "Fecha_Nacimiento": "02-02-2025",
+    "Edad": 1,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76173231",
+    "Apellidos_Nombres_Padre": "QUILICHE LUCANO ERLITA ARMENCIA",
+    "DNI_Hijo": "94223063",
+    "Nombres_Hijo": "VASQUEZ QUILICHE ALISON ELIZABETH",
+    "Fecha_Nacimiento": "24-04-2025",
+    "Edad": 1,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77347731",
+    "Apellidos_Nombres_Padre": "QUIROZ ALIAGA DEICY MARILY",
+    "DNI_Hijo": "92984923",
+    "Nombres_Hijo": "ROJAS QUIROZ BIANCA ARLET",
+    "Fecha_Nacimiento": "20-07-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "78205080",
+    "Apellidos_Nombres_Padre": "QUIROZ ROJAS WILLAN",
+    "DNI_Hijo": "92705754",
+    "Nombres_Hijo": "QUIROZ ZAVALETA JUAN JAZZIEL",
+    "Fecha_Nacimiento": "11-01-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74968381",
+    "Apellidos_Nombres_Padre": "QUIROZ VEGA DARLIN JOEL",
+    "DNI_Hijo": "93516640",
+    "Nombres_Hijo": "QUIROZ HUAMAN AITANA YAMILETH",
+    "Fecha_Nacimiento": "25-08-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76977946",
+    "Apellidos_Nombres_Padre": "QUISPE BERMUDEZ DIANA CAROLINA",
+    "DNI_Hijo": "91723883",
+    "Nombres_Hijo": "RAMIREZ QUISPE CESAR SMITH",
+    "Fecha_Nacimiento": "04-07-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71052484",
+    "Apellidos_Nombres_Padre": "QUISPE VARGAS OLGA ROCIO",
+    "DNI_Hijo": "91233335",
+    "Nombres_Hijo": "GARCIA QUISPE BRIANA NAHOMI",
+    "Fecha_Nacimiento": "17-02-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "43782678",
+    "Apellidos_Nombres_Padre": "QUITO MENDEZ GUSTAVO",
+    "DNI_Hijo": "79832245",
+    "Nombres_Hijo": "QUITO VIGO GENESIS AYLEN",
+    "Fecha_Nacimiento": "10-08-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "44568145",
+    "Apellidos_Nombres_Padre": "RAMIREZ BALTAZAR ISMAEL CRISTOBAL",
+    "DNI_Hijo": "93041653",
+    "Nombres_Hijo": "RAMIREZ TICLIAHUANCA AARON GABRIEL",
+    "Fecha_Nacimiento": "01-09-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "44648366",
+    "Apellidos_Nombres_Padre": "RAMIREZ BALTAZAR ZARELA LIZBET",
+    "DNI_Hijo": "91895741",
+    "Nombres_Hijo": "VASQUEZ RAMIREZ NAHUM NEHEMIAS",
+    "Fecha_Nacimiento": "17-06-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "47446605",
+    "Apellidos_Nombres_Padre": "RAMIREZ GARCIA REINA AMERICA",
+    "DNI_Hijo": "92478473",
+    "Nombres_Hijo": "CUEVA RAMIREZ VIER ANDRE",
+    "Fecha_Nacimiento": "04-08-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "76664942",
+    "Apellidos_Nombres_Padre": "RAMOS CARRASCO VANESSA",
+    "DNI_Hijo": "79530641",
+    "Nombres_Hijo": "CASTILLO RAMOS MICAEL ALEXANDER",
+    "Fecha_Nacimiento": "20-02-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70772480",
+    "Apellidos_Nombres_Padre": "RAMOS DE LA CRUZ ERMES",
+    "DNI_Hijo": "91818241",
+    "Nombres_Hijo": "RAMOS ROJAS HILMAR YAEL ISAN",
+    "Fecha_Nacimiento": "16-04-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "70772480",
+    "Apellidos_Nombres_Padre": "RAMOS DE LA CRUZ ERMES",
+    "DNI_Hijo": "93636364",
+    "Nombres_Hijo": "RAMOS ROJAS YASURI YACQUELINE YULISSA",
+    "Fecha_Nacimiento": "02-12-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76768516",
+    "Apellidos_Nombres_Padre": "RAZURI ARAMBULO JOSE  BRYAN",
+    "DNI_Hijo": "94118673",
+    "Nombres_Hijo": "RAZURI HIDALGO ZOE AITHANA",
+    "Fecha_Nacimiento": "25-01-2025",
+    "Edad": 1,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48462734",
+    "Apellidos_Nombres_Padre": "RAZURI ARAMBULO MIGUEL FERNANDO",
+    "DNI_Hijo": "94523595",
+    "Nombres_Hijo": "RAZURI GUEVARA ZAHORY SAMANTA",
+    "Fecha_Nacimiento": "24-01-2026",
+    "Edad": 0,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "72502044",
+    "Apellidos_Nombres_Padre": "RENGIFO SANCHEZ MARIANELA LISBET",
+    "DNI_Hijo": "93497989",
+    "Nombres_Hijo": "PECHE RENGIFO AXEL JHAIR",
+    "Fecha_Nacimiento": "10-06-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71100751",
+    "Apellidos_Nombres_Padre": "REYES DIAZ LEYDI DANIELA",
+    "DNI_Hijo": "81866752",
+    "Nombres_Hijo": "RIVEROS REYES JHANSUEN",
+    "Fecha_Nacimiento": "09-07-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "46724189",
+    "Apellidos_Nombres_Padre": "REYES DIONICIO FRANCO",
+    "DNI_Hijo": "81818054",
+    "Nombres_Hijo": "REYES SAONA YEYMAR",
+    "Fecha_Nacimiento": "06-01-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "61300024",
+    "Apellidos_Nombres_Padre": "REYES SANCHEZ YAJAIRA IVONNE",
+    "DNI_Hijo": "93217105",
+    "Nombres_Hijo": "BARRETO REYES ARIAN ALEXIS",
+    "Fecha_Nacimiento": "12-01-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74857402",
+    "Apellidos_Nombres_Padre": "REYES SAONA CARLOS JORGE",
+    "DNI_Hijo": "93387697",
+    "Nombres_Hijo": "REYES HERNANDEZ AUSTIN OCTAVIO",
+    "Fecha_Nacimiento": "15-05-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "47015626",
+    "Apellidos_Nombres_Padre": "REYES SAONA MELECIO",
+    "DNI_Hijo": "82022509",
+    "Nombres_Hijo": "REYES POLO NOEL JAYDEN",
+    "Fecha_Nacimiento": "07-09-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "70794522",
+    "Apellidos_Nombres_Padre": "RIOS ALFARO RODRIGO ALEJANDRO",
+    "DNI_Hijo": "94635661",
+    "Nombres_Hijo": "RIOS CARBAJAL IAN EMIL",
+    "Fecha_Nacimiento": "02-05-2026",
+    "Edad": 0,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "60467254",
+    "Apellidos_Nombres_Padre": "RIOS MEDINA DAHIRA MICAELA",
+    "DNI_Hijo": "93735866",
+    "Nombres_Hijo": "PAREDES  RIOS DAN ALEXANDER",
+    "Fecha_Nacimiento": "25-02-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "42479113",
+    "Apellidos_Nombres_Padre": "RISCO VARGAS JHONNY WILLIAN",
+    "DNI_Hijo": "79667523",
+    "Nombres_Hijo": "RISCO RIOS ADRIAN VALENTINO",
+    "Fecha_Nacimiento": "09-05-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "44362126",
+    "Apellidos_Nombres_Padre": "RISCO VARGAS OSCAR YVAN",
+    "DNI_Hijo": "94101819",
+    "Nombres_Hijo": "RISCO VARGAS IVANNA SOPHIA",
+    "Fecha_Nacimiento": "09-01-2025",
+    "Edad": 1,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47776604",
+    "Apellidos_Nombres_Padre": "RIVERA BURGOS LUCIA",
+    "DNI_Hijo": "81348347",
+    "Nombres_Hijo": "JAUREGUI RIVERA KAORI VALERIA",
+    "Fecha_Nacimiento": "04-05-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71664079",
+    "Apellidos_Nombres_Padre": "RIVEROS CHICLAYO BARCELI ANAVELA",
+    "DNI_Hijo": "79584160",
+    "Nombres_Hijo": "DIONICIO RIVEROS BISMARK JOHNNIER",
+    "Fecha_Nacimiento": "23-03-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "70612653",
+    "Apellidos_Nombres_Padre": "RIVEROS CHICLAYO LEYSI ANAVIR",
+    "DNI_Hijo": "92668191",
+    "Nombres_Hijo": "REYES RIVEROS YARETZI ADAI",
+    "Fecha_Nacimiento": "10-09-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "46193343",
+    "Apellidos_Nombres_Padre": "RIVEROS CONTRERAS JHOANA",
+    "DNI_Hijo": "81818100",
+    "Nombres_Hijo": "COLORADO RIVEROS ANDREA JHOANA",
+    "Fecha_Nacimiento": "14-10-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "44353057",
+    "Apellidos_Nombres_Padre": "RIVEROS ESCOBAR MAGALI",
+    "DNI_Hijo": "81952982",
+    "Nombres_Hijo": "HUAYLLA RIVEROS DAILA ALITZA",
+    "Fecha_Nacimiento": "25-01-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "46023506",
+    "Apellidos_Nombres_Padre": "RIVEROS HERNANDEZ MELVER",
+    "DNI_Hijo": "81836603",
+    "Nombres_Hijo": "RIVEROS RODRIGUEZ ANDRE",
+    "Fecha_Nacimiento": "30-08-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71626363",
+    "Apellidos_Nombres_Padre": "RIVEROS MELCHOR RUTH AELIT",
+    "DNI_Hijo": "93046537",
+    "Nombres_Hijo": "GERONIMO RIVEROS DILAN ADRIAN",
+    "Fecha_Nacimiento": "04-09-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "44083666",
+    "Apellidos_Nombres_Padre": "RIVEROS MENDOZA RONEL",
+    "DNI_Hijo": "91143323",
+    "Nombres_Hijo": "RIVEROS SAONA GRESSET AMILI",
+    "Fecha_Nacimiento": "18-01-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47177275",
+    "Apellidos_Nombres_Padre": "RIVEROS MINCHOLA FLOR DE ISABEL",
+    "DNI_Hijo": "82365354",
+    "Nombres_Hijo": "LUIS RIVEROS MAYKEL NEYDER",
+    "Fecha_Nacimiento": "02-05-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "44436351",
+    "Apellidos_Nombres_Padre": "RIVEROS PASCUAL CASELI CELITO",
+    "DNI_Hijo": "93163002",
+    "Nombres_Hijo": "RIVEROS LLAPO KYLIAN JENDERSON",
+    "Fecha_Nacimiento": "02-12-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74477363",
+    "Apellidos_Nombres_Padre": "RIVEROS PEREZ MAXIMINIANA",
+    "DNI_Hijo": "90149329",
+    "Nombres_Hijo": "JULCA RIVEROS YEHEMS BRAINNER",
+    "Fecha_Nacimiento": "10-03-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71233440",
+    "Apellidos_Nombres_Padre": "RIVEROS RIVEROS KINBERLYN DAYLI",
+    "DNI_Hijo": "79815472",
+    "Nombres_Hijo": "ESCOBAL RIVEROS LEIRI ARIANA",
+    "Fecha_Nacimiento": "28-07-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71691496",
+    "Apellidos_Nombres_Padre": "RIVEROS RODRIGUEZ MAELHI SARAI",
+    "DNI_Hijo": "82022530",
+    "Nombres_Hijo": "POLO RIVEROS YEIDAN DRAXLER",
+    "Fecha_Nacimiento": "01-02-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71650975",
+    "Apellidos_Nombres_Padre": "RIVEROS SAONA EYNER",
+    "DNI_Hijo": "91441891",
+    "Nombres_Hijo": "RIVEROS MELCHOR YEDLIN YELTSIN",
+    "Fecha_Nacimiento": "25-07-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "72768392",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ ANGULO GEAN CRISTHIAN",
+    "DNI_Hijo": "93761235",
+    "Nombres_Hijo": "RODRIGUEZ GARCIA  HANS DOMINIC GABRIEL",
+    "Fecha_Nacimiento": "15-03-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "41927043",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ AVALOS ANTONY NELSON",
+    "DNI_Hijo": "91224754",
+    "Nombres_Hijo": "RODRIGUEZ OLORTIGA JEANNIE FIORELLA",
+    "Fecha_Nacimiento": "08-03-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "41529440",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ BARRIOS MARTINA CARMELA",
+    "DNI_Hijo": "79789970",
+    "Nombres_Hijo": "ABANTO RODRIGUEZ BACNER IVAN",
+    "Fecha_Nacimiento": "03-08-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "62748375",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ CARRANZA ALEX JUNIOR",
+    "DNI_Hijo": "93395101",
+    "Nombres_Hijo": "RODRIGUEZ SOTILLA ANDREA ISA",
+    "Fecha_Nacimiento": "03-05-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "18863592",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ CHAVEZ CESAR FELIX",
+    "DNI_Hijo": "62380568",
+    "Nombres_Hijo": "RODRIGUEZ MUÑOZ JOSEPH SMITH",
+    "Fecha_Nacimiento": "27-01-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "72203655",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ CHAVEZ GERALDIN JAIR",
+    "DNI_Hijo": "92988153",
+    "Nombres_Hijo": "RODRIGUEZ PLASENCIA JUAN VICTOR ALEXANDRO",
+    "Fecha_Nacimiento": "21-07-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "46506951",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ CUZCO ROMINA",
+    "DNI_Hijo": "81376324",
+    "Nombres_Hijo": "QUISPE RODRIGUEZ ISAAC JEREMIAS",
+    "Fecha_Nacimiento": "21-06-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "27172236",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ HERNANDEZ MARCOS",
+    "DNI_Hijo": "81978663",
+    "Nombres_Hijo": "RODRIGUEZ REVEROS AYLINI YADIRA",
+    "Fecha_Nacimiento": "03-06-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "42930820",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ HERRERA JOSE JENRRY",
+    "DNI_Hijo": "91336247",
+    "Nombres_Hijo": "RODRIGUEZ ARCE CAMILA YAMILET",
+    "Fecha_Nacimiento": "23-05-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "18221117",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ HERRERA JULIO RONAL",
+    "DNI_Hijo": "91706422",
+    "Nombres_Hijo": "RODRIGUEZ RODRIGUEZ FABIANA BELEN",
+    "Fecha_Nacimiento": "31-01-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71124175",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ JIMENEZ LOLA YULISA",
+    "DNI_Hijo": "90884459",
+    "Nombres_Hijo": "ZARATE RODRIGUEZ DILAN ESMITH",
+    "Fecha_Nacimiento": "18-07-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "44694883",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ LUIS EYSEN TITO",
+    "DNI_Hijo": "92528230",
+    "Nombres_Hijo": "RODRIGUEZ VILLANUEVA ALISSÓN ABIGAIL",
+    "Fecha_Nacimiento": "07-09-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71124172",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ LUIS MARIANELA",
+    "DNI_Hijo": "93633225",
+    "Nombres_Hijo": "ALVA RODRIGUEZ ALEXIS GAEL",
+    "Fecha_Nacimiento": "29-11-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "75287273",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ MENDEZ LUZMER YOSBELITH",
+    "DNI_Hijo": "94253360",
+    "Nombres_Hijo": "PERALTA RODRIGUEZ AILANY MASSIEL",
+    "Fecha_Nacimiento": "20-05-2025",
+    "Edad": 1,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "43564949",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ MENDOZA NILTON RAFAEL",
+    "DNI_Hijo": "90887046",
+    "Nombres_Hijo": "RODRIGUEZ AVILA ROSA CAMILA",
+    "Fecha_Nacimiento": "03-07-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "41122865",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ MENENDEZ MERCEDES DEL PILAR",
+    "DNI_Hijo": "90390975",
+    "Nombres_Hijo": "ESCALANTE RODRIGUEZ GIANLUCA AUGUSTO",
+    "Fecha_Nacimiento": "26-08-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "46552601",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ PUYEN JOSE LUIS",
+    "DNI_Hijo": "90081959",
+    "Nombres_Hijo": "RODRIGUEZ MORALES JESUS ALEXANDER",
+    "Fecha_Nacimiento": "25-01-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "70586540",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ RIVEROS ROSITA",
+    "DNI_Hijo": "81952988",
+    "Nombres_Hijo": "RODRIGUEZ RODRIGUEZ LORIN YASMIN",
+    "Fecha_Nacimiento": "08-03-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76021737",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ RODRIGUEZ BRAILIM YOHAN",
+    "DNI_Hijo": "93842102",
+    "Nombres_Hijo": "RODRIGUEZ VERA ANGHELO JHOAO",
+    "Fecha_Nacimiento": "22-05-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48428713",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ SEVILLANO DORIS",
+    "DNI_Hijo": "94032868",
+    "Nombres_Hijo": "VARGAS RODRIGUEZ OLIVER DARWIN",
+    "Fecha_Nacimiento": "06-11-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74937932",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ URQUIA ANITA LUZ",
+    "DNI_Hijo": "90780371",
+    "Nombres_Hijo": "HUAMAN RODRIGUEZ ENYELBERTH URIAS",
+    "Fecha_Nacimiento": "18-05-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "42105194",
+    "Apellidos_Nombres_Padre": "RODRIGUEZ VARGAS ALEJANDRINA",
+    "DNI_Hijo": "79583629",
+    "Nombres_Hijo": "AGREDA RODRIGUEZ YAMIL ADRIANO",
+    "Fecha_Nacimiento": "08-03-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "75141739",
+    "Apellidos_Nombres_Padre": "ROJAS AREDO YERSI YEN",
+    "DNI_Hijo": "93679631",
+    "Nombres_Hijo": "ROJAS GOMEZ ITZEL ALISSON",
+    "Fecha_Nacimiento": "10-01-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75652752",
+    "Apellidos_Nombres_Padre": "ROJAS BRIONES MAICOL YECSOR",
+    "DNI_Hijo": "93899090",
+    "Nombres_Hijo": "ROJAS TORRES AITANA CATALEYA",
+    "Fecha_Nacimiento": "09-07-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77019812",
+    "Apellidos_Nombres_Padre": "ROJAS CABRERA YULY ANITA",
+    "DNI_Hijo": "92320407",
+    "Nombres_Hijo": "ARENAS ROJAS MIA VALENTINA",
+    "Fecha_Nacimiento": "17-04-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "46746364",
+    "Apellidos_Nombres_Padre": "ROJAS CARRERA YOLANDA",
+    "DNI_Hijo": "90325665",
+    "Nombres_Hijo": "QUIROZ ROJAS GARENT DANILO",
+    "Fecha_Nacimiento": "22-07-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "80781025",
+    "Apellidos_Nombres_Padre": "ROJAS GOMEZ ISAC YONATAN",
+    "DNI_Hijo": "94302736",
+    "Nombres_Hijo": "ROJAS ALVARADO BRIANA CRISTEL",
+    "Fecha_Nacimiento": "02-07-2025",
+    "Edad": 1,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "60139680",
+    "Apellidos_Nombres_Padre": "ROJAS LOZANO JOSE VICENTE",
+    "DNI_Hijo": "92984923",
+    "Nombres_Hijo": "ROJAS QUIROZ BIANCA ARLET",
+    "Fecha_Nacimiento": "20-07-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "80399982",
+    "Apellidos_Nombres_Padre": "ROJAS REYES MIGUELINA",
+    "DNI_Hijo": "81794612",
+    "Nombres_Hijo": "RIVEROS ROJAS DYLAN PATRICK",
+    "Fecha_Nacimiento": "06-09-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "47438851",
+    "Apellidos_Nombres_Padre": "ROJAS RIVERA CARIN YANET",
+    "DNI_Hijo": "92570226",
+    "Nombres_Hijo": "GUEVARA ROJAS AXEL GABRIEL",
+    "Fecha_Nacimiento": "06-10-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "46268392",
+    "Apellidos_Nombres_Padre": "ROJAS RIVERA YULISSA BALBINA",
+    "DNI_Hijo": "94043604",
+    "Nombres_Hijo": "GUEVARA ROJAS ARIANA CAMILA",
+    "Fecha_Nacimiento": "15-11-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48068096",
+    "Apellidos_Nombres_Padre": "ROJAS SANCHEZ RONY KELVER",
+    "DNI_Hijo": "93136895",
+    "Nombres_Hijo": "ROJAS LAVADO RONY GERARDO",
+    "Fecha_Nacimiento": "12-11-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "70840642",
+    "Apellidos_Nombres_Padre": "ROJAS SILVESTRE YANINA LIZBETH",
+    "DNI_Hijo": "90407438",
+    "Nombres_Hijo": "SANCHEZ  ROJAS AXEL DAYIRO",
+    "Fecha_Nacimiento": "17-07-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71388136",
+    "Apellidos_Nombres_Padre": "ROMAN MORALES ANGELINA NATIVIDAD",
+    "DNI_Hijo": "93635457",
+    "Nombres_Hijo": "ALFARO ROMAN MARA GRETTEL THAYS",
+    "Fecha_Nacimiento": "21-11-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "46024807",
+    "Apellidos_Nombres_Padre": "ROMERO CARRERA MARIA TELVINA",
+    "DNI_Hijo": "92412818",
+    "Nombres_Hijo": "CALDERON ROMERO DILAN GAEL",
+    "Fecha_Nacimiento": "20-06-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "72747486",
+    "Apellidos_Nombres_Padre": "ROMERO ESCOBAL ANDREA DE LOS ANGELES",
+    "DNI_Hijo": "94555336",
+    "Nombres_Hijo": "PAJARES ROMERO DAFNE ALAIA",
+    "Fecha_Nacimiento": "21-02-2026",
+    "Edad": 0,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75135560",
+    "Apellidos_Nombres_Padre": "ROMERO ESCOBAL MARIA LUISA",
+    "DNI_Hijo": "94148368",
+    "Nombres_Hijo": "ROMERO ESCOBAL EVANS LIONEL",
+    "Fecha_Nacimiento": "20-02-2025",
+    "Edad": 1,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48376024",
+    "Apellidos_Nombres_Padre": "ROMERO JAMBO LUIS ALEXANDER",
+    "DNI_Hijo": "93408337",
+    "Nombres_Hijo": "ROMERO CHAVEZ ANTONELLA YAMILETH",
+    "Fecha_Nacimiento": "28-05-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48376024",
+    "Apellidos_Nombres_Padre": "ROMERO JAMBO LUIS ALEXANDER",
+    "DNI_Hijo": "94406147",
+    "Nombres_Hijo": "ROMERO CHAVEZ XIMENA ALEXANDRA",
+    "Fecha_Nacimiento": "06-10-2025",
+    "Edad": 1,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48504491",
+    "Apellidos_Nombres_Padre": "RUIZ NARVAEZ ALEXANDRA NICKOLL",
+    "DNI_Hijo": "92479677",
+    "Nombres_Hijo": "GARCIA RUIZ BELLA LUNA",
+    "Fecha_Nacimiento": "05-08-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "42187146",
+    "Apellidos_Nombres_Padre": "RUIZ PAIRAZAMAN RAFAEL ALEXANDER",
+    "DNI_Hijo": "91395204",
+    "Nombres_Hijo": "RUIZ MORENO LYAM ALEXANDER",
+    "Fecha_Nacimiento": "13-06-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "70367233",
+    "Apellidos_Nombres_Padre": "RUIZ RODRIGUEZ NEYLIN PRESILDA",
+    "DNI_Hijo": "90154093",
+    "Nombres_Hijo": "LOPEZ RUIZ CAMILA YAMILET",
+    "Fecha_Nacimiento": "15-03-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "46471707",
+    "Apellidos_Nombres_Padre": "RUIZ SICCHA JULISSA LISBHET",
+    "DNI_Hijo": "91361101",
+    "Nombres_Hijo": "NIETO RUIZ DAYANA YASURITH",
+    "Fecha_Nacimiento": "08-06-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "40322694",
+    "Apellidos_Nombres_Padre": "RUIZ VERA FORTUNATA MARTINA",
+    "DNI_Hijo": "92813164",
+    "Nombres_Hijo": "GRAUS RUIZ EMILI AISHA",
+    "Fecha_Nacimiento": "28-02-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48248936",
+    "Apellidos_Nombres_Padre": "RUMAY BUENO JHONATAN ALBERTO",
+    "DNI_Hijo": "91064510",
+    "Nombres_Hijo": "RUMAY BLAS ZOE VALENTINA",
+    "Fecha_Nacimiento": "25-11-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "61256446",
+    "Apellidos_Nombres_Padre": "RUMAY DIAZ KEVIN ELISEO",
+    "DNI_Hijo": "91321978",
+    "Nombres_Hijo": "RUMAY CHARCAPE  AYTTANA KALLESY",
+    "Fecha_Nacimiento": "22-07-2025",
+    "Edad": 1,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73681464",
+    "Apellidos_Nombres_Padre": "SAAVEDRA GARCIA CARMENCITA SUSAN",
+    "DNI_Hijo": "93265871",
+    "Nombres_Hijo": "PAREDES SAAVEDRA AINETH THAIS",
+    "Fecha_Nacimiento": "16-02-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73681464",
+    "Apellidos_Nombres_Padre": "SAAVEDRA GARCIA CARMENCITA SUSAN",
+    "DNI_Hijo": "90843849",
+    "Nombres_Hijo": "PAREDES SAAVEDRA RENESME DANEYE",
+    "Fecha_Nacimiento": "30-06-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "47629333",
+    "Apellidos_Nombres_Padre": "SAAVEDRA GARCIA MICAELA NICOLAZA",
+    "DNI_Hijo": "91822740",
+    "Nombres_Hijo": "REINA SAAVEDRA KENIA SOFIA",
+    "Fecha_Nacimiento": "20-04-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "71298425",
+    "Apellidos_Nombres_Padre": "SAAVEDRA PAREJA EDGAR",
+    "DNI_Hijo": "92192072",
+    "Nombres_Hijo": "SAAVEDRA  ESQUIVEL SANDRO JHAMIL",
+    "Fecha_Nacimiento": "13-01-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "75054896",
+    "Apellidos_Nombres_Padre": "SAAVEDRA TRAVEZAÑO ALICIA BEATRIZ",
+    "DNI_Hijo": "93167193",
+    "Nombres_Hijo": "MORALES SAAVEDRA RODRIGO MAURICIO",
+    "Fecha_Nacimiento": "06-12-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "62821527",
+    "Apellidos_Nombres_Padre": "SALAZAR CASTILLO JERSON ALEXANDER",
+    "DNI_Hijo": "92533339",
+    "Nombres_Hijo": "SALAZAR MOSTACERO KYLIE BRIANA",
+    "Fecha_Nacimiento": "11-09-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76845437",
+    "Apellidos_Nombres_Padre": "SALAZAR MORENO YESICA SILITA",
+    "DNI_Hijo": "92550263",
+    "Nombres_Hijo": "ROSAS SALAZAR DYLAN EDERSON",
+    "Fecha_Nacimiento": "22-09-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "41561056",
+    "Apellidos_Nombres_Padre": "SALDAÑA PAREDES EDWAR YONELL",
+    "DNI_Hijo": "92529701",
+    "Nombres_Hijo": "SALDAÑA ORDOÑEZ LUNA MELEK",
+    "Fecha_Nacimiento": "09-09-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "42473643",
+    "Apellidos_Nombres_Padre": "SALDAÑA PAREDES RENE EDER",
+    "DNI_Hijo": "91850605",
+    "Nombres_Hijo": "SALDAÑA GOICOCHEA KEYLOR YACOB",
+    "Fecha_Nacimiento": "12-05-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "61275146",
+    "Apellidos_Nombres_Padre": "SALVATIERRA ARANDA ILDER CESAR",
+    "DNI_Hijo": "92557897",
+    "Nombres_Hijo": "SALVATIERRA MANTILLA AXEL JOAN",
+    "Fecha_Nacimiento": "27-09-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "70511106",
+    "Apellidos_Nombres_Padre": "SALVATIERRA HUACCHA ABEL",
+    "DNI_Hijo": "92003759",
+    "Nombres_Hijo": "SALVATIERRA APOLINAR MATEO UZIEL",
+    "Fecha_Nacimiento": "06-09-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "44230986",
+    "Apellidos_Nombres_Padre": "SAMANA SATALAYA DIANA CAROLINA",
+    "DNI_Hijo": "81697601",
+    "Nombres_Hijo": "BENITES SAMANA  RAFAELLA BRIHANA",
+    "Fecha_Nacimiento": "14-05-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47703705",
+    "Apellidos_Nombres_Padre": "SAMANA SATALAYA PAMELA ESTEFANIA",
+    "DNI_Hijo": "93062810",
+    "Nombres_Hijo": "HORNA SAMANA  EYMI SHANTALL",
+    "Fecha_Nacimiento": "16-09-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "43768523",
+    "Apellidos_Nombres_Padre": "SAN MARTIN GUEVARA HUDSON",
+    "DNI_Hijo": "93528705",
+    "Nombres_Hijo": "SAN MARTIN WATANABE MAISIE RIHANNA",
+    "Fecha_Nacimiento": "05-09-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "90702695",
+    "Apellidos_Nombres_Padre": "SANCHEZ ALIAGA HENRRI ALEXANDER",
+    "DNI_Hijo": "93591066",
+    "Nombres_Hijo": "SANCHEZ CARMONA BRIANNA ELENA VALENTINA",
+    "Fecha_Nacimiento": "24-10-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "72889557",
+    "Apellidos_Nombres_Padre": "SANCHEZ CASTILLO JANETH LUCERO",
+    "DNI_Hijo": "94244569",
+    "Nombres_Hijo": "ZAVALETA SANCHEZ CHRISTIAN DAVID",
+    "Fecha_Nacimiento": "13-05-2025",
+    "Edad": 1,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "73780516",
+    "Apellidos_Nombres_Padre": "SANCHEZ CASTILLO VICTOR JULIAN",
+    "DNI_Hijo": "92665031",
+    "Nombres_Hijo": "SANCHEZ TAFUR ZOE SALOMÉ",
+    "Fecha_Nacimiento": "13-12-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "44435053",
+    "Apellidos_Nombres_Padre": "SANCHEZ DAVILA LEILY ESPERANZA",
+    "DNI_Hijo": "91657621",
+    "Nombres_Hijo": "AMAYA SANCHEZ ALEXIA LIZBETH",
+    "Fecha_Nacimiento": "30-12-2019",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "72149491",
+    "Apellidos_Nombres_Padre": "SANCHEZ ROJAS CARLOS JULIAN",
+    "DNI_Hijo": "94134687",
+    "Nombres_Hijo": "SANCHEZ RIVERA JEISY MABEL",
+    "Fecha_Nacimiento": "08-02-2025",
+    "Edad": 1,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "72149491",
+    "Apellidos_Nombres_Padre": "SANCHEZ ROJAS CARLOS JULIAN",
+    "DNI_Hijo": "12345678",
+    "Nombres_Hijo": "SANCHEZ RIVERA JEISY MABEL",
+    "Fecha_Nacimiento": "08-02-2025",
+    "Edad": 1,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70984096",
+    "Apellidos_Nombres_Padre": "SANCHEZ SICCHA FELIX CARLOS",
+    "DNI_Hijo": "90972074",
+    "Nombres_Hijo": "SANCHEZ SANDOVAL NICOOL ELIZABETH",
+    "Fecha_Nacimiento": "05-09-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70984095",
+    "Apellidos_Nombres_Padre": "SANCHEZ SICCHA JHEYSON VLADIMIR",
+    "DNI_Hijo": "93619794",
+    "Nombres_Hijo": "SANCHEZ JARAMILLO ALICE ARLETH",
+    "Fecha_Nacimiento": "17-11-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70984097",
+    "Apellidos_Nombres_Padre": "SANCHEZ SICCHA NECTALI SARITA",
+    "DNI_Hijo": "92225681",
+    "Nombres_Hijo": "GRAOS SANCHEZ IKER  ARIEL",
+    "Fecha_Nacimiento": "09-02-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71255141",
+    "Apellidos_Nombres_Padre": "SANCHEZ SICCHA SANTOS CATALINA",
+    "DNI_Hijo": "91493007",
+    "Nombres_Hijo": "MENDOZA SANCHEZ AARON  JESUS",
+    "Fecha_Nacimiento": "06-09-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "75766870",
+    "Apellidos_Nombres_Padre": "SANDOVAL ALVARADO VILMA ANALIXA",
+    "DNI_Hijo": "90972074",
+    "Nombres_Hijo": "SANCHEZ SANDOVAL NICOOL ELIZABETH",
+    "Fecha_Nacimiento": "05-09-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "42603796",
+    "Apellidos_Nombres_Padre": "SANGAY MENDOZA PEDRO LEONIDAS",
+    "DNI_Hijo": "92175277",
+    "Nombres_Hijo": "SANGAY TORRES ANA CRISTINA",
+    "Fecha_Nacimiento": "30-12-2020",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77804993",
+    "Apellidos_Nombres_Padre": "SAONA GERONIMO YEIMAR",
+    "DNI_Hijo": "81866747",
+    "Nombres_Hijo": "SAONA RIVEROS YATZIRI LUCERO",
+    "Fecha_Nacimiento": "08-08-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "40970170",
+    "Apellidos_Nombres_Padre": "SAONA RODRIGUEZ ELMER PAULINO",
+    "DNI_Hijo": "81952979",
+    "Nombres_Hijo": "SAONA RIVEROS YERCITA VERANELY",
+    "Fecha_Nacimiento": "23-02-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47619266",
+    "Apellidos_Nombres_Padre": "SAUCEDO MENDOZA MARIA EDITA",
+    "DNI_Hijo": "90169005",
+    "Nombres_Hijo": "GRACIANO SAUCEDO TENCHI ESTEBAN ABEL",
+    "Fecha_Nacimiento": "12-04-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "46682400",
+    "Apellidos_Nombres_Padre": "SEGOVIA SOBERON KARINA BEATRIZ",
+    "DNI_Hijo": "92444850",
+    "Nombres_Hijo": "HUALTIBAMBA SEGOVIA ITZAYANA ABIGAIL",
+    "Fecha_Nacimiento": "12-07-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47792898",
+    "Apellidos_Nombres_Padre": "SEGURA NEYRA NILDA MARIBEL",
+    "DNI_Hijo": "91909439",
+    "Nombres_Hijo": "ROJAS SEGURA GABY SELENY",
+    "Fecha_Nacimiento": "28-06-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "44581645",
+    "Apellidos_Nombres_Padre": "SICCHA ANTICONA SONIA MARLENI",
+    "DNI_Hijo": "81698243",
+    "Nombres_Hijo": "RAMOS SICCHA JAMES MATIAS",
+    "Fecha_Nacimiento": "03-05-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "62380551",
+    "Apellidos_Nombres_Padre": "SICHE MOZO FRANK DIEGO",
+    "DNI_Hijo": "93223704",
+    "Nombres_Hijo": "SICHE CHAVEZ DAPHNE CAROLAING",
+    "Fecha_Nacimiento": "07-01-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48256963",
+    "Apellidos_Nombres_Padre": "SILVA VALENCIA VIDES ELER",
+    "DNI_Hijo": "93843944",
+    "Nombres_Hijo": "SILVA CARRANZA ABY SARAI",
+    "Fecha_Nacimiento": "23-05-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48256963",
+    "Apellidos_Nombres_Padre": "SILVA VALENCIA VIDES ELER",
+    "DNI_Hijo": "91044980",
+    "Nombres_Hijo": "SILVA CARRANZA ANA JHYREE",
+    "Fecha_Nacimiento": "03-11-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48256963",
+    "Apellidos_Nombres_Padre": "SILVA VALENCIA VIDES ELER",
+    "DNI_Hijo": "91848406",
+    "Nombres_Hijo": "SILVA CARRANZA JOSIAS CALEB",
+    "Fecha_Nacimiento": "10-05-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "72787395",
+    "Apellidos_Nombres_Padre": "SILVESTRE MENDOCILLA ELKIN JHONEL",
+    "DNI_Hijo": "93500920",
+    "Nombres_Hijo": "SILVESTRE VARGAS VALERIA NICOLE",
+    "Fecha_Nacimiento": "11-08-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75023887",
+    "Apellidos_Nombres_Padre": "SIPIRAN BAUTISTA OSCAR RUBEN",
+    "DNI_Hijo": "92133854",
+    "Nombres_Hijo": "SIPIRAN VERASTEGUI EVANS YARETH",
+    "Fecha_Nacimiento": "14-11-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "41823623",
+    "Apellidos_Nombres_Padre": "SIPIRAN PAZ EDWIN HUMBERTO",
+    "DNI_Hijo": "90267698",
+    "Nombres_Hijo": "SIPIRAN TIRADO KIARA VALESKA",
+    "Fecha_Nacimiento": "10-06-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76039774",
+    "Apellidos_Nombres_Padre": "SOLANO PEREZ EDWIN ROSMEL",
+    "DNI_Hijo": "93361916",
+    "Nombres_Hijo": "SOLANO IBAÑEZ AYDEN GADIEL",
+    "Fecha_Nacimiento": "25-04-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "78116468",
+    "Apellidos_Nombres_Padre": "TAMBO CHAVEZ KARINA MILAGROS",
+    "DNI_Hijo": "90442725",
+    "Nombres_Hijo": "ORIAN TAMBO DILAN ADRIAN",
+    "Fecha_Nacimiento": "09-10-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "61584107",
+    "Apellidos_Nombres_Padre": "TANTA CHAVEZ CATI SORAYDA",
+    "DNI_Hijo": "92924355",
+    "Nombres_Hijo": "CHAUPE TANTA ARIANA CALESSI",
+    "Fecha_Nacimiento": "07-06-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76910506",
+    "Apellidos_Nombres_Padre": "TANTA CORREA ANA ESTHER",
+    "DNI_Hijo": "93840772",
+    "Nombres_Hijo": "CUEVA TANTA JARETH ADRIEL",
+    "Fecha_Nacimiento": "21-05-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48255807",
+    "Apellidos_Nombres_Padre": "TARAZONA FLORES FABIAN",
+    "DNI_Hijo": "91871414",
+    "Nombres_Hijo": "TARAZONA  SALINAS AINARA BEATRIZ",
+    "Fecha_Nacimiento": "29-05-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77340401",
+    "Apellidos_Nombres_Padre": "TASILLA PEREZ MIGUEL ANGEL",
+    "DNI_Hijo": "90143039",
+    "Nombres_Hijo": "TASILLA DIAZ IVANNA AYLEN",
+    "Fecha_Nacimiento": "11-03-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48949558",
+    "Apellidos_Nombres_Padre": "TENORIO MENOR JHAIR ALEXIS",
+    "DNI_Hijo": "93549628",
+    "Nombres_Hijo": "TENORIO ROMERO ANGEL ISMAEL",
+    "Fecha_Nacimiento": "21-09-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "70373420",
+    "Apellidos_Nombres_Padre": "TERRONES CHACON FAVIO JUNIOR",
+    "DNI_Hijo": "91081407",
+    "Nombres_Hijo": "TERRONES HUAMAN JUNIOR GABRIEL JESUS",
+    "Fecha_Nacimiento": "06-12-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "47055637",
+    "Apellidos_Nombres_Padre": "TINEO GUERRERO JHON MIGUEL",
+    "DNI_Hijo": "92871948",
+    "Nombres_Hijo": "TINEO SUAREZ RAISA ISABELLA",
+    "Fecha_Nacimiento": "01-05-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "74068569",
+    "Apellidos_Nombres_Padre": "TIRADO VERGARA FIORELLA VERENISE",
+    "DNI_Hijo": "92120764",
+    "Nombres_Hijo": "BALTODANO TIRADO JUAN PABLO",
+    "Fecha_Nacimiento": "21-11-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "41868284",
+    "Apellidos_Nombres_Padre": "TIZNADO CAMACHO CARLOS HUMBERTO",
+    "DNI_Hijo": "93850994",
+    "Nombres_Hijo": "TIZNADO DIAZ CARLOS DANIEL",
+    "Fecha_Nacimiento": "08-08-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "44025729",
+    "Apellidos_Nombres_Padre": "TONGO SANCHEZ JOEL",
+    "DNI_Hijo": "94690393",
+    "Nombres_Hijo": "TONGO ALCALDE ALAIA AYELET",
+    "Fecha_Nacimiento": "20-06-2026",
+    "Edad": 0,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "42436673",
+    "Apellidos_Nombres_Padre": "TORRES IZQUIERDO JOCKSAN MIGUEL",
+    "DNI_Hijo": "90520521",
+    "Nombres_Hijo": "TORRES CASAS VALENTINO GAEL",
+    "Fecha_Nacimiento": "20-11-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "44499086",
+    "Apellidos_Nombres_Padre": "TORRES LAIZA MARGARITA REYNA",
+    "DNI_Hijo": "92880488",
+    "Nombres_Hijo": "NEYRA TORRES THAIS ALINA",
+    "Fecha_Nacimiento": "07-05-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73634792",
+    "Apellidos_Nombres_Padre": "TRONCOSO SANCHEZ HENRY BRAULIO",
+    "DNI_Hijo": "91148747",
+    "Nombres_Hijo": "TRONCOSO CHUQUIRUNA HENRY JOSUE",
+    "Fecha_Nacimiento": "20-01-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "76980187",
+    "Apellidos_Nombres_Padre": "TUCTO CASAS ALVARO ENRIQUE",
+    "DNI_Hijo": "93016904",
+    "Nombres_Hijo": "TUCTO CAMPOS ALVARO DY ANGELO",
+    "Fecha_Nacimiento": "13-08-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48724783",
+    "Apellidos_Nombres_Padre": "TUMBAJULCA POLO CONSTANTE YURI",
+    "DNI_Hijo": "91690029",
+    "Nombres_Hijo": "TUMBAJULCA FLORES MELANIA ARELI",
+    "Fecha_Nacimiento": "11-01-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48724783",
+    "Apellidos_Nombres_Padre": "TUMBAJULCA POLO CONSTANTE YURI",
+    "DNI_Hijo": "92837070",
+    "Nombres_Hijo": "TUMBAJULCA FLORES SEBASTIAN LIONEL",
+    "Fecha_Nacimiento": "23-03-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "62178128",
+    "Apellidos_Nombres_Padre": "ULLILEN MEZA ROSMAN WILDER",
+    "DNI_Hijo": "93487584",
+    "Nombres_Hijo": "ULLILEN VEJARANO DHAYRON ISAAC",
+    "Fecha_Nacimiento": "02-08-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71426986",
+    "Apellidos_Nombres_Padre": "ULLOA MENDOZA YACENI MARILIN",
+    "DNI_Hijo": "82010417",
+    "Nombres_Hijo": "ALAYO ULLOA YEIMY AINHOA",
+    "Fecha_Nacimiento": "27-05-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "43951818",
+    "Apellidos_Nombres_Padre": "URIARTE PEÑA JOVANI ARACELI",
+    "DNI_Hijo": "93313848",
+    "Nombres_Hijo": "JARA URIARTE KATERIN ELENA",
+    "Fecha_Nacimiento": "21-03-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47480753",
+    "Apellidos_Nombres_Padre": "UTIA VILLANUEVA MELISA",
+    "DNI_Hijo": "79636015",
+    "Nombres_Hijo": "UTIA VILLANUEVA JORGE",
+    "Fecha_Nacimiento": "24-04-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74441118",
+    "Apellidos_Nombres_Padre": "VALDIVIEZO CRUZADO LIZ BETZAIDA",
+    "DNI_Hijo": "92713472",
+    "Nombres_Hijo": "PEREZ VALDIVIEZO ALEXA JANDIT",
+    "Fecha_Nacimiento": "17-01-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73665788",
+    "Apellidos_Nombres_Padre": "VALDIVIEZO CRUZADO YESLIN YUSELI",
+    "DNI_Hijo": "90437021",
+    "Nombres_Hijo": "TUMBAJULCA VALDIVIEZO CINTHIA MAILYN",
+    "Fecha_Nacimiento": "17-09-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "44800209",
+    "Apellidos_Nombres_Padre": "VALLES AGUILAR YEMER ANASTACIO",
+    "DNI_Hijo": "94803909",
+    "Nombres_Hijo": "VALLES TARAZONA ANDI YENER",
+    "Fecha_Nacimiento": "29-09-2026",
+    "Edad": 0,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "63777421",
+    "Apellidos_Nombres_Padre": "VALLES LAYZA ESTEFANY MAYLI",
+    "DNI_Hijo": "91415739",
+    "Nombres_Hijo": "MORENO VALLES DANIELA MARGARITA",
+    "Fecha_Nacimiento": "06-07-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "44066292",
+    "Apellidos_Nombres_Padre": "VALVERDE RAMOS DELIA JOBITA",
+    "DNI_Hijo": "63372542",
+    "Nombres_Hijo": "NAVIS VALVERDE YEFERSON ISMAEL",
+    "Fecha_Nacimiento": "06-05-2025",
+    "Edad": 1,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "42588990",
+    "Apellidos_Nombres_Padre": "VARAS HORNA IRMA",
+    "DNI_Hijo": "91812584",
+    "Nombres_Hijo": "ALVARADO VARAS YAMILI ARACELI",
+    "Fecha_Nacimiento": "13-04-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47201348",
+    "Apellidos_Nombres_Padre": "VARAS POLO DANIEL ALEJANDRO",
+    "DNI_Hijo": "91330391",
+    "Nombres_Hijo": "VARAS GONZALES JOSHUA YERACH",
+    "Fecha_Nacimiento": "15-05-2019",
+    "Edad": 7,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "47201348",
+    "Apellidos_Nombres_Padre": "VARAS POLO DANIEL ALEJANDRO",
+    "DNI_Hijo": "91330363",
+    "Nombres_Hijo": "VARAS GONZALES YAMILET RAFAELA",
+    "Fecha_Nacimiento": "15-05-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75964678",
+    "Apellidos_Nombres_Padre": "VARAS RODRIGUEZ MARIA YOSMELY",
+    "DNI_Hijo": "79704731",
+    "Nombres_Hijo": "RODRIGUEZ VARAS BRENDA LISETH",
+    "Fecha_Nacimiento": "18-05-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77056613",
+    "Apellidos_Nombres_Padre": "VARAS SANCHEZ MIGUEL EDUARDO",
+    "DNI_Hijo": "92269016",
+    "Nombres_Hijo": "VARAS ALAVA XIANA CATALEYA",
+    "Fecha_Nacimiento": "12-03-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76369755",
+    "Apellidos_Nombres_Padre": "VARGAS ABANTO MILAGROS",
+    "DNI_Hijo": "91199066",
+    "Nombres_Hijo": "SAUCEDO VARGAS DANNA LUCIA",
+    "Fecha_Nacimiento": "24-02-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76369755",
+    "Apellidos_Nombres_Padre": "VARGAS ABANTO MILAGROS",
+    "DNI_Hijo": "92724321",
+    "Nombres_Hijo": "SAUCEDO VARGAS LUCAS ADRIAN",
+    "Fecha_Nacimiento": "24-01-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "80767143",
+    "Apellidos_Nombres_Padre": "VARGAS AGUIRRE LEDIN RONAL",
+    "DNI_Hijo": "81836633",
+    "Nombres_Hijo": "VARGAS RIVEROS LIAM CALEB",
+    "Fecha_Nacimiento": "20-11-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74983128",
+    "Apellidos_Nombres_Padre": "VARGAS ALFARO JARUMI DAYANA",
+    "DNI_Hijo": "93500920",
+    "Nombres_Hijo": "SILVESTRE VARGAS VALERIA NICOLE",
+    "Fecha_Nacimiento": "11-08-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "46866682",
+    "Apellidos_Nombres_Padre": "VARGAS SANTOS JULIO ALCIDES",
+    "DNI_Hijo": "91053930",
+    "Nombres_Hijo": "VARGAS RODRIGUEZ NICOLA ALEXANDER",
+    "Fecha_Nacimiento": "15-11-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "72799496",
+    "Apellidos_Nombres_Padre": "VASQUEZ CARDENAS CRISTIAN OLIVER",
+    "DNI_Hijo": "93088463",
+    "Nombres_Hijo": "VASQUEZ MALCA EITHAN GAEL",
+    "Fecha_Nacimiento": "05-10-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "43696755",
+    "Apellidos_Nombres_Padre": "VASQUEZ GARCIA SUCELI MADELI",
+    "DNI_Hijo": "93890143",
+    "Nombres_Hijo": "LUCHO VASQUEZ ZAMARA ITZEL",
+    "Fecha_Nacimiento": "30-05-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "70879664",
+    "Apellidos_Nombres_Padre": "VASQUEZ GUTIERREZ JOSE ARNIE KLEBERSON",
+    "DNI_Hijo": "94502088",
+    "Nombres_Hijo": "VASQUEZ HUACCHA LEILANI ISABELLA",
+    "Fecha_Nacimiento": "05-01-2026",
+    "Edad": 0,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76988972",
+    "Apellidos_Nombres_Padre": "VASQUEZ HUINGO JUNIOR ALEXANDER",
+    "DNI_Hijo": "94277561",
+    "Nombres_Hijo": "VASQUEZ HUACCHA EMA SOPHIA",
+    "Fecha_Nacimiento": "11-06-2025",
+    "Edad": 1,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "60461339",
+    "Apellidos_Nombres_Padre": "VASQUEZ HUINGO MARCOS ABEL",
+    "DNI_Hijo": "94376864",
+    "Nombres_Hijo": "VASQUEZ VARGAS JOSE GAEL",
+    "Fecha_Nacimiento": "10-09-2025",
+    "Edad": 1,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "45038463",
+    "Apellidos_Nombres_Padre": "VASQUEZ LUNA LUZ MARINA",
+    "DNI_Hijo": "90566086",
+    "Nombres_Hijo": "CAMPOS VASQUEZ JORGE LUIS",
+    "Fecha_Nacimiento": "28-12-2017",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71433614",
+    "Apellidos_Nombres_Padre": "VASQUEZ RODRIGUEZ ANA ELIZABET",
+    "DNI_Hijo": "91846736",
+    "Nombres_Hijo": "LUDEÑA VASQUEZ DARELL YATZANDER",
+    "Fecha_Nacimiento": "09-05-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "74067759",
+    "Apellidos_Nombres_Padre": "VASQUEZ VALQUI CRISTIAN ALEXANDER",
+    "DNI_Hijo": "91708356",
+    "Nombres_Hijo": "VASQUEZ CHUQUIRUNA MARIA VALENTINA",
+    "Fecha_Nacimiento": "01-02-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "73927645",
+    "Apellidos_Nombres_Padre": "VEGA ARAUJO EMMANUEL ALESSANDRO",
+    "DNI_Hijo": "93583940",
+    "Nombres_Hijo": "VEGA PAREDES GABRIELE ALESSANDRO",
+    "Fecha_Nacimiento": "19-10-2023",
+    "Edad": 3,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71755111",
+    "Apellidos_Nombres_Padre": "VEGA OLIVARES YESSICA LETICIA",
+    "DNI_Hijo": "93073059",
+    "Nombres_Hijo": "LOYOLA VEGA AYLIN VALERIA",
+    "Fecha_Nacimiento": "23-09-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47152602",
+    "Apellidos_Nombres_Padre": "VEGA ROMERO DE VEGA ROXANA MARILIN",
+    "DNI_Hijo": "90136062",
+    "Nombres_Hijo": "VEGA VEGA JOSIAS ISRAEL",
+    "Fecha_Nacimiento": "17-03-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48320652",
+    "Apellidos_Nombres_Padre": "VENTURA VENTURA LEYDI MABEL",
+    "DNI_Hijo": "81672523",
+    "Nombres_Hijo": "PARDO VENTURA MARCO LIAM",
+    "Fecha_Nacimiento": "16-09-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "63385744",
+    "Apellidos_Nombres_Padre": "VERA PEREZ NORMA YAMELIN",
+    "DNI_Hijo": "93842102",
+    "Nombres_Hijo": "RODRIGUEZ VERA ANGHELO JHOAO",
+    "Fecha_Nacimiento": "22-05-2024",
+    "Edad": 2,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "77795510",
+    "Apellidos_Nombres_Padre": "VERDE PINILLOS LUIS PABLITO",
+    "DNI_Hijo": "90649325",
+    "Nombres_Hijo": "VERDE POLO VALENTINA ASTRID",
+    "Fecha_Nacimiento": "25-02-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "77342683",
+    "Apellidos_Nombres_Padre": "VIDAL MENDOZA DINA JUDITH",
+    "DNI_Hijo": "92158797",
+    "Nombres_Hijo": "AURORA VIDAL AXEL CABANI",
+    "Fecha_Nacimiento": "08-10-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "73680549",
+    "Apellidos_Nombres_Padre": "VIDAL RIOS MIRTHA LORENA",
+    "DNI_Hijo": "92235293",
+    "Nombres_Hijo": "GUTIERREZ VIDAL HANNAH DANIELA",
+    "Fecha_Nacimiento": "16-02-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70672397",
+    "Apellidos_Nombres_Padre": "VIGO LEIVA JHOEL DANIEL",
+    "DNI_Hijo": "81666524",
+    "Nombres_Hijo": "VIGO ALBRICHET ANGELA NAOMI",
+    "Fecha_Nacimiento": "01-03-2016",
+    "Edad": 10,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70659539",
+    "Apellidos_Nombres_Padre": "VIGO LEIVA PRISCILA SARAI",
+    "DNI_Hijo": "93674010",
+    "Nombres_Hijo": "FLORES VIGO ALICE BIANCA",
+    "Fecha_Nacimiento": "04-01-2024",
+    "Edad": 2,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "41613772",
+    "Apellidos_Nombres_Padre": "VIGO VILLANUEVA MIGUEL ANGEL",
+    "DNI_Hijo": "91389820",
+    "Nombres_Hijo": "VIGO CAPRISTAN ELSA VALENTINA",
+    "Fecha_Nacimiento": "24-06-2019",
+    "Edad": 7,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76986313",
+    "Apellidos_Nombres_Padre": "VILCA BRICEÑO DE LEONARDO ALEXANDRA MARIA LAURA",
+    "DNI_Hijo": "79879486",
+    "Nombres_Hijo": "LEONARDO  VILCA KENLLY YOJHAN",
+    "Fecha_Nacimiento": "23-09-2016",
+    "Edad": 10,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "62894779",
+    "Apellidos_Nombres_Padre": "VILLALOBOS CARRANZA YURICO NATALY",
+    "DNI_Hijo": "91955443",
+    "Nombres_Hijo": "VALERA VILLALOBOS MARGARETH ESPERANZA",
+    "Fecha_Nacimiento": "03-08-2020",
+    "Edad": 6,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "72743323",
+    "Apellidos_Nombres_Padre": "VILLANUEVA CAYPO ELIZABETH NOEMI",
+    "DNI_Hijo": "93096986",
+    "Nombres_Hijo": "VALVERDE VILLANUEVA ABDAEL SEBASTIAN",
+    "Fecha_Nacimiento": "12-10-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "81560694",
+    "Apellidos_Nombres_Padre": "VILLANUEVA FLORES JACKELINE",
+    "DNI_Hijo": "93108557",
+    "Nombres_Hijo": "AVALOS VILLANUEVA NAZLY SOFIA",
+    "Fecha_Nacimiento": "20-10-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "81560694",
+    "Apellidos_Nombres_Padre": "VILLANUEVA FLORES JACKELINE",
+    "DNI_Hijo": "80194059",
+    "Nombres_Hijo": "AVALOS VILLANUEVA NAZLY SOFIA",
+    "Fecha_Nacimiento": "20-10-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75806615",
+    "Apellidos_Nombres_Padre": "VILLANUEVA GAVIDIA JUAN MANUEL",
+    "DNI_Hijo": "92161155",
+    "Nombres_Hijo": "VILLANUEVA  ROJAS IKER GABRIEL",
+    "Fecha_Nacimiento": "19-12-2020",
+    "Edad": 6,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48546273",
+    "Apellidos_Nombres_Padre": "VILLANUEVA GAVIDIA LUIS ENRIQUE",
+    "DNI_Hijo": "90162805",
+    "Nombres_Hijo": "VILLANUEVA FERRER YENKO ISACC",
+    "Fecha_Nacimiento": "09-04-2017",
+    "Edad": 9,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "76435098",
+    "Apellidos_Nombres_Padre": "VILLANUEVA GAVIDIA WILMER ISAAC",
+    "DNI_Hijo": "92720476",
+    "Nombres_Hijo": "VILLANUEVA CRUZ BRIANA CRISTEL",
+    "Fecha_Nacimiento": "21-01-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70687063",
+    "Apellidos_Nombres_Padre": "VILLANUEVA SEGURA MELBI",
+    "DNI_Hijo": "93362400",
+    "Nombres_Hijo": "VILLANUEVA MINCHOLA ALESSIA AHITANA",
+    "Fecha_Nacimiento": "27-04-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47396206",
+    "Apellidos_Nombres_Padre": "WATANABE AGUILAR JAKELIN ROSA",
+    "DNI_Hijo": "93528705",
+    "Nombres_Hijo": "SAN MARTIN WATANABE MAISIE RIHANNA",
+    "Fecha_Nacimiento": "05-09-2023",
+    "Edad": 3,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "42587194",
+    "Apellidos_Nombres_Padre": "YACILA YOVERA ANA MERCEDES",
+    "DNI_Hijo": "90318220",
+    "Nombres_Hijo": "LOZANO YACILA ESTRELLINA MARINA",
+    "Fecha_Nacimiento": "18-07-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "47811732",
+    "Apellidos_Nombres_Padre": "YAHUARCANI MANIHUARI VICTOR ATILIO",
+    "DNI_Hijo": "930224627",
+    "Nombres_Hijo": "YAHUARCANI PIZARRO ELIF CATALEYA",
+    "Fecha_Nacimiento": "19-08-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "44493244",
+    "Apellidos_Nombres_Padre": "YARINGAÑO MANTILLA GELMO LUIS",
+    "DNI_Hijo": "94653636",
+    "Nombres_Hijo": "YARINGAÑO  MONZON GENESIS NOEMI",
+    "Fecha_Nacimiento": "18-05-2026",
+    "Edad": 0,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "48895985",
+    "Apellidos_Nombres_Padre": "YNCIL YUPANQUI IRIS BEATRIZ",
+    "DNI_Hijo": "90681677",
+    "Nombres_Hijo": "CABELLOS YNCIL BRIHANA YAMILET",
+    "Fecha_Nacimiento": "18-03-2018",
+    "Edad": 8,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "46156125",
+    "Apellidos_Nombres_Padre": "YUMBATO CANCINO MAIRA MURRIEL",
+    "DNI_Hijo": "92307474",
+    "Nombres_Hijo": "VARGAS YUMBATO NELIDA ANTONELLA",
+    "Fecha_Nacimiento": "09-04-2021",
+    "Edad": 5,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76187825",
+    "Apellidos_Nombres_Padre": "YUMBATO HUANCHO NORMA",
+    "DNI_Hijo": "92928289",
+    "Nombres_Hijo": "CORDOVA YUMBATO YADIEL MATEO",
+    "Fecha_Nacimiento": "10-06-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "72912642",
+    "Apellidos_Nombres_Padre": "ZAMBRANO SIFUENTES SOFIA DEL CARMEN",
+    "DNI_Hijo": "90264347",
+    "Nombres_Hijo": "RAMIREZ ZAMBRANO IKER DRAXLHER",
+    "Fecha_Nacimiento": "06-12-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "76325611",
+    "Apellidos_Nombres_Padre": "ZARATE MARTINEZ ALEX JOEL",
+    "DNI_Hijo": "90195583",
+    "Nombres_Hijo": "ZARATE VALDERRAMA IVANA BRIGITTE",
+    "Fecha_Nacimiento": "07-04-2017",
+    "Edad": 9,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "70258258",
+    "Apellidos_Nombres_Padre": "ZAVALETA FLORES ELIZABETH SONIA",
+    "DNI_Hijo": "93112151",
+    "Nombres_Hijo": "GONZALES ZAVALETA ALESSIA KAHORI",
+    "Fecha_Nacimiento": "24-10-2022",
+    "Edad": 4,
+    "Sexo": "F"
+  },
+  {
+    "DNI_Padre": "75818874",
+    "Apellidos_Nombres_Padre": "ZAVALETA GERMAN GRELI VANESA",
+    "DNI_Hijo": "92221431",
+    "Nombres_Hijo": "CASTILLO ZAVALETA MAYKER YERICK",
+    "Fecha_Nacimiento": "04-02-2021",
+    "Edad": 5,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "71566280",
+    "Apellidos_Nombres_Padre": "ZAVALETA GOMEZ ROSALINA VICTORIA",
+    "DNI_Hijo": "90789354",
+    "Nombres_Hijo": "NARVAEZ ZAVALETA EDER NEYMAR",
+    "Fecha_Nacimiento": "19-09-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "48055477",
+    "Apellidos_Nombres_Padre": "ZAVALETA GONZALES LUSBET ERELID",
+    "DNI_Hijo": "90888179",
+    "Nombres_Hijo": "POLONIO ZAVALETA OSTING JUNIOR",
+    "Fecha_Nacimiento": "21-07-2018",
+    "Edad": 8,
+    "Sexo": "M"
+  },
+  {
+    "DNI_Padre": "77799828",
+    "Apellidos_Nombres_Padre": "ZAVALETA IGLESIAS KAHORY MARIANELA",
+    "DNI_Hijo": "92705754",
+    "Nombres_Hijo": "QUIROZ ZAVALETA JUAN JAZZIEL",
+    "Fecha_Nacimiento": "11-01-2022",
+    "Edad": 4,
+    "Sexo": "M"
+  }
+]

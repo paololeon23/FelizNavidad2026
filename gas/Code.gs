@@ -17,7 +17,7 @@
  */
 
 var CACHE_TTL_SEC = 21600;
-var APP_VERSION = "1.4.0";
+var APP_VERSION = "1.4.2";
 var TZ = "America/Lima";
 var TOKEN_TTL_MS = 18 * 60 * 60 * 1000;
 
@@ -46,7 +46,7 @@ var COLS_ENTREGAS = [
   "trabajador_dni",
   "trabajador_nombre",
   "area",
-  "fundo",
+  "cargo",
   "canasta",
   "juguetes",
   "hijos_count",
@@ -80,7 +80,7 @@ function doGet(e) {
   }
 
   // Ping liviano para detectar red (sin listar entregas)
-  // rev cambia si hay un registro nuevo o un cambio en la hoja
+  // rev cambia si hay un alta o una baja en Entregas
   if (!path && !q.fecha && !q.desde && !q.hasta && !dni && q.check !== "1") {
     return jsonOut({
       ok: true,
@@ -293,7 +293,7 @@ function saveEntrega(body) {
     var hora = cell(p.hora_escaneada || p.hora_local || p.hora, 20) || limaHora();
     var nombre = cell(p.nombre || p.trabajador_nombre, 120).toUpperCase();
     var area = cell(p.area, 60);
-    var fundo = cell(p.fundo, 60);
+    var cargo = cell(p.cargo || p.fundo, 80);
     var canasta = boolCheck(p.canasta);
     var juguetes = boolCheck(p.juguetes != null ? p.juguetes : p.regalos);
     var hijos = Array.isArray(p.hijos) ? p.hijos : [];
@@ -307,7 +307,7 @@ function saveEntrega(body) {
       dni: dni,
       nombre: nombre,
       area: area,
-      fundo: fundo,
+      cargo: cargo,
       canasta: canasta,
       juguetes: juguetes,
       hijos_count: hijos.length,
@@ -393,13 +393,23 @@ function findEntregaByDni(dni) {
 
 function sheetRev() {
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var t = ss.getLastUpdated();
-    var last = 0;
-    try {
-      last = ensureEntregasSheet(ss).sh.getLastRow();
-    } catch (eLast) {}
-    return String(t ? t.getTime() : 0) + ":" + String(last);
+    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Entregas");
+    if (!sh) return "0";
+    var last = sh.getLastRow();
+    if (last < 2) return "1:" + String(last);
+    var lastCol = Math.max(sh.getLastColumn(), 1);
+    var hdrs = sh.getRange(1, 1, 1, lastCol).getValues()[0];
+    var map = mapFromHeaders(hdrs);
+    var col = map.trabajador_dni || 3;
+    var dnis = sh.getRange(2, col, last - 1, 1).getValues();
+    var acc = last;
+    for (var i = 0; i < dnis.length; i++) {
+      var d = onlyDni(dnis[i][0]);
+      for (var c = 0; c < d.length; c++) {
+        acc = ((acc << 5) - acc + d.charCodeAt(c)) | 0;
+      }
+    }
+    return String(last) + ":" + String(acc);
   } catch (e) {
     return "0";
   }
@@ -424,7 +434,8 @@ function listEntregasLite() {
       dni: dni,
       nombre: String(val(pack, row, "trabajador_nombre") || ""),
       area: String(val(pack, row, "area") || ""),
-      fundo: String(val(pack, row, "fundo") || ""),
+      cargo: cargoDeFila(pack, row),
+      fundo: cargoDeFila(pack, row),
       canasta: isChecked(val(pack, row, "canasta")),
       juguetes: isChecked(val(pack, row, "juguetes")),
       regalos: isChecked(val(pack, row, "juguetes")),
@@ -456,7 +467,8 @@ function listEntregas(desde, hasta) {
       dni: dni,
       nombre: String(val(pack, row, "trabajador_nombre") || ""),
       area: String(val(pack, row, "area") || ""),
-      fundo: String(val(pack, row, "fundo") || ""),
+      cargo: cargoDeFila(pack, row),
+      fundo: cargoDeFila(pack, row),
       canasta: isChecked(val(pack, row, "canasta")),
       juguetes: isChecked(val(pack, row, "juguetes")),
       regalos: isChecked(val(pack, row, "juguetes")),
@@ -543,7 +555,7 @@ function entregaRow(pack, rec) {
   setCol(pack, row, "trabajador_dni", dniCell(rec.dni));
   setCol(pack, row, "trabajador_nombre", rec.nombre);
   setCol(pack, row, "area", rec.area);
-  setCol(pack, row, "fundo", rec.fundo);
+  setCol(pack, row, "cargo", rec.cargo || rec.fundo);
   setCol(pack, row, "canasta", !!rec.canasta);
   setCol(pack, row, "juguetes", !!rec.juguetes);
   setCol(pack, row, "hijos_count", rec.hijos_count || 0);
@@ -579,6 +591,12 @@ function ensureNamedSheet(ss, name, headers) {
   var lastCol = Math.max(sh.getLastColumn(), 1);
   var hdrs = sh.getRange(1, 1, 1, lastCol).getValues()[0];
   var map = mapFromHeaders(hdrs);
+  // Hoja vieja: la columna fundo ahora es cargo
+  if (name === "Entregas" && map.fundo && !map.cargo) {
+    sh.getRange(1, map.fundo).setValue("cargo").setFontWeight("bold");
+    map.cargo = map.fundo;
+    delete map.fundo;
+  }
   for (var j = 0; j < headers.length; j++) {
     if (!map[headers[j]]) {
       var col = sh.getLastColumn() + 1;
@@ -696,6 +714,12 @@ function val(pack, row, name) {
   var col = pack.map[name];
   if (!col) return "";
   return row[col - 1];
+}
+
+function cargoDeFila(pack, row) {
+  var cargo = String(val(pack, row, "cargo") || "").trim();
+  if (cargo) return cargo;
+  return String(val(pack, row, "fundo") || "").trim();
 }
 
 function mapFromHeaders(hdrs) {

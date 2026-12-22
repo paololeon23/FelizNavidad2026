@@ -385,9 +385,24 @@
     }, 12000);
   }
 
+  /** Solo para el botón confirmado de borrar caché de prueba */
+  function clearAll() {
+    memQueue = [];
+    rebuildQueueIndex();
+    try {
+      localStorage.removeItem(QUEUE_KEY);
+      localStorage.removeItem(ARCHIVE_KEY);
+      sessionStorage.removeItem(QUEUE_KEY);
+    } catch (_) {
+      persistQueue();
+    }
+    notify();
+  }
+
   global.SyncQueue = {
     enqueue,
     flush,
+    clearAll,
     pendingCount,
     hasPendingDni,
     getPendingByDni,

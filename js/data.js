@@ -1,5 +1,6 @@
 /**
- * Catálogo de trabajadores desde data/trabajadores.json
+ * Catálogo: data/personal_trabajadores.json (DNI)
+ * Hijos: data/hijos_trabajadores.json (DNI_Padre → trabajador)
  */
 (function (global) {
   "use strict";
@@ -25,7 +26,8 @@
   const RANGOS = ["0-2", "3-5", "6-10", "11-14", "15-18"];
   const STORE_KEY = "qberries_entregas_2026";
   const SESSION_KEY = "qb_session_v1";
-  const CATALOG_URL = "data/trabajadores.json";
+  const PERSONAL_URL = "data/personal_trabajadores.json";
+  const HIJOS_URL = "data/hijos_trabajadores.json";
 
   /** @type {Record<string, object>} */
   let WORKERS = {};
@@ -40,42 +42,106 @@
     return String(dni || "").replace(/\D/g, "").slice(-8);
   }
 
-  function mapEntry(dni, raw) {
-    const nombre = String((raw && raw.nombre) || "").trim();
-    const area = String((raw && (raw.cargo || raw.area)) || "Cosecha").trim();
+  /** DNI de hijo: 8 o 9 dígitos. No recortar a 8. */
+  function normalizeHijoDni(dni) {
+    return String(dni || "").replace(/\D/g, "");
+  }
+
+  function cleanName(value) {
+    return String(value || "")
+      .replace(/\s*,\s*/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function rangoForEdad(edad) {
+    const n = Number(edad);
+    if (!Number.isFinite(n) || n < 0) return "—";
+    if (n <= 2) return "0-2";
+    if (n <= 5) return "3-5";
+    if (n <= 10) return "6-10";
+    if (n <= 14) return "11-14";
+    if (n <= 18) return "15-18";
+    return String(n);
+  }
+
+  function mapHijo(raw) {
+    const edadNum = Number(raw && raw.Edad);
+    const edad = Number.isFinite(edadNum) ? edadNum : 0;
     return {
-      dni,
-      nombre,
-      area,
-      fundo: String((raw && raw.fundo) || "").trim() || "—",
-      hijos: Array.isArray(raw && raw.hijos) ? raw.hijos : [],
+      dni: normalizeHijoDni(raw && raw.DNI_Hijo),
+      nombre: cleanName(raw && raw.Nombres_Hijo),
+      edad,
+      fecha_nacimiento: String((raw && raw.Fecha_Nacimiento) || "").trim(),
+      sexo: String((raw && raw.Sexo) || "")
+        .trim()
+        .toUpperCase(),
+      rango: rangoForEdad(edad),
     };
   }
 
-  function ingestByDni(byDni) {
+  function mapWorker(raw) {
+    const dni = normalizeDni(raw && raw.DNI);
+    return {
+      dni,
+      nombre: cleanName(raw && (raw["Nombres y Apellidos"] || raw.nombre)),
+      area: cleanName(raw && (raw["ÁREA"] || raw.AREA || raw.area)) || "—",
+      cargo: cleanName(raw && (raw.Cargo || raw.cargo)) || "—",
+      fundo: cleanName(raw && (raw.Cargo || raw.cargo || raw.fundo)) || "—",
+      hijos: [],
+    };
+  }
+
+  function ingestCatalog(personal, hijos) {
     const next = {};
-    Object.keys(byDni || {}).forEach((key) => {
-      const dni = normalizeDni(key);
-      if (!/^\d{8}$/.test(dni)) return;
-      next[dni] = mapEntry(dni, byDni[key]);
+    (Array.isArray(personal) ? personal : []).forEach((row) => {
+      const worker = mapWorker(row);
+      if (!/^\d{8}$/.test(worker.dni) || !worker.nombre) return;
+      next[worker.dni] = worker;
     });
+
+    (Array.isArray(hijos) ? hijos : []).forEach((row) => {
+      const padre = normalizeDni(row && row.DNI_Padre);
+      const worker = next[padre];
+      // Solo enlaza si el padre está en los 890. Huérfanos no se inventan.
+      if (!worker) return;
+      const hijo = mapHijo(row);
+      if (!hijo.nombre) return;
+      const dup = worker.hijos.some(
+        (h) =>
+          (hijo.dni && h.dni === hijo.dni) ||
+          (!hijo.dni && h.nombre === hijo.nombre && h.fecha_nacimiento === hijo.fecha_nacimiento)
+      );
+      if (!dup) worker.hijos.push(hijo);
+    });
+
+    Object.keys(next).forEach((dni) => {
+      next[dni].hijos.sort((a, b) => {
+        if (b.edad !== a.edad) return b.edad - a.edad;
+        return String(a.nombre).localeCompare(String(b.nombre), "es");
+      });
+    });
+
     WORKERS = next;
     catalogReady = true;
   }
 
-  const ready = fetch(CATALOG_URL, { cache: "no-store" })
-    .then((res) => {
-      if (!res.ok) throw new Error("http_" + res.status);
+  function fetchJson(url) {
+    return fetch(url, { cache: "no-store" }).then((res) => {
+      if (!res.ok) throw new Error("http_" + res.status + " " + url);
       return res.json();
-    })
-    .then((data) => {
-      ingestByDni((data && data.byDni) || data || {});
+    });
+  }
+
+  const ready = Promise.all([fetchJson(PERSONAL_URL), fetchJson(HIJOS_URL)])
+    .then(([personal, hijos]) => {
+      ingestCatalog(personal, hijos);
       return WORKERS;
     })
     .catch((err) => {
       catalogError = err;
       catalogReady = false;
-      console.warn("No se pudo cargar trabajadores.json", err);
+      console.warn("No se pudo cargar personal/hijos", err);
       return WORKERS;
     });
 
@@ -155,7 +221,8 @@
       dni: key,
       nombre: String((row && row.nombre) || ""),
       area: String((row && row.area) || ""),
-      fundo: String((row && row.fundo) || ""),
+      cargo: String((row && (row.cargo || row.fundo)) || ""),
+      fundo: String((row && (row.cargo || row.fundo)) || ""),
       canasta: !!(row && row.canasta),
       regalos: !!(row && (row.regalos != null ? row.regalos : row.juguetes)),
       juguetes: !!(row && (row.juguetes != null ? row.juguetes : row.regalos)),
@@ -181,6 +248,25 @@
     entregaIndex.set(key, next);
     persistEntregas();
     return next;
+  }
+
+  /**
+   * El GET dijo que este DNI ya no está en el servidor.
+   * Quita la copia local, salvo cola o guardado aún no enviado.
+   */
+  function dropServerEntrega(dni) {
+    hydrateEntregas();
+    const key = normalizeDni(dni);
+    if (!/^\d{8}$/.test(key)) return false;
+    if (isPendingDni(key)) return false;
+    const row = entregaIndex.get(key);
+    if (!row || row.pending_sync) return false;
+    memEntregas = (memEntregas || []).filter(
+      (item) => normalizeDni(item && item.dni) !== key
+    );
+    rebuildEntregaIndex();
+    persistEntregas();
+    return true;
   }
 
   /**
@@ -241,6 +327,17 @@
     }
   }
 
+  /** Borra entregas guardadas en este celular. El catálogo de trabajadores se queda. */
+  function clearEntregas() {
+    memEntregas = [];
+    rebuildEntregaIndex();
+    try {
+      localStorage.removeItem(STORE_KEY);
+    } catch (_) {
+      persistEntregas();
+    }
+  }
+
   /** Cierra sesión de operador — NO borra entregas ni cola */
   function clearSession() {
     localStorage.removeItem(SESSION_KEY);
@@ -262,7 +359,9 @@
     saveEntrega,
     findEntrega,
     listEntregas,
+    clearEntregas,
     mergeServerEntrega,
+    dropServerEntrega,
     reconcileServerEntregas,
     loginLocal,
     saveSession,

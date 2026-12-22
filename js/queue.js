@@ -11,6 +11,11 @@
   let listeners = [];
   let netListeners = [];
   let lastNet = { online: false, type: "unknown", label: "Sin red" };
+  /** @type {object[]|null} */
+  let memQueue = null;
+  /** @type {Map<string, object>|null} */
+  let queueIndex = null;
+  let notifyTimer = 0;
 
   function uuid() {
     if (global.crypto && crypto.randomUUID) return crypto.randomUUID();
@@ -21,27 +26,48 @@
     return String(dni || "").replace(/\D/g, "").slice(-8);
   }
 
-  function readQueue() {
+  function rebuildQueueIndex() {
+    queueIndex = new Map();
+    (memQueue || []).forEach((item) => {
+      const key = normalizeDni(item && item.record && item.record.dni);
+      if (/^\d{8}$/.test(key) && !queueIndex.has(key)) queueIndex.set(key, item);
+    });
+  }
+
+  function hydrateQueue() {
+    if (memQueue) return memQueue;
     try {
       const list = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
-      return Array.isArray(list) ? list : [];
+      memQueue = Array.isArray(list) ? list : [];
     } catch (_) {
-      return [];
+      memQueue = [];
+    }
+    rebuildQueueIndex();
+    return memQueue;
+  }
+
+  function persistQueue() {
+    // No recortar: priorizar no perder carnets
+    try {
+      localStorage.setItem(QUEUE_KEY, JSON.stringify(memQueue || []));
+    } catch (err) {
+      console.warn("Cola: localStorage lleno, se mantienen en memoria", err);
+      try {
+        sessionStorage.setItem(QUEUE_KEY, JSON.stringify(memQueue || []));
+      } catch (_) {
+        /* último recurso: RAM */
+      }
     }
   }
 
-  function writeQueue(list) {
-    // No recortar: priorizar no perder carnets
-    try {
-      localStorage.setItem(QUEUE_KEY, JSON.stringify(list));
-    } catch (err) {
-      console.warn("Cola: localStorage lleno, se mantienen en memoria de sesión", err);
-      try {
-        sessionStorage.setItem(QUEUE_KEY, JSON.stringify(list));
-      } catch (_) {
-        /* último recurso: no borrar list en RAM vía notify */
-      }
-    }
+  function readQueue() {
+    return hydrateQueue();
+  }
+
+  function writeQueue(list, opts) {
+    memQueue = Array.isArray(list) ? list : [];
+    rebuildQueueIndex();
+    if (!(opts && opts.memoryOnly)) persistQueue();
     notify();
   }
 
@@ -54,7 +80,8 @@
         at: new Date().toISOString(),
         server: server && (server.id || server.ok || true),
       };
-      const next = [row].concat(Array.isArray(prev) ? prev : []).slice(0, 200);
+      const next = [row].concat(Array.isArray(prev) ? prev : []);
+
       localStorage.setItem(ARCHIVE_KEY, JSON.stringify(next));
     } catch (_) {
       /* ignore */
@@ -62,14 +89,19 @@
   }
 
   function notify() {
-    const snap = statusSnapshot();
-    listeners.forEach((fn) => {
-      try {
-        fn(snap);
-      } catch (_) {
-        /* ignore */
-      }
-    });
+    // Agrupa UI: 600 altas no deben redibujar 600 veces
+    if (notifyTimer) return;
+    notifyTimer = setTimeout(() => {
+      notifyTimer = 0;
+      const snap = statusSnapshot();
+      listeners.forEach((fn) => {
+        try {
+          fn(snap);
+        } catch (_) {
+          /* ignore */
+        }
+      });
+    }, 60);
   }
 
   function notifyNet() {
@@ -85,7 +117,7 @@
   }
 
   function pendingCount() {
-    return readQueue().length;
+    return hydrateQueue().length;
   }
 
   function onChange(fn) {
@@ -103,18 +135,14 @@
   }
 
   function hasPendingDni(dni) {
-    const key = normalizeDni(dni);
-    return readQueue().some(
-      (item) => normalizeDni(item.record && item.record.dni) === key
-    );
+    hydrateQueue();
+    return !!(queueIndex && queueIndex.has(normalizeDni(dni)));
   }
 
   /** Registro pendiente completo (para modal ya entregado) */
   function getPendingByDni(dni) {
-    const key = normalizeDni(dni);
-    const item = readQueue().find(
-      (row) => normalizeDni(row.record && row.record.dni) === key
-    );
+    hydrateQueue();
+    const item = queueIndex && queueIndex.get(normalizeDni(dni));
     return item && item.record ? { ...item.record } : null;
   }
 
@@ -192,8 +220,6 @@
 
     try {
       const url = new URL(Api.gasUrl());
-      url.searchParams.set("path", "check");
-      url.searchParams.set("dni", "00000000");
       url.searchParams.set("_", String(Date.now()));
       const res = await fetch(url.toString(), {
         method: "GET",
@@ -213,7 +239,7 @@
   function enqueue(record) {
     const list = readQueue();
     const key = normalizeDni(record.dni);
-    if (list.some((item) => normalizeDni(item.record && item.record.dni) === key)) {
+    if (queueIndex && queueIndex.has(key)) {
       notify();
       return null;
     }
@@ -225,6 +251,10 @@
     };
     list.push(item);
     writeQueue(list);
+    // Cache inmediato: este DNI ya no se puede volver a entregar en este celular
+    if (global.Api && typeof Api.writeCheckCache === "function") {
+      Api.writeCheckCache(key, item.record);
+    }
     setTimeout(() => {
       flush().catch(() => {});
     }, 0);
@@ -275,7 +305,8 @@
         const nextAttempts = (item.attempts || 0) + 1;
         // Persistir intento sin sacar de la cola
         list[0] = { ...item, attempts: nextAttempts, lastAttemptAt: new Date().toISOString() };
-        writeQueue(list);
+        // Intentos en RAM: no reescribir 600 JSON en cada POST
+        writeQueue(list, { memoryOnly: true });
 
         try {
           const server = await Api.postEntrega(item.record);

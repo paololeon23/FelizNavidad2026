@@ -126,6 +126,7 @@
     if (AppData.ready) AppData.ready.catch(() => {});
     showView("scan");
     startCameraFromGesture();
+    startServerSync();
   }
 
   async function logoutOperator() {
@@ -332,14 +333,93 @@
     });
   }
 
-  function openEntregaFromScan(worker, dni) {
+  let scanGate = 0;
+
+  function withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise((resolve) => {
+        setTimeout(() => resolve({ ok: false, timeout: true }), ms);
+      }),
+    ]);
+  }
+
+  async function openEntregaFromScan(worker, dni) {
+    const gate = ++scanGate;
+
     // 1) VOZ PRIMERO — mismo tick del QR, sin await
     Voice.speakScanned(worker.nombre);
 
+    Scanner.setBusy(true);
+    Scanner.setPaused(true);
+    // No dejar el formulario visible mientras se verifica
+    showView("scan");
+
+    const canAskServer =
+      Api.configured() &&
+      typeof navigator !== "undefined" &&
+      navigator.onLine !== false;
+
+    // Sin red: solo local / cola / último GET guardado
+    if (!canAskServer) {
+      const local = Api.peekYaEntregado
+        ? Api.peekYaEntregado(dni)
+        : { ya_entregado: false };
+      if (local && local.ya_entregado) {
+        await showYaEntregadoModal(worker, local);
+        return;
+      }
+    }
+
+    // Con internet: GET fresco del servidor ANTES de mostrar checks/slider
+    if (canAskServer) {
+      Modal.loading(
+        "Verificando entrega",
+        "Espera un momento. Estamos confirmando si ya recibió el regalo…"
+      );
+      let check = null;
+      try {
+        check = await withTimeout(Api.checkYaEntregado(dni), 10000);
+      } catch (_) {
+        check = { ok: false, timeout: true };
+      }
+      if (gate !== scanGate) {
+        Modal.hideLoading();
+        return;
+      }
+      Modal.hideLoading();
+
+      if (check && (check.timeout || check.offline)) {
+        const backup = Api.peekYaEntregado
+          ? Api.peekYaEntregado(dni)
+          : { ya_entregado: false };
+        if (backup && backup.ya_entregado) {
+          await showYaEntregadoModal(worker, backup);
+          return;
+        }
+        // Sin GET: se usa el respaldo local. Si ahí no está, se puede registrar y queda en cola.
+      }
+
+      if (check && check.error === "auth") {
+        Voice.speakNow("Inicia sesión");
+        await Modal.warn(
+          "Sesión vencida",
+          "Vuelve a iniciar sesión para verificar si ya recibió el regalo."
+        );
+        backToScanAfterYa();
+        return;
+      }
+
+      if (check && check.ya_entregado) {
+        await showYaEntregadoModal(worker, check);
+        return;
+      }
+    }
+
+    if (gate !== scanGate) return;
+
     const scanned = Api.limaParts();
     const display = nowParts();
-
-    Scanner.setBusy(true);
     openEntrega(worker, {
       hora_escaneada: scanned.hora,
       fecha_iso: scanned.fecha,
@@ -347,33 +427,6 @@
       scanned_at: new Date().toISOString(),
     });
     resetSlideConfirm();
-
-    // Check local/cola/cache YA (sin red). Servidor GET en paralelo (con cache detalle).
-    Api.checkYaEntregado(dni, { localOnly: true })
-      .then((check) => {
-        if (!(check && check.ya_entregado)) return;
-        if (!currentWorker || currentWorker.dni !== worker.dni) return;
-        return showYaEntregadoModal(worker, check);
-      })
-      .catch(() => {});
-
-    Api.checkYaEntregado(dni)
-      .then((check) => {
-        if (!(check && check.ya_entregado)) return;
-        // local/cola/cache ya mostraron el modal
-        if (
-          check.fuente === "local" ||
-          check.fuente === "cola" ||
-          check.fuente === "cache"
-        ) {
-          return;
-        }
-        if (!currentWorker || currentWorker.dni !== worker.dni) return;
-        return showYaEntregadoModal(worker, check);
-      })
-      .catch(() => {
-        /* sin red: no frena el flujo */
-      });
   }
 
   function handleScan(dni) {
@@ -506,7 +559,7 @@
     startCameraFromGesture({ quiet: true });
   });
 
-  function guardarEntregaRapido() {
+  async function guardarEntregaRapido() {
     if (!currentWorker) return false;
 
     const canasta = $("#chk-canasta").checked;
@@ -516,12 +569,58 @@
       return false;
     }
 
-    // Bloqueo duro síncrono: local + cola + cache GET (nada se cuela)
-    const ya = Api.peekYaEntregado
+    // Bloqueo duro: local + cola + cache, y si hay red el GET nuevo del servidor
+    const yaLocal = Api.peekYaEntregado
       ? Api.peekYaEntregado(currentWorker.dni)
       : { ya_entregado: false };
-    if (ya && ya.ya_entregado) {
-      showYaEntregadoModal(currentWorker, ya);
+    if (yaLocal && yaLocal.ya_entregado && yaLocal.fuente !== "cache") {
+      showYaEntregadoModal(currentWorker, yaLocal);
+      resetSlideConfirm();
+      return false;
+    }
+
+    const canAskServer =
+      Api.configured() &&
+      typeof navigator !== "undefined" &&
+      navigator.onLine !== false;
+    if (canAskServer) {
+      Modal.loading(
+        "Verificando entrega",
+        "Confirmando en el servidor antes de guardar…"
+      );
+      let check = null;
+      try {
+        check = await withTimeout(Api.checkYaEntregado(currentWorker.dni), 10000);
+      } catch (_) {
+        check = { ok: false, timeout: true };
+      }
+      Modal.hideLoading();
+      if (check && (check.timeout || check.offline)) {
+        const backup = Api.peekYaEntregado
+          ? Api.peekYaEntregado(currentWorker.dni)
+          : { ya_entregado: false };
+        if (backup && backup.ya_entregado) {
+          showYaEntregadoModal(currentWorker, backup);
+          resetSlideConfirm();
+          return false;
+        }
+      }
+      if (check && check.error === "auth") {
+        Voice.speakNow("Inicia sesión");
+        await Modal.warn(
+          "Sesión vencida",
+          "Vuelve a iniciar sesión para verificar si ya recibió el regalo."
+        );
+        resetSlideConfirm();
+        return false;
+      }
+      if (check && check.ya_entregado) {
+        showYaEntregadoModal(currentWorker, check);
+        resetSlideConfirm();
+        return false;
+      }
+    } else if (yaLocal && yaLocal.ya_entregado) {
+      showYaEntregadoModal(currentWorker, yaLocal);
       resetSlideConfirm();
       return false;
     }
@@ -623,12 +722,10 @@
       return;
     }
 
-    const saved = guardarEntregaRapido();
-    if (saved) {
-      markSlideDone();
-    } else {
-      resetSlideConfirm();
-    }
+    guardarEntregaRapido().then((saved) => {
+      if (saved) markSlideDone();
+      else resetSlideConfirm();
+    });
   }
 
   if (slideEl && slideKnob) {
@@ -682,6 +779,35 @@
     }
     guardarEntregaRapido();
   });
+
+  let serverSyncTimer = 0;
+  async function pullServerIfChanged(force) {
+    if (!sessionOk || !Api.syncServerEntregas) return;
+    try {
+      await Api.syncServerEntregas({ force: !!force });
+    } catch (_) {
+      /* el escaneo igual pide GET fresco */
+    }
+  }
+
+  function startServerSync() {
+    pullServerIfChanged(true);
+    if (serverSyncTimer) return;
+    serverSyncTimer = setInterval(() => {
+      pullServerIfChanged(false);
+    }, 8000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") pullServerIfChanged(true);
+    });
+    window.addEventListener("online", () => {
+      pullServerIfChanged(true);
+    });
+    if (SyncQueue && typeof SyncQueue.onChange === "function") {
+      SyncQueue.onChange(() => {
+        pullServerIfChanged(false);
+      });
+    }
+  }
 
   function showConfirm(record) {
     $("#sum-nombre").textContent = record.nombre;
@@ -808,12 +934,23 @@
   });
 
   /* —— Session restore (sin parpadeo: class session-restore ya en <html>) —— */
-  if (sessionUser && sessionUser.dni) {
+  const needsToken =
+    Api.configured() &&
+    typeof navigator !== "undefined" &&
+    navigator.onLine !== false &&
+    !(Api.readToken && Api.readToken());
+
+  if (sessionUser && sessionUser.dni && !needsToken) {
     sessionOk = true;
     showView("scan");
     $("#scan-status").textContent = "Abriendo cámara…";
     startCameraFromGesture({ quiet: true });
+    startServerSync();
   } else {
+    if (needsToken && sessionUser && sessionUser.dni) {
+      AppData.clearSession();
+      sessionUser = null;
+    }
     document.documentElement.classList.remove("session-restore");
     showView("login");
   }

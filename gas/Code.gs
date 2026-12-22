@@ -17,8 +17,9 @@
  */
 
 var CACHE_TTL_SEC = 21600;
-var APP_VERSION = "1.2.0";
+var APP_VERSION = "1.4.0";
 var TZ = "America/Lima";
+var TOKEN_TTL_MS = 18 * 60 * 60 * 1000;
 
 /** Solo estas 3 personas pueden iniciar sesión en la app */
 var OPERATORS = [
@@ -69,17 +70,45 @@ function doGet(e) {
   var path = String(q.path || q.ruta || "").toLowerCase();
   var dni = onlyDni(q.dni || q.documento || "");
 
+  // Nunca login por GET: la clave no debe viajar en la URL
   if (path === "login" || q.login === "1") {
-    return jsonOut(loginAuth(q.user || q.usuario || q.dni, q.pass || q.password || q.clave));
-  }
-
-  if (path === "check" || q.check === "1" || (dni && !q.fecha && !q.desde && path !== "reporte" && path !== "login")) {
-    return jsonOut(checkEntrega(dni));
+    return jsonOut({ ok: false, error: "usa_post", message: "Login solo por POST" });
   }
 
   if (path === "setup") {
-    setupSheets();
-    return jsonOut({ ok: true, setup: true });
+    return jsonOut({ ok: false, error: "prohibido" });
+  }
+
+  // Ping liviano para detectar red (sin listar entregas)
+  // rev cambia si hay un registro nuevo o un cambio en la hoja
+  if (!path && !q.fecha && !q.desde && !q.hasta && !dni && q.check !== "1") {
+    return jsonOut({
+      ok: true,
+      ping: true,
+      version: APP_VERSION,
+      app: "QBerries Entrega Navidad",
+      time: new Date().toISOString(),
+      timezone: TZ,
+      rev: sheetRev()
+    });
+  }
+
+  if (!requireOpToken(q.token || q.auth_token)) {
+    return jsonOut({ ok: false, error: "auth", message: "Sesion invalida. Vuelve a iniciar sesion." });
+  }
+
+  if (path === "sync") {
+    return jsonOut({
+      ok: true,
+      sync: true,
+      version: APP_VERSION,
+      rev: sheetRev(),
+      entregas: listEntregasLite()
+    });
+  }
+
+  if (path === "check" || q.check === "1" || (dni && !q.fecha && !q.desde && path !== "reporte")) {
+    return jsonOut(checkEntrega(dni));
   }
 
   var range = dateRangeFromQuery(q);
@@ -113,10 +142,16 @@ function doPost(e) {
     return jsonOut(loginAuth(body.user || body.usuario || body.dni, body.pass || body.password || body.clave));
   }
   if (action === "check") {
+    if (!requireOpToken(body.token || body.auth_token)) {
+      return jsonOut({ ok: false, error: "auth", ya_entregado: false });
+    }
     return jsonOut(checkEntrega(onlyDni(body.dni)));
   }
 
   if (isEntregaPayload(body)) {
+    if (!requireOpToken(body.token || body.auth_token)) {
+      return jsonOut({ ok: false, saved: false, error: "auth" });
+    }
     return saveEntrega(body);
   }
 
@@ -127,6 +162,46 @@ function doPost(e) {
  * Valida DNI + contraseña exacta contra OPERATORS.
  * user = DNI (8 dígitos). pass debe coincidir carácter por carácter.
  */
+function appSecret() {
+  var props = PropertiesService.getScriptProperties();
+  var secret = props.getProperty("APP_SECRET");
+  if (!secret) {
+    secret = Utilities.getUuid() + Utilities.getUuid();
+    props.setProperty("APP_SECRET", secret);
+  }
+  return secret;
+}
+
+function hmacHex(text) {
+  var raw = Utilities.computeHmacSha256Signature(String(text), appSecret());
+  return Utilities.base64EncodeWebSafe(raw);
+}
+
+function makeOpToken(dni) {
+  var exp = Date.now() + TOKEN_TTL_MS;
+  var payload = String(dni) + "|" + String(exp);
+  return Utilities.base64EncodeWebSafe(payload + "|" + hmacHex(payload));
+}
+
+function requireOpToken(token) {
+  try {
+    var raw = Utilities.newBlob(Utilities.base64DecodeWebSafe(String(token || ""))).getDataAsString();
+    var parts = String(raw || "").split("|");
+    if (parts.length !== 3) return false;
+    var dni = onlyDni(parts[0]);
+    var exp = Number(parts[1]);
+    var sig = String(parts[2] || "");
+    if (!/^\d{8}$/.test(dni) || !exp || Date.now() > exp) return false;
+    if (hmacHex(dni + "|" + parts[1]) !== sig) return false;
+    for (var i = 0; i < OPERATORS.length; i++) {
+      if (OPERATORS[i].dni === dni) return true;
+    }
+    return false;
+  } catch (e) {
+    return false;
+  }
+}
+
 function loginAuth(userRaw, passRaw) {
   var user = onlyDni(userRaw);
   var pass = String(passRaw == null ? "" : passRaw);
@@ -146,6 +221,7 @@ function loginAuth(userRaw, passRaw) {
         auth: true,
         dni: op.dni,
         nombre: op.nombre,
+        token: makeOpToken(op.dni),
         version: APP_VERSION
       };
     }
@@ -276,31 +352,23 @@ function saveEntrega(body) {
 }
 
 /**
- * Cache GET "ent:DNI" guarda JSON con canasta/juguetes/fecha/hora.
- * Nunca devolver solo { cached:true } — eso era el bug (modal sin datos).
- * Si el cache legacy es "1", se busca en Sheets y se reescribe el JSON.
+ * GET check lee SIEMPRE la hoja. Un registro nuevo o un cambio
+ * (canasta/juguetes/cancelado) se ve en el siguiente GET, sin cache viejo.
+ * El cache se reescribe despues, como espejo, nunca como verdad unica.
  */
 function findEntregaByDni(dni) {
   if (!/^\d{8}$/.test(dni)) return null;
-
-  var fromCache = readEntregaCache(dni);
-  if (fromCache && fromCache.completo) {
-    return fromCache.entrega;
-  }
 
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var pack = ensureEntregasSheet(ss);
   var sh = pack.sh;
   var last = sh.getLastRow();
   if (last < 2) {
-    // Cache viejo "1" sin fila (raro): igual bloquea duplicado
-    if (fromCache && fromCache.hit) {
-      return normalizeEntregaCache({ dni: dni, cached: true });
-    }
+    clearDniEntregado(dni);
     return null;
   }
   var lastCol = Math.max(sh.getLastColumn(), COLS_ENTREGAS.length);
-  var start = Math.max(2, last - 4999);
+  var start = 2;
   var values = sh.getRange(start, 1, last - start + 1, lastCol).getValues();
   for (var i = values.length - 1; i >= 0; i--) {
     var row = values[i];
@@ -319,10 +387,52 @@ function findEntregaByDni(dni) {
     return hit;
   }
 
-  if (fromCache && fromCache.hit) {
-    return normalizeEntregaCache({ dni: dni, cached: true });
-  }
+  clearDniEntregado(dni);
   return null;
+}
+
+function sheetRev() {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var t = ss.getLastUpdated();
+    var last = 0;
+    try {
+      last = ensureEntregasSheet(ss).sh.getLastRow();
+    } catch (eLast) {}
+    return String(t ? t.getTime() : 0) + ":" + String(last);
+  } catch (e) {
+    return "0";
+  }
+}
+
+/** Lista liviana para que cada celular se ponga al dia (sin hijos, sin tope) */
+function listEntregasLite() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var pack = ensureEntregasSheet(ss);
+  var sh = pack.sh;
+  var last = sh.getLastRow();
+  if (last < 2) return [];
+  var lastCol = Math.max(sh.getLastColumn(), COLS_ENTREGAS.length);
+  var values = sh.getRange(2, 1, last - 1, lastCol).getValues();
+  var out = [];
+  for (var i = 0; i < values.length; i++) {
+    var row = values[i];
+    if (normStatus(val(pack, row, "status")) === "cancelled") continue;
+    var dni = onlyDni(val(pack, row, "trabajador_dni"));
+    if (!/^\d{8}$/.test(dni)) continue;
+    out.push({
+      dni: dni,
+      nombre: String(val(pack, row, "trabajador_nombre") || ""),
+      area: String(val(pack, row, "area") || ""),
+      fundo: String(val(pack, row, "fundo") || ""),
+      canasta: isChecked(val(pack, row, "canasta")),
+      juguetes: isChecked(val(pack, row, "juguetes")),
+      regalos: isChecked(val(pack, row, "juguetes")),
+      fecha: normFecha(val(pack, row, "fecha_local")),
+      hora: normHora(val(pack, row, "hora_escaneada"))
+    });
+  }
+  return out;
 }
 
 function listEntregas(desde, hasta) {
@@ -332,7 +442,7 @@ function listEntregas(desde, hasta) {
   var last = sh.getLastRow();
   if (last < 2) return [];
   var lastCol = Math.max(sh.getLastColumn(), COLS_ENTREGAS.length);
-  var start = Math.max(2, last - 4999);
+  var start = 2;
   var values = sh.getRange(start, 1, last - start + 1, lastCol).getValues();
   var out = [];
   for (var i = 0; i < values.length; i++) {
@@ -366,7 +476,7 @@ function listHijosForDni(dni, fecha) {
   var last = sh.getLastRow();
   if (last < 2) return [];
   var lastCol = Math.max(sh.getLastColumn(), COLS_HIJOS.length);
-  var start = Math.max(2, last - 4999);
+  var start = 2;
   var values = sh.getRange(start, 1, last - start + 1, lastCol).getValues();
   var out = [];
   for (var i = 0; i < values.length; i++) {
@@ -542,6 +652,13 @@ function readEntregaCache(dni) {
 }
 
 /** Guarda en cache GET el detalle completo (canasta / juguetes / fecha / hora) */
+function clearDniEntregado(dni) {
+  if (!/^\d{8}$/.test(String(dni || ""))) return;
+  try {
+    CacheService.getScriptCache().remove("ent:" + dni);
+  } catch (e) { /* ignore */ }
+}
+
 function markDniEntregado(dni, entrega) {
   if (!/^\d{8}$/.test(String(dni || ""))) return;
   try {

@@ -1,5 +1,5 @@
 /* QBerries Entrega — Service Worker (offline + update controlado) */
-const CACHE = "qberries-entrega-v33";
+const CACHE = "qberries-entrega-v42";
 const ASSETS = [
   "./",
   "./index.html",
@@ -61,11 +61,37 @@ self.addEventListener("fetch", (event) => {
 
   // HTML: network-first para detectar deploys Netlify
   const url = new URL(req.url);
+
+  // GET del servidor (Apps Script): nunca cachear. Siempre el dato nuevo.
+  if (url.origin !== self.location.origin) {
+    event.respondWith(fetch(req, { cache: "no-store" }));
+    return;
+  }
   const isNav =
     req.mode === "navigate" ||
     (req.headers.get("accept") || "").includes("text/html");
 
   if (isNav && url.origin === self.location.origin) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match("./index.html")))
+    );
+    return;
+  }
+
+  // JS/CSS: red primero para no quedar con lógica vieja; si no hay red, cache
+  const isAppShell =
+    url.origin === self.location.origin &&
+    /\.(?:js|css|html|json)$/i.test(url.pathname);
+
+  if (isAppShell) {
     event.respondWith(
       fetch(req)
         .then((res) => {

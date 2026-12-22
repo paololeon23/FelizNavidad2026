@@ -31,6 +31,10 @@
   let WORKERS = {};
   let catalogReady = false;
   let catalogError = null;
+  /** @type {object[]|null} */
+  let memEntregas = null;
+  /** @type {Map<string, object>|null} */
+  let entregaIndex = null;
 
   function normalizeDni(dni) {
     return String(dni || "").replace(/\D/g, "").slice(-8);
@@ -80,20 +84,129 @@
     return WORKERS[key] || null;
   }
 
-  function listEntregas() {
+  function rebuildEntregaIndex() {
+    entregaIndex = new Map();
+    (memEntregas || []).forEach((row) => {
+      const key = normalizeDni(row && row.dni);
+      if (/^\d{8}$/.test(key) && !entregaIndex.has(key)) {
+        entregaIndex.set(key, row);
+      }
+    });
+  }
+
+  function hydrateEntregas() {
+    if (memEntregas) return memEntregas;
     try {
       const list = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
-      return Array.isArray(list) ? list : [];
+      memEntregas = Array.isArray(list) ? list : [];
     } catch (_) {
-      return [];
+      memEntregas = [];
+    }
+    rebuildEntregaIndex();
+    return memEntregas;
+  }
+
+  function persistEntregas() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(memEntregas || []));
+    } catch (err) {
+      console.warn("Entregas: localStorage lleno, se mantienen en memoria", err);
     }
   }
 
+  function listEntregas() {
+    return hydrateEntregas().slice();
+  }
+
+  /** Búsqueda O(1) por DNI — no recorre 600 filas en cada escaneo */
+  function findEntrega(dni) {
+    hydrateEntregas();
+    return (entregaIndex && entregaIndex.get(normalizeDni(dni))) || null;
+  }
+
   function saveEntrega(record) {
-    const list = listEntregas();
-    list.unshift(record);
-    localStorage.setItem(STORE_KEY, JSON.stringify(list.slice(0, 500)));
+    hydrateEntregas();
+    const key = normalizeDni(record && record.dni);
+    if (/^\d{8}$/.test(key) && entregaIndex.has(key)) {
+      return entregaIndex.get(key);
+    }
+    memEntregas.unshift(record);
+    if (/^\d{8}$/.test(key)) entregaIndex.set(key, record);
+    persistEntregas();
     return record;
+  }
+
+  function isPendingDni(dni) {
+    return !!(
+      global.SyncQueue &&
+      typeof SyncQueue.hasPendingDni === "function" &&
+      SyncQueue.hasPendingDni(dni)
+    );
+  }
+
+  /** Espejo del servidor: si otro operador registró o cambió, este celular se actualiza */
+  function mergeServerEntrega(row) {
+    hydrateEntregas();
+    const key = normalizeDni(row && row.dni);
+    if (!/^\d{8}$/.test(key)) return null;
+    if (isPendingDni(key)) return entregaIndex.get(key) || null;
+
+    const next = {
+      dni: key,
+      nombre: String((row && row.nombre) || ""),
+      area: String((row && row.area) || ""),
+      fundo: String((row && row.fundo) || ""),
+      canasta: !!(row && row.canasta),
+      regalos: !!(row && (row.regalos != null ? row.regalos : row.juguetes)),
+      juguetes: !!(row && (row.juguetes != null ? row.juguetes : row.regalos)),
+      hijos: Array.isArray(row && row.hijos) ? row.hijos : [],
+      fecha: String((row && row.fecha) || ""),
+      fecha_iso: String((row && (row.fecha_iso || row.fecha)) || ""),
+      hora: String((row && row.hora) || ""),
+      pending_sync: false,
+      fuente: "server",
+    };
+
+    const prev = entregaIndex.get(key);
+    if (prev) {
+      Object.assign(prev, next, {
+        hijos: next.hijos.length ? next.hijos : prev.hijos || [],
+        at: prev.at || next.fecha_iso,
+      });
+      persistEntregas();
+      return prev;
+    }
+
+    memEntregas.unshift(next);
+    entregaIndex.set(key, next);
+    persistEntregas();
+    return next;
+  }
+
+  /**
+   * Quita del celular lo que el servidor ya no tiene (cancelado / corregido),
+   * sin tocar cola pendiente ni guardados aún no enviados.
+   */
+  function reconcileServerEntregas(seen) {
+    hydrateEntregas();
+    const keep = [];
+    let changed = false;
+    (memEntregas || []).forEach((row) => {
+      const key = normalizeDni(row && row.dni);
+      if (!/^\d{8}$/.test(key)) {
+        keep.push(row);
+        return;
+      }
+      if (row.pending_sync || isPendingDni(key) || (seen && seen[key])) {
+        keep.push(row);
+        return;
+      }
+      changed = true;
+    });
+    if (!changed) return;
+    memEntregas = keep;
+    rebuildEntregaIndex();
+    persistEntregas();
   }
 
   function loginLocal(user, pass) {
@@ -147,7 +260,10 @@
     catalogError: () => catalogError,
     findWorker,
     saveEntrega,
+    findEntrega,
     listEntregas,
+    mergeServerEntrega,
+    reconcileServerEntregas,
     loginLocal,
     saveSession,
     readSession,

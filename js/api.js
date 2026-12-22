@@ -18,6 +18,26 @@
     return "cid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
   }
 
+  const TOKEN_KEY = "qb_op_token_v1";
+
+  function saveToken(token) {
+    const t = String(token || "").trim();
+    if (!t) return;
+    try {
+      localStorage.setItem(TOKEN_KEY, t);
+    } catch (_) {
+      /* ignore */
+    }
+  }
+
+  function readToken() {
+    try {
+      return String(localStorage.getItem(TOKEN_KEY) || "").trim();
+    } catch (_) {
+      return "";
+    }
+  }
+
   function limaParts(d) {
     const dt = d || new Date();
     const parts = new Intl.DateTimeFormat("en-CA", {
@@ -42,6 +62,9 @@
     Object.entries(params || {}).forEach(([k, v]) => {
       if (v != null && v !== "") url.searchParams.set(k, String(v));
     });
+    const token = readToken();
+    if (token) url.searchParams.set("token", token);
+    url.searchParams.set("_", String(Date.now()));
     const res = await fetch(url.toString(), { method: "GET", cache: "no-store" });
     if (!res.ok) throw new Error("http_" + res.status);
     return res.json();
@@ -59,6 +82,7 @@
   }
 
   const CHECK_CACHE_KEY = "qb_ya_entregado_cache_v1";
+  let memCheckMap = null;
 
   function normalizeEntregaDetail(raw, dniFallback) {
     if (!raw || typeof raw !== "object") return null;
@@ -74,9 +98,28 @@
     };
   }
 
+  function loadCheckMap() {
+    if (memCheckMap) return memCheckMap;
+    try {
+      const parsed = JSON.parse(localStorage.getItem(CHECK_CACHE_KEY) || "{}");
+      memCheckMap = parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_) {
+      memCheckMap = {};
+    }
+    return memCheckMap;
+  }
+
+  function persistCheckMap() {
+    try {
+      localStorage.setItem(CHECK_CACHE_KEY, JSON.stringify(memCheckMap || {}));
+    } catch (_) {
+      /* ignore */
+    }
+  }
+
   function readCheckCache(dni) {
     try {
-      const map = JSON.parse(localStorage.getItem(CHECK_CACHE_KEY) || "{}");
+      const map = loadCheckMap();
       const row = map && map[dni];
       if (!row || !row.ya_entregado) return null;
       return {
@@ -91,23 +134,58 @@
     }
   }
 
-  /** Cache local del GET check — evita pasar un DNI ya visto en este celular */
-  function writeCheckCache(dni, entrega) {
+  /**
+   * Cache local del check (espejo del GET).
+   * Se actualiza SIEMPRE que llega un DNI nuevo o una respuesta del servidor:
+   * guardar local → POST ok → GET ya_entregado → cola sincronizada.
+   */
+  function dropCheckCache(dni) {
+    const key = String(dni || "").replace(/\D/g, "").slice(-8);
+    if (!/^\d{8}$/.test(key)) return;
     try {
-      const map = JSON.parse(localStorage.getItem(CHECK_CACHE_KEY) || "{}");
-      map[dni] = {
+      const map = loadCheckMap();
+      if (map && map[key]) {
+        delete map[key];
+        persistCheckMap();
+      }
+    } catch (_) {
+      /* ignore */
+    }
+  }
+
+  function writeCheckCache(dni, entrega) {
+    const key = String(dni || "").replace(/\D/g, "").slice(-8);
+    if (!/^\d{8}$/.test(key)) return;
+    try {
+      const map = loadCheckMap();
+      const prev = map[key] && map[key].entrega ? map[key].entrega : null;
+      const next = normalizeEntregaDetail(entrega, key) || { dni: key };
+      // Si la nueva respuesta trae más detalle, no pisar con vacío
+      const merged = {
+        dni: key,
+        nombre: next.nombre || (prev && prev.nombre) || "",
+        fecha: next.fecha || (prev && prev.fecha) || "",
+        hora: next.hora || (prev && prev.hora) || "",
+        canasta: !!(next.canasta || (prev && prev.canasta)),
+        juguetes: !!(next.juguetes || (prev && prev.juguetes)),
+        regalos: !!(next.juguetes || next.regalos || (prev && (prev.juguetes || prev.regalos))),
+      };
+      // Preferir canasta/juguetes del payload nuevo si viene completo
+      if (entrega && typeof entrega === "object") {
+        if ("canasta" in entrega) merged.canasta = !!entrega.canasta;
+        if ("juguetes" in entrega || "regalos" in entrega) {
+          merged.juguetes = !!(
+            entrega.juguetes != null ? entrega.juguetes : entrega.regalos
+          );
+          merged.regalos = merged.juguetes;
+        }
+      }
+      map[key] = {
         ya_entregado: true,
         at: new Date().toISOString(),
-        entrega: normalizeEntregaDetail(entrega, dni) || { dni },
+        entrega: merged,
       };
-      const keys = Object.keys(map);
-      if (keys.length > 800) {
-        keys
-          .sort((a, b) => String(map[a].at || "").localeCompare(String(map[b].at || "")))
-          .slice(0, keys.length - 800)
-          .forEach((k) => delete map[k]);
-      }
-      localStorage.setItem(CHECK_CACHE_KEY, JSON.stringify(map));
+      persistCheckMap();
     } catch (_) {
       /* ignore */
     }
@@ -121,12 +199,15 @@
     const key = String(dni || "").replace(/\D/g, "").slice(-8);
     if (!/^\d{8}$/.test(key)) return { ok: false, ya_entregado: false, error: "dni_invalido" };
 
-    const local = (AppData.listEntregas() || []).find(
-      (r) => String(r.dni).replace(/\D/g, "").slice(-8) === key
-    );
+    const local =
+      AppData && typeof AppData.findEntrega === "function"
+        ? AppData.findEntrega(key)
+        : (AppData.listEntregas() || []).find(
+            (r) => String(r.dni).replace(/\D/g, "").slice(-8) === key
+          );
     if (local) {
       const entrega = normalizeEntregaDetail(local, key);
-      writeCheckCache(key, entrega);
+      if (!readCheckCache(key)) writeCheckCache(key, entrega);
       return { ok: true, ya_entregado: true, error: "ya_entregado", fuente: "local", entrega };
     }
 
@@ -152,33 +233,183 @@
     return { ok: true, ya_entregado: false, fuente: "local" };
   }
 
-  /** ¿Este DNI ya recibió entrega? (local + cola + cache GET + servidor) */
+  function localHold(dni) {
+    const key = String(dni || "").replace(/\D/g, "").slice(-8);
+    if (global.SyncQueue && SyncQueue.hasPendingDni(key)) {
+      const pending =
+        typeof SyncQueue.getPendingByDni === "function"
+          ? SyncQueue.getPendingByDni(key)
+          : null;
+      return {
+        ok: true,
+        ya_entregado: true,
+        error: "ya_entregado",
+        fuente: "cola",
+        entrega: normalizeEntregaDetail(pending, key),
+      };
+    }
+    const local =
+      AppData && typeof AppData.findEntrega === "function"
+        ? AppData.findEntrega(key)
+        : null;
+    if (local && local.pending_sync) {
+      return {
+        ok: true,
+        ya_entregado: true,
+        error: "ya_entregado",
+        fuente: "local",
+        entrega: normalizeEntregaDetail(local, key),
+      };
+    }
+    return null;
+  }
+
+  /** ¿Este DNI ya recibió entrega? Con red: GET fresco del servidor, luego verifica. */
   async function checkYaEntregado(dni, opts) {
     const key = String(dni || "").replace(/\D/g, "").slice(-8);
     if (!/^\d{8}$/.test(key)) return { ok: false, ya_entregado: false, error: "dni_invalido" };
     const quick = !!(opts && opts.localOnly);
 
-    const localHit = peekYaEntregado(key);
-    if (localHit.ya_entregado) return localHit;
-
     if (quick || !configured()) {
-      return { ok: true, ya_entregado: false, fuente: "local" };
+      return peekYaEntregado(key);
     }
 
     if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      const offlineHit = peekYaEntregado(key);
+      if (offlineHit.ya_entregado) return offlineHit;
       return { ok: true, ya_entregado: false, fuente: "offline", offline: true };
     }
 
     try {
       const data = await getJson({ path: "check", dni: key });
+      if (data && data.error === "auth") {
+        return { ok: false, ya_entregado: false, error: "auth", fuente: "server" };
+      }
       if (data && data.ya_entregado) {
         const entrega = normalizeEntregaDetail(data.entrega, key);
         writeCheckCache(key, entrega);
+        if (global.AppData && typeof AppData.mergeServerEntrega === "function") {
+          AppData.mergeServerEntrega(entrega);
+        }
         return { ...data, entrega, fuente: "server" };
       }
-      return { ...data, fuente: "server" };
+
+      // Servidor dice que NO está: solo se sostiene si este celular aún no lo envió
+      const hold = localHold(key);
+      if (hold) return hold;
+
+      dropCheckCache(key);
+      return { ...(data || {}), ok: true, ya_entregado: false, fuente: "server" };
     } catch (_) {
+      const fallback = peekYaEntregado(key);
+      if (fallback.ya_entregado) return fallback;
       return { ok: true, ya_entregado: false, fuente: "offline", offline: true };
+    }
+  }
+
+  let lastServerRev = "";
+  let syncingServer = false;
+
+  function campaignRange() {
+    return { desde: "2026-12-01", hasta: "2026-12-31" };
+  }
+
+  function applyServerSnapshot(rows, rev) {
+    const seen = {};
+    (rows || []).forEach((row) => {
+      const key = String((row && row.dni) || "").replace(/\D/g, "").slice(-8);
+      if (!/^\d{8}$/.test(key)) return;
+      seen[key] = true;
+      writeCheckCache(key, row);
+      if (global.AppData && typeof AppData.mergeServerEntrega === "function") {
+        AppData.mergeServerEntrega(row);
+      }
+    });
+
+    try {
+      const map = loadCheckMap();
+      Object.keys(map || {}).forEach((dni) => {
+        if (seen[dni]) return;
+        if (global.SyncQueue && SyncQueue.hasPendingDni(dni)) return;
+        const local =
+          global.AppData && typeof AppData.findEntrega === "function"
+            ? AppData.findEntrega(dni)
+            : null;
+        if (local && local.pending_sync) return;
+        delete map[dni];
+      });
+      persistCheckMap();
+    } catch (_) {
+      /* ignore */
+    }
+
+    if (global.AppData && typeof AppData.reconcileServerEntregas === "function") {
+      AppData.reconcileServerEntregas(seen);
+    }
+    if (rev) lastServerRev = String(rev);
+    try {
+      localStorage.setItem(
+        "qb_entregas_backup_at_v1",
+        JSON.stringify({ at: new Date().toISOString(), total: (rows || []).length, rev: lastServerRev })
+      );
+    } catch (_) {
+      /* ignore */
+    }
+  }
+
+  async function fetchServerSnapshot() {
+    try {
+      const lite = await getJson({ path: "sync" });
+      if (lite && lite.error === "auth") return lite;
+      if (lite && lite.ok && lite.sync && Array.isArray(lite.entregas)) return lite;
+    } catch (_) {
+      /* GAS viejo: caer al listado por rango */
+    }
+    const listed = await getJson(campaignRange());
+    if (listed && listed.error === "auth") return listed;
+    if (listed && listed.ok && Array.isArray(listed.entregas)) {
+      return { ...listed, sync: true, entregas: listed.entregas };
+    }
+    return listed;
+  }
+
+  /** Trae el GET nuevo del servidor y actualiza cache + entregas del celular */
+  async function syncServerEntregas(opts) {
+    opts = opts || {};
+    if (!configured()) return { ok: false, error: "no_url" };
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      return { ok: false, offline: true };
+    }
+    if (syncingServer) return { ok: true, busy: true };
+    syncingServer = true;
+    try {
+      if (!opts.force) {
+        try {
+          const ping = await getJson({});
+          const rev = ping && ping.rev != null ? String(ping.rev) : "";
+          if (rev && lastServerRev && rev === lastServerRev) {
+            return { ok: true, unchanged: true, rev };
+          }
+        } catch (_) {
+          /* si el ping falla, igual intentamos el snapshot */
+        }
+      }
+      const snap = await fetchServerSnapshot();
+      if (snap && snap.error === "auth") return snap;
+      if (!snap || !snap.ok || !Array.isArray(snap.entregas)) {
+        return { ok: false, error: (snap && snap.error) || "sync_invalido" };
+      }
+      applyServerSnapshot(snap.entregas, snap.rev || "");
+      return {
+        ok: true,
+        rev: lastServerRev,
+        total: snap.entregas.length,
+        fuente: "server",
+      };
+    } catch (_) {
+      return { ok: false, offline: true };
+    } finally {
+      syncingServer = false;
     }
   }
 
@@ -208,8 +439,28 @@
     const data = await postJson({
       clientId,
       type: "entrega",
+      token: readToken(),
       payload,
     });
+
+    // Cada alta / duplicado del servidor → cache al día (GET siguiente ya lo tiene)
+    const dniKey = String(payload.dni || "").replace(/\D/g, "").slice(-8);
+    if (data && (data.saved || data.ya_entregado || data.duplicate)) {
+      writeCheckCache(
+        dniKey,
+        data.entrega || {
+          dni: dniKey,
+          nombre: payload.nombre,
+          fecha: payload.fecha_local,
+          hora: payload.hora_escaneada,
+          canasta: payload.canasta,
+          juguetes: payload.juguetes,
+          regalos: payload.regalos,
+        }
+      );
+      lastServerRev = "";
+    }
+
     return { ...data, clientId };
   }
 
@@ -275,6 +526,7 @@
         }
 
         if (data && data.ok && data.auth) {
+          if (data.token) saveToken(data.token);
           return { ...data, fuente: "server" };
         }
 
@@ -300,12 +552,16 @@
     configured,
     gasUrl,
     limaParts,
+    readToken,
+    saveToken,
     checkYaEntregado,
     peekYaEntregado,
     writeCheckCache,
+    dropCheckCache,
     normalizeEntregaDetail,
     postEntrega,
     fetchEntregas,
+    syncServerEntregas,
     login,
   };
 })(window);

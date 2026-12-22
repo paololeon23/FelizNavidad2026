@@ -150,6 +150,36 @@
     doc.text(asciiSafe(text), x + width / 2, baselineY, { align: "center" });
   }
 
+  function fitName(doc, text, maxW) {
+    const value = asciiSafe(text || "—");
+    const limit = Math.max(8, maxW - 2.6);
+    doc.setFont("helvetica", "bold");
+    let size = 7;
+    doc.setFontSize(size);
+    while (size > 6.2 && doc.getTextWidth(value) > limit) {
+      size = Math.round((size - 0.2) * 10) / 10;
+      doc.setFontSize(size);
+    }
+    if (doc.getTextWidth(value) <= limit) return { size, lines: [value] };
+
+    const words = value.split(/\s+/).filter(Boolean);
+    const lines = [];
+    let current = "";
+    words.forEach((word) => {
+      const trial = current ? current + " " + word : word;
+      if (!current || doc.getTextWidth(trial) <= limit) current = trial;
+      else {
+        lines.push(current);
+        current = word;
+      }
+    });
+    if (current) lines.push(current);
+    if (lines.length <= 2 && lines.every((line) => doc.getTextWidth(line) <= limit)) {
+      return { size, lines };
+    }
+    return { size, lines: [value] };
+  }
+
   async function buildPdf(rawList, meta) {
     const JsPDF = getJsPDF();
     if (!JsPDF) throw new Error("jsPDF no cargó");
@@ -181,11 +211,11 @@
     const cols = [
       { key: "n", t: "N°", w: 9 },
       { key: "dni", t: "DNI", w: 20 },
-      { key: "nombre", t: "Trabajador", w: 48 },
+      { key: "nombre", t: "Trabajador", w: 71 },
       { key: "area", t: "Area", w: 22 },
       { key: "canasta", t: "Canasta", w: 16 },
       { key: "juguetes", t: "Juguetes", w: 16 },
-      { key: "hora", t: "Fecha / hora", w: 55 },
+      { key: "hora", t: "Fecha / hora", w: 32 },
     ];
     const sumW = cols.reduce((a, c) => a + c.w, 0);
     if (sumW !== tableW) cols[2].w += tableW - sumW;
@@ -225,8 +255,14 @@
       return h;
     }
 
+    function rowHeight(r) {
+      const fitted = fitName(doc, String(r.nombre || "—"), cols[2].w);
+      return fitted.lines.length > 1 ? 11.4 : 8.5;
+    }
+
     function drawDataRow(r, i, y) {
-      const h = 8.5;
+      const fitted = fitName(doc, String(r.nombre || "—"), cols[2].w);
+      const h = fitted.lines.length > 1 ? 11.4 : 8.5;
       if (i % 2 === 0) {
         doc.setFillColor(ink.row[0], ink.row[1], ink.row[2]);
         doc.rect(margin, y, tableW, h, "F");
@@ -242,7 +278,7 @@
       const values = [
         String(i + 1),
         String(r.dni || "—"),
-        asciiSafe(String(r.nombre || "—")).slice(0, 30),
+        fitted.lines.join(" "),
         asciiSafe(String(r.area || "—")).slice(0, 14),
         r.canasta ? "Si" : "No",
         r.regalos || r.juguetes ? "Si" : "No",
@@ -274,9 +310,14 @@
         } else {
           doc.setFont("helvetica", ci === 2 ? "bold" : "normal");
           doc.setTextColor(ink.text[0], ink.text[1], ink.text[2]);
-          doc.setFontSize(ci === 2 ? 7 : 7.4);
+          doc.setFontSize(ci === 2 ? fitted.size : 7.4);
         }
-        textCenter(doc, val, x, c.w, y + 5.6);
+        if (ci === 2 && fitted.lines.length > 1) {
+          textCenter(doc, fitted.lines[0], x, c.w, y + 4.6);
+          textCenter(doc, fitted.lines[1], x, c.w, y + 8.6);
+        } else {
+          textCenter(doc, val, x, c.w, y + (h > 9 ? 7.2 : 5.6));
+        }
       });
 
       return h;
@@ -390,7 +431,7 @@
     }
 
     list.forEach((r, i) => {
-      if (y + 8.5 > pageH - 16) {
+      if (y + rowHeight(r) > pageH - 16) {
         closeTableFrame();
         doc.addPage();
         y = 14;

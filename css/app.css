@@ -162,7 +162,10 @@ button, input, select {
 [hidden] { display: none !important; }
 
 .app {
-  position: relative;
+  position: fixed;
+  top: var(--app-top, 0px);
+  left: 0;
+  right: 0;
   height: var(--app-h, 100dvh);
   max-height: var(--app-h, 100dvh);
   width: 100%;
@@ -177,14 +180,14 @@ button, input, select {
        (display-mode: fullscreen),
        (display-mode: minimal-ui) {
   :root {
-    --safe-b: max(env(safe-area-inset-bottom, 0px), 48px);
+    --safe-b: max(env(safe-area-inset-bottom, 0px), 24px);
   }
 }
 
 /* Tablets: un poco más de aire, sin marco de PC */
 @media (min-width: 600px) and (pointer: coarse),
        (min-width: 600px) and (hover: none) {
-  .app { max-width: 720px; }
+  .app { max-width: 720px; margin-left: auto; margin-right: auto; }
   .login-shell { max-width: 420px; }
   .scan-viewport { max-width: 480px; }
 }
@@ -648,6 +651,7 @@ button, input, select {
 .view-scan {
   background: #0b140e;
   color: white;
+  overflow: hidden;
 }
 
 .view-scan .topbar {
@@ -663,12 +667,15 @@ button, input, select {
 
 .scan-stage {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 1rem;
   padding: 0.75rem 1rem calc(1.25rem + var(--safe-b));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .scan-viewport {
@@ -778,14 +785,46 @@ button, input, select {
   flex: 1;
   min-width: 0;
   padding: 0.65rem 0.85rem;
-  border: 1px solid color-mix(in srgb, white 22%, transparent);
+  border: 1.5px solid #8eae88;
   border-radius: 0.75rem;
-  background: color-mix(in srgb, white 10%, transparent);
-  color: white;
+  background: #ffffff;
+  color: #143016;
+  caret-color: #145a34;
   outline: none;
+  font-weight: 700;
 }
 
-.manual-dni input::placeholder { color: color-mix(in srgb, white 55%, transparent); }
+.manual-dni input::placeholder { color: #6d7d72; font-weight: 600; }
+
+.manual-dni input:focus {
+  border-color: #145a34;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #5a9e28 32%, transparent);
+}
+
+/* Teclado abierto: la cámara se achica y el DNI queda a la vista */
+body.dni-typing .scan-stage {
+  justify-content: flex-start;
+  gap: 0.55rem;
+  padding-top: 0.45rem;
+}
+
+body.dni-typing .scan-viewport {
+  width: min(72%, 240px);
+  max-height: 26vh;
+}
+
+body.dni-typing .scan-status {
+  min-height: 0;
+}
+
+body.dni-typing .scan-shutter {
+  width: 54px;
+  height: 54px;
+}
+
+body.dni-typing .manual-dni {
+  margin-top: 0;
+}
 
 .manual-dni .btn-sm {
   min-height: 2.6rem;

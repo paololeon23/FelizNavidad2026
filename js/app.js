@@ -127,6 +127,7 @@
     showView("scan");
     startCameraFromGesture();
     startServerSync();
+    SyncQueue.flush().catch(() => {});
   }
 
   async function downloadPdfCelular() {
@@ -241,6 +242,10 @@
     }
     if (action !== "ok" && action !== true) return;
 
+    closeSession();
+  }
+
+  function closeSession() {
     sessionOk = false;
     sessionUser = null;
     AppData.clearSession();
@@ -251,6 +256,28 @@
     // NO borrar localStorage de entregas ni SyncQueue
     showView("login");
   }
+
+  let sessionExpiredShowing = false;
+
+  /** El servidor rechazó la sesión: se pide ingresar otra vez, sin perder pendientes */
+  async function handleSessionExpired() {
+    if (!sessionOk || sessionExpiredShowing) return;
+    // No cortar un formulario a medias; la cola vuelve a avisar en segundos
+    if (!views.scan.classList.contains("is-active")) return;
+    sessionExpiredShowing = true;
+    Scanner.setPaused(true);
+    Voice.speakNow("Inicia sesión");
+    const pending = SyncQueue.pendingCount();
+    await Modal.warn(
+      "Sesión vencida",
+      pending
+        ? `Tienes ${pending} entrega(s) guardada(s) en este celular. No se pierden: se envían al iniciar sesión.`
+        : "Vuelve a iniciar sesión para seguir."
+    );
+    sessionExpiredShowing = false;
+    closeSession();
+  }
+  SyncQueue.onAuthError(handleSessionExpired);
 
   /* —— Login —— */
   $("#login-form").addEventListener("submit", async (e) => {
@@ -471,6 +498,19 @@
     ]);
   }
 
+  /** Con señal mala no se hace esperar a la fila */
+  async function checkServer(dni) {
+    const wait = SyncQueue.status().online ? 8000 : 2500;
+    let check;
+    try {
+      check = await withTimeout(Api.checkYaEntregado(dni), wait);
+    } catch (_) {
+      check = { ok: false, timeout: true };
+    }
+    if (check && check.timeout) SyncQueue.reportNetwork(false, true);
+    return check;
+  }
+
   async function openEntregaFromScan(worker, dni) {
     const gate = ++scanGate;
 
@@ -509,12 +549,7 @@
         worker.nombre || "Verificando entrega",
         "Espera un momento. Estamos confirmando si ya recibió el regalo…"
       );
-      let check = null;
-      try {
-        check = await withTimeout(Api.checkYaEntregado(dni), 10000);
-      } catch (_) {
-        check = { ok: false, timeout: true };
-      }
+      const check = await checkServer(dni);
       if (gate !== scanGate) {
         Modal.hideLoading();
         return;
@@ -533,12 +568,8 @@
       }
 
       if (check && check.error === "auth") {
-        Voice.speakNow("Inicia sesión");
-        await Modal.warn(
-          "Sesión vencida",
-          "Vuelve a iniciar sesión para verificar si ya recibió el regalo."
-        );
-        backToScanAfterYa();
+        Scanner.setBusy(false);
+        await handleSessionExpired();
         return;
       }
 
@@ -774,12 +805,8 @@
         "Verificando entrega",
         "Confirmando en el servidor antes de guardar…"
       );
-      let check = null;
-      try {
-        check = await withTimeout(Api.checkYaEntregado(currentWorker.dni), 10000);
-      } catch (_) {
-        check = { ok: false, timeout: true };
-      }
+      // Si la sesión venció, se guarda igual y la cola pide ingresar otra vez
+      const check = await checkServer(currentWorker.dni);
       Modal.hideLoading();
       if (check && (check.timeout || check.offline)) {
         const backup = Api.peekYaEntregado
@@ -790,15 +817,6 @@
           resetSlideConfirm();
           return false;
         }
-      }
-      if (check && check.error === "auth") {
-        Voice.speakNow("Inicia sesión");
-        await Modal.warn(
-          "Sesión vencida",
-          "Vuelve a iniciar sesión para verificar si ya recibió el regalo."
-        );
-        resetSlideConfirm();
-        return false;
       }
       if (check && check.ya_entregado) {
         showYaEntregadoModal(currentWorker, check);
@@ -1036,6 +1054,7 @@
 
     // Cámara activa de inmediato para fila rápida
     startCameraFromGesture({ quiet: true });
+    SyncQueue.flush().catch(() => {});
   }
 
   $("#btn-modal-ok").addEventListener("click", readyNextWorker);

@@ -56,7 +56,34 @@
     };
   }
 
-  async function getJson(params) {
+  /** Ninguna petición puede quedarse colgada con señal débil */
+  async function requestJson(url, options, ms) {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = setTimeout(() => {
+      if (ctrl) ctrl.abort();
+    }, ms);
+    let answered = false;
+    try {
+      const res = await fetch(url, { ...options, signal: ctrl ? ctrl.signal : undefined });
+      answered = true;
+      reportNetwork(true);
+      if (!res.ok) throw new Error("http_" + res.status);
+      return await res.json();
+    } catch (err) {
+      if (!answered) reportNetwork(false);
+      throw err;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function reportNetwork(ok) {
+    if (global.SyncQueue && typeof SyncQueue.reportNetwork === "function") {
+      SyncQueue.reportNetwork(ok);
+    }
+  }
+
+  async function getJson(params, ms) {
     if (!configured()) throw new Error("no_url");
     const url = new URL(gasUrl());
     Object.entries(params || {}).forEach(([k, v]) => {
@@ -65,20 +92,20 @@
     const token = readToken();
     if (token) url.searchParams.set("token", token);
     url.searchParams.set("_", String(Date.now()));
-    const res = await fetch(url.toString(), { method: "GET", cache: "no-store" });
-    if (!res.ok) throw new Error("http_" + res.status);
-    return res.json();
+    return requestJson(url.toString(), { method: "GET", cache: "no-store" }, ms || 15000);
   }
 
   async function postJson(body) {
     if (!configured()) throw new Error("no_url");
-    const res = await fetch(gasUrl(), {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error("http_" + res.status);
-    return res.json();
+    return requestJson(
+      gasUrl(),
+      {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(body),
+      },
+      30000
+    );
   }
 
   const CHECK_CACHE_KEY = "qb_ya_entregado_cache_v1";
@@ -371,19 +398,16 @@
   }
 
   async function fetchServerSnapshot() {
+    let lite = null;
     try {
-      const lite = await getJson({ path: "sync" });
+      lite = await getJson({ path: "sync" });
       if (lite && lite.error === "auth") return lite;
       if (lite && lite.ok && lite.sync && Array.isArray(lite.entregas)) return lite;
     } catch (_) {
-      /* GAS viejo: caer al listado por rango */
+      /* el listado con hijos es demasiado pesado para la fila */
     }
-    const listed = await getJson(campaignRange());
-    if (listed && listed.error === "auth") return listed;
-    if (listed && listed.ok && Array.isArray(listed.entregas)) {
-      return { ...listed, sync: true, entregas: listed.entregas };
-    }
-    return listed;
+    // No caer al listado con hijos: ese GET relee la hoja y pone lenta la fila
+    return lite || { ok: false, error: "sync_invalido" };
   }
 
   /** Trae el GET nuevo del servidor y actualiza cache + entregas del celular */
@@ -485,7 +509,8 @@
     if (opts.fecha) params.fecha = opts.fecha;
     if (opts.desde) params.desde = opts.desde;
     if (opts.hasta) params.hasta = opts.hasta;
-    const data = await getJson(params);
+    // El PDF oficial arma listas largas: se le da más tiempo
+    const data = await getJson(params, 180000);
     return data;
   }
 
